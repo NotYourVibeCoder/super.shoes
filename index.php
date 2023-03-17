@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Home</title>
+    <!-- Bootstrap v5.3 -->
+    <link rel="shortcut icon" href="images/ghumi.png" type="image/x-icon">
+    <link href="bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+    <script src="bootstrap/js/bootstrap.bundle.min.js"></script>
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="swiper/swiper-bundle.min.css">
+    <!-- custom css -->
+    <link rel="stylesheet" href="custom/every-pg-custom.css">
+    <!-- fontawesome -->
+    <script src="https://kit.fontawesome.com/33b91abd2b.js" crossorigin="anonymous"></script>
+    <style>
+        @media(min-width: 0px) {
+            .relative{
+                position: relative !important;
+            }
+        }
+        @media(min-width: 992px) {
+            .position-lg-absolute {
+                position: absolute !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- modal and navbar START -->
+    <?php
+    include 'header.php';
+    ?>
+    <!-- modal and navbar END -->
+    <header>
+        <!-- Form START-->
+        <form action=""
+            class="col-lg-4 position-lg-absolute relative z-1 py-3 px-2 bg-white ms-lg-5 mt-lg-5 mt-0 rounded shadow">
+
+            <div class="col-12 text-center py-2">
+                <img src="images/ghumi2.png" alt="GHUMI-GHUMI" width="150">
+                <p class="text-secondary">Vehicle Rental in India <img src="images/india.svg" width="20"
+                        class="position-relative" style="bottom: 2px;" alt="india-flag"> </p>
+            </div>
+            <div class="row">
+                <div class="col-6">
+                    <label for="from-city"><strong>From</strong></label>
+                    <select class="form-select col-12 mb-3" name="from-city" id="from-city" aria-label="Which City">
+                        <option selected>Which City</option>
+                        <option value="Vapi">Vapi</option>
+                        <option value="Silvassa">Silvassa</option>
+                        <option value="Bhilad">Bhilad</option>
+                    </select>
+                </div>
+                <div class="col-6">
+                    <label for="to-city"><strong>To</strong></label>
+                    <select class="form-select col-12 mb-3" name="to-city" id="to-city" aria-label="You Want To Go">
+                        <option selected>You Want To Go</option>
+                        <option value="Surat">Surat</option>
+                        <option value="Umargam">Umargam</option>
+                        <option value="Daman">Daman</option>
+                    </select>
+                </div>
+            </div>
+            <label for="pickup_date"><strong>Pick Up Date</strong></label>
+            <input type="date" name="pickup_date" id="pickup_date" class="col-6 form-control mb-3" />
+            <label for="return_date"><strong>Return Date</strong></label>
+            <input type="date" name="return_date" id="return_date" class="col-6 form-control mb-3" />
+
+            <button type="button" class="col-12 btn  btn-theme mt-2">
+                Search
+            </button>
+        </form>
+        <!-- Form END-->
+
+        <!-- carousel -->
+        <div id="carouselExampleRide" class="carousel slide d-none d-lg-block" data-bs-ride="carousel">
+
+            <!-- <div class="container"> -->
+            <div class="carousel-indicators mb-5 d-none d-lg-flex" style="margin-left: 45%">
+                <button type="button" data-bs-target="#carouselExampleRide" data-bs-slide-to="0" class="active"
+                    aria-current="true" aria-label="Slide 1"></button>
+                <button type="button" data-bs-target="#carouselExampleRide" data-bs-slide-to="1"
+                    aria-label="Slide 2"></button>
+                <button type="button" data-bs-target="#carouselExampleRide" data-bs-slide-to="2"
+                    aria-label="Slide 3"></button>
+            </div>
+
+            <div class="carousel-inner">
+
+
+                <div class="col-4">
+
+                </div>
+                <div class="carousel-item active" data-bs-interval="1500">
+                    <img src="images/ST_LT_BG_3_3.png" class="d-block w-100" />
+
+                    <div class="col-12 carousel-caption mb-5 d-none d-lg-block">
+                        <img src="images/people-traveling.png" class="w-25" />
+                        <div class="my-3">
+                            <button class="btn btn-outline-light fw-bolder text-uppercase px-5">View</button>
+                            <button class="btn btn-theme fw-bolder text-uppercase px-5">Book</button>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="carousel-item" data-bs-interval="2000">
+                    <img src="images/ST_LT_BG_2_2.png" class="d-block w-100" />
+                    <div class="col-12 carousel-caption mb-5 d-none d-lg-block">
+                        <div>
+                            <img src="images/cycle.png" class="w-25" />
+                            <div class="my-3">
+                                <button class="btn btn-outline-light fw-bolder text-uppercase px-5">View</button>
+                                <button class="btn btn-theme fw-bolder text-uppercase px-5">Book</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-item" data-bs-interval="2000">
+                    <img src="images/ST_LT_BG_1_1.png" class="d-block w-100" />
+                    <div class="col-12 carousel-caption mb-5 d-none d-lg-block">
+                        <div>
+                            <img src="images/ST_Desktop_1_FG.png" class="w-25" />
+                            <div class="my-3">
+                                <button class="btn btn-outline-light fw-bolder text-uppercase px-5">View</button>
+                                <button class="btn btn-theme fw-bolder text-uppercase px-5">Book</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--carousel  -->
+
+
+    </header>
+
+    <main>
+
+        <!-- Featured START -->
+        <div class="container-lg">
+            <h3 class="mt-5 section-title">Featured</h3>
+            <section class="slide-container swiper">
+                <div class="slide-content   slide-content-md">
+                    <div class="card-wrapper swiper-wrapper">
+
+                        <!-- card-1 -->
+                        <!-- data-swiper-autoplay is given for specific card speed perform -->
+                        <div class="card-slide swiper-slide shadow" data-swiper-autoplay="100" style="width:380px;">
+                            <div class="row align-items-center">
+                                <img class="col-6" src="images/car-rent-removebg-preview.png" />
+                                <div class="col-6 pt-2">
+                                    <p class="h4 fw-bolder text-uppercase">Rent From Anywhere</p>
+                                    <p class="text-secondary">
+                                        incidunt adipisci tempore maiores fuga nobis, impedit
+                                        quisquam repellat cumque culpa autem. Earum corporis in a
+                                        temporibus?
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- card-1 -->
+                        <!-- card-2 -->
+
+                        <div class="card-slide swiper-slide shadow" style="width:380px;">
+                            <div class="row align-items-center">
+                                <img class="col-6" src="images/car-wash-removebg-preview.png" />
+                                <div class="col-6 pt-2">
+                                    <p class="h4 fw-bolder text-uppercase">Rent From Anywhere</p>
+                                    <p class="text-secondary">
+                                        incidunt adipisci tempore maiores fuga nobis, impedit
+                                        quisquam repellat cumque culpa autem. Earum corporis in a
+                                        temporibus?
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- card-2 -->
+                        <!-- card-3 -->
+
+                        <div class="card-slide swiper-slide shadow " style="width:380px;">
+                            <div class="row align-items-center">
+                                <img class="col-6" src="images/stand-boy-with-car-removebg-preview.png" />
+                                <div class="col-6 pt-2">
+                                    <p class="h4 fw-bolder text-uppercase">Rent From Anywhere</p>
+                                    <p class="text-secondary">
+                                        incidunt adipisci tempore maiores fuga nobis, impedit
+                                        quisquam repellat cumque culpa autem. Earum corporis in a
+                                        temporibus?
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- card-3 -->
+                        <!-- card-4 -->
+
+                        <div class="card-slide swiper-slide shadow " style="width:380px;">
+                            <div class="row align-items-center">
+                                <img class="col-6" src="images/stand-boy-with-car-removebg-preview.png" />
+                                <div class="col-6 pt-2">
+                                    <p class="h4 fw-bolder text-uppercase">Rent From Anywhere</p>
+                                    <p class="text-secondary">
+                                        incidunt adipisci tempore maiores fuga nobis, impedit
+                                        quisquam repellat cumque culpa autem. Earum corporis in a
+                                        temporibus?
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- card-4 -->
+                    </div>
+                </div>
+                <div class="swiper-button-next swiper-navBtn"></div>
+                <div class="swiper-button-prev swiper-navBtn"></div>
+            </section>
+            <!-- Featured END-->
+
+            <!-- Offers START-->
+            <h3 class="my-3 section-title">Offers</h3>
+            <section class="slide-container swiper">
+                <div class="slide-content slide-content-md">
+                    <div class="card-wrapper swiper-wrapper">
+                        <!--card-1  -->
+                        <div class="card-slide swiper-slide shadow" style="width:380px;">
+                            <div class="row align-items-center">
+                                <img class="col-6" src="images/50-percent-off-removebg-preview.png" />
+                                <div class="col-6 pt-2">
+                                    <p class="h4 fw-bolder text-uppercase">Rent From Anywhere</p>
+                                    <p class="text-secondary">
+                                        incidunt adipisci tempore maiores fuga nobis, impedit
+                                        quisquam repellat cumque culpa autem. Earum corporis in a
+                                        temporibus?
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        <!--card-1  -->
+                        <!--card-2  -->
+                        <div class="card-slide swiper-slide shadow" style="width:380px;">
+                            <div class="row align-items-center">
+                                <img class="col-6" src="images/50-percent-off-removebg-preview.png" />
+                                <div class="col-6 pt-2">
+                                    <p class="h4 fw-bolder text-uppercase">Rent From Anywhere</p>
+                                    <p class="text-secondary">
+                                        incidunt adipisci tempore maiores fuga nobis, impedit
+                                        quisquam repellat cumque culpa autem. Earum corporis in a
+                                        temporibus?
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        <!--card-2  -->
+                        <!--card-3  -->
+                        <div class="card-slide swiper-slide shadow" style="width:380px;">
+                            <div class="row align-items-center">
+                                <img class="col-6" src="images/50-percent-off-removebg-preview.png" />
+                                <div class="col-6 pt-2">
+                                    <p class="h4 fw-bolder text-uppercase">Rent From Anywhere</p>
+                                    <p class="text-secondary">
+                                        incidunt adipisci tempore maiores fuga nobis, impedit
+                                        quisquam repellat cumque culpa autem. Earum corporis in a
+                                        temporibus?
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        <!--card-3  -->
+                        <!--card-4  -->
+                        <div class="card-slide swiper-slide shadow" style="width:380px;">
+                            <div class="row align-items-center">
+                                <img class="col-6" src="images/50-percent-off-removebg-preview.png" />
+                                <div class="col-6 pt-2">
+                                    <p class="h4 fw-bolder text-uppercase">Rent From Anywhere</p>
+                                    <p class="text-secondary">
+                                        incidunt adipisci tempore maiores fuga nobis, impedit
+                                        quisquam repellat cumque culpa autem. Earum corporis in a
+                                        temporibus?
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        <!--card-4  -->
+                    </div>
+                </div>
+                <div class="swiper-button-next swiper-navBtn"></div>
+                <div class="swiper-button-prev swiper-navBtn"></div>
+            </section>
+
+            <!--Offers END-->
+
+            <!-- Why Choose Ghumi Ghumi START  -->
+            <h3 class="my-5 section-title">Why Choose Ghumi Ghumi</h3>
+            <div class="row">
+                <div class="col-lg-4 col-md-12">
+                    <div class="card bg-white p-2 my-2 shadow" style="border:0;">
+                        <div class="row align-items-center">
+                            <img class="col-6" src="images/luxury2.jpeg" />
+                            <div class="col-6 pt-2">
+                                <p class="h4 fw-bolder text-uppercase">Luxury</p>
+                                <p class="text-secondary">
+                                    incidunt adipisci tempore maiores fuga nobis, impedit
+                                    quisquam repellat cumque culpa autem. Earum corporis in a
+                                    temporibus?
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-12 rounded">
+                    <div class="card bg-white p-2 my-2 shadow" style="border:0;">
+                        <div class="row align-items-center">
+                            <img class="col-6" src="images/scooty.png" />
+                            <div class="col-6 pt-2">
+                                <p class="h4 fw-bolder text-uppercase">Pavilionz</p>
+                                <p class="text-secondary">
+                                    incidunt adipisci tempore maiores fguga nobis, impedit
+                                    quisquam repellat cumque culpa autem. Earum corporis in a
+                                    temporibus?
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-12">
+                    <div class="card bg-white p-2 my-2 shadow" style="border:0;">
+                        <div class="row align-items-center">
+                            <img class="col-6" src="images/ridera.jpg" />
+                            <div class="col-6 pt-2">
+                                <p class="h4 fw-bolder text-uppercase">Riders</p>
+                                <p class="text-secondary">
+                                    incidunt adipisci tempore maiores fuga nobis, impedit
+                                    quisquam repellat cumque culpa autem. Earum corporis in a
+                                    temporibus?
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!--Why Choose Ghumi Ghumi END-->
+
+
+            <!-- faqs START -->
+            <h3 class="my-5 section-title">FAQs</h3>
+            <div class="accordion pb-5" id="accordionExample">
+                <div class="accordion-item mb-1">
+                    <h2 class="accordion-header" id="headingOne">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#collapseOne" aria-expanded="false" aria-controls="collapseOne">
+                            1. Do you rent us to our Living place?
+                        </button>
+                    </h2>
+                    <div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="headingOne"
+                        data-bs-parent="#accordionExample">
+                        <div class="accordion-body">
+                            <strong>Yes</strong>, We do rent you to your Living place It is shown by default, until the
+                            collapse plugin adds the appropriate classes that we use to style each element. These
+                            classes control the overall appearance, as well as the showing and hiding via CSS
+                            transitions. You can modify any of this with custom CSS or overriding our default variables.
+                            It's also worth noting that just about any HTML can go within the
+                            <code>.accordion-body</code>, though the transition does limit overflow.
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item mb-1">
+                    <h2 class="accordion-header" id="headingTwo">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                            2. Do you love your clients?
+                        </button>
+                    </h2>
+                    <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo"
+                        data-bs-parent="#accordionExample">
+                        <div class="accordion-body">
+                            <strong>No,</strong>We Love your Money we can't have to waste it on unworthy rental services
+                            the collapse plugin adds the appropriate classes that we use to style each element. These
+                            classes control the overall appearance, as well as the showing and hiding via CSS
+                            transitions. You can modify any of this with custom CSS or overriding our default variables.
+                            It's also worth noting that just about any HTML can go within the
+                            <code>.accordion-body</code>, though the transition does limit overflow.
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item mb-1">
+                    <h2 class="accordion-header" id="headingThree">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                            3. What are your thoughts on your car are they better than other rental services cars?
+                        </button>
+                    </h2>
+                    <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree"
+                        data-bs-parent="#accordionExample">
+                        <div class="accordion-body">
+                            <strong>Yes,</strong> It is hidden by default, until the
+                            collapse plugin adds the appropriate classes that we use to style each element. These
+                            classes control the overall appearance, as well as the showing and hiding via CSS
+                            transitions. You can modify any of this with custom CSS or overriding our default variables.
+                            It's also worth noting that just about any HTML can go within the
+                            <code>.accordion-body</code>, though the transition does limit overflow.
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item mb-1">
+                    <h2 class="accordion-header" id="headingFour">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
+                            4. Do you wash your cars?
+                        </button>
+                    </h2>
+                    <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingFour"
+                        data-bs-parent="#accordionExample">
+                        <div class="accordion-body">
+                            <strong>Yes,</strong> We do and read the featured part for more information It is hidden by
+                            default, until the
+                            collapse plugin adds the appropriate classes that we use to style each element. These
+                            classes control the overall appearance, as well as the showing and hiding via CSS
+                            transitions. You can modify any of this with custom CSS or overriding our default variables.
+                            It's also worth noting that just about any HTML can go within the
+                            <code>.accordion-body</code>, though the transition does limit overflow.
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- faqs END -->
+
+        </div>
+
+    </main>
+    <!--Footer Start-->
+    <footer id="pq-footer">
+        <!-- ghumi pavilionz start -->
+        <div class="repeat-image">
+            <!-- footer home image are repeated in responsive way -->
+        </div>
+        <div class="vehicle-section-divider">
+            <div class="section-divider-content bg-dark">
+                <div class="vehicle-border">
+                    <img src="images/pept.png" alt="car-item" width="70" />
+                </div>
+                <!-- /.car-border -->
+            </div>
+            <!-- /.section-divider-content -->
+            <!-- /.row -->
+        </div>
+        <!-- ghumi pavilionz end -->
+        <!-- subscribe start -->
+        <div class="pq-subscribe align-items-center">
+            <div class="container">
+                <div class="row">
+                    <div class="col-xl-5 col-lg-4 col-md-4 col-sm-4">
+                        <div class="pq-subscribe-location align-items-center text-center">
+                            <a href="contact-us.php">
+                                <h4 class="pq-subscribe-title">Find Our near Branches</h4>
+                            </a>
+                            <i class="fas fa-globe-americas"></i>
+                        </div>
+                    </div>
+                    <div class="col-xl-2 col-lg-4 col-md-4 col-sm-4 center">
+                        <div class="pq-subscribe-contact">
+                            <div>
+                                <span>Call US On</span>
+                                <a href="tel:+91-0000000000">
+                                    <span>+91000-000-0000</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-5 col-lg-4 col-md-4 col-sm-4">
+                        <div class="pq-subscribe-time align-items-center">
+                            <i class="far fa-clock"></i>
+                            <a href="contact-us.php">
+                                <h4 class="pq-subscribe-title text-center">
+                                    24/7 Emergency Services
+                                </h4>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--  subscribe end -->
+        <div class="pq-footer-style-1 bg-dark">
+            <div class="pq-footer-top">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-xl-3 col-md-6 col-sm-6">
+                            <div class="widget">
+                                <div class="row">
+                                    <div class="col-sm-12">
+                                        <img src="images/ghumi2.png" class="pq-footer-logo" alt="gym-footer-logo" />
+                                        <p>
+                                            Our motive is to provide the rides and tours in a
+                                            flexible price because living the life without
+                                            exploring other stuffs like an dumb is such ridiclous
+                                            thing you can do </p>
+                                        <div class="pq-footer-items">
+                                            <i class="fa fa-phone-alt"></i>
+                                            <div class="pq-footer-items-info">
+                                                <a href="tel:+91-000000000000">
+                                                    <span>+91000-000-0000</span>
+                                                </a>
+                                            </div>
+                                        </div>
+                                        <div class="pq-footer-items">
+                                            <i class="fa fa-envelope"></i>
+                                            <div class="pq-footer-items-info">
+                                                <a href="ohyeah@yahoo.com">
+                                                    <span>ohyeah@yahoo.com</span>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-3 col-md-6 col-sm-6">
+                            <div class="widget">
+                                <h1 class="footer-title">Our Services</h1>
+                                <div class="menu-our-services-container">
+                                    <ul id="menu-our-services" class="menu">
+                                        <li class="menu-item">
+                                            <a href="two-wheeler.php">Two Wheelers</a>
+                                        </li>
+                                        <li class="menu-item">
+                                            <a href="four-wheeler.php">Four Wheelers</a>
+                                        </li>
+                                        <li class="menu-item">
+                                            <a href="luxuries.php">Luxuries</a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-3 col-md-6 col-sm-6">
+                            <div class="widget">
+                                <h1 class="footer-title">Contact Us</h1>
+                                <div class="menu-usefull-link-container">
+                                    <ul id="menu-usefull-link" class="menu">
+                                        <li class="menu-item">
+                                            <a href="about.php">About Us</a>
+                                        </li>
+                                        <li class="menu-item">
+                                            <a href="gallery.php">Gallery</a>
+                                        </li>
+                                        <li class="menu-item">
+                                            <a href="contact-us.php">24/7 Hour Support</a>
+                                        </li>
+                                        <li class="menu-item">
+                                            <a href="faqs.php">Faqs</a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-3 col-md-6 col-sm-6">
+                            <div class="widget">
+                                <div class="pq-subscribe-content">
+                                    <h4 class="footer-title text-center">Newsletter</h4>
+                                    <p class="text-center">
+                                        Sign up to get exclusive offers from our favorite Vehicles
+                                    </p>
+                                    <form novalidate>
+                                        <div class="row text-center">
+                                            <div class="col-lg-12">
+                                                <input type="email" name="EMAIL" class="form-control"
+                                                    placeholder="Your email address" />
+                                            </div>
+                                            <div class="col-lg-12">
+                                                <input type="submit" class="w-100 btn btn-primary" value="Subscribe" />
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="pq-copyright-footer">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-12 align-self-center">
+                            <div class="col-md-12 align-self-center">
+                                <span class="pq-copyright">
+                                    COPYRIGHT 2022 GHUMI-GHUMI&#174;CRAZYBOI_14DZ
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!--Footer End-->
+
+    <!--Back To Top Start-->
+    <div id="back-to-top">
+        <a class="top" id="top" href="#top">&uarr;</a>
+    </div>
+    <!--Back To Top End-->
+</body>
+<!-- Jquery file -->
+<script src="jquery/jquery-3.6.3.min.js"></script>
+<!-- Swiper JS -->
+<script src="swiper/swiper-bundle.min.js"></script>
+<!-- custom js -->
+<script src="custom/every-pg-custom.js"></script>
+
+<script>
+    /*==================================================
+          [ Swiper JS slider ]
+          ==================================================*/
+    var swiper = new Swiper(".slide-content", {
+        slidesPerView: 3,
+        spaceBetween: 25,
+        // slidesPerGroup: 3,
+        loop: true,
+        // loopFillGroupWithBlank: true,
+        centerSlide: 'true',
+        gragCursor: 'true',
+        fade: 'true',
+        autoplay: true,
+        pagination: {
+            el: ".swiper-pagination",
+            clickable: true,
+            dynamicBullets: true,
+        },
+        navigation: {
+            nextEl: ".swiper-button-next",
+            prevEl: ".swiper-button-prev",
+        },
+        breakpoints: {
+            0: {
+                slidesPerView: 1,
+            },
+            520: {
+                slidesPerView: 2,
+            },
+            950: {
+                slidesPerView: 3,
+            },
+        },
+    });
+
+</script>
+
+
+</html>

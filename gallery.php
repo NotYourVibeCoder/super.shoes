@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>gallery</title>
+    <!-- Bootstrap v5.3 -->
+    <link rel="shortcut icon" href="images/ghumi.png" type="image/x-icon">
+    <link href="bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="custom/every-pg-custom.css">
+    <!-- gallery css -->
+    <link rel="stylesheet" href="custom/gallery.css">
+
+
+    <script src="bootstrap/js/bootstrap.bundle.min.js"></script>
+    <!-- fontawesome -->
+    <script src="https://kit.fontawesome.com/33b91abd2b.js" crossorigin="anonymous"></script>
+    <style>
+
+    </style>
+    <!-- Bootstrap v5.3 -->
+</head>
+
+<style>
+    .section-head {
+        text-align: center;
+    }
+
+    .section-head::after {
+        content: "";
+        position: absolute;
+        background-color: var(--c-primary);
+        width: 100px;
+        height: 3px;
+        top: 195px;
+        left: 50%;
+        transform: translateX(-50%);
+        animation: section-head 4s linear infinite;
+    }
+
+    @keyframes section-head {
+        0% {
+            width: 100px;
+        }
+
+        50% {
+            width: 200px;
+        }
+
+        100% {
+            width: 100px;
+        }
+    }
+</style>
+
+<body>
+ <!-- modal and navbar START -->
+<?php
+include 'header.php';
+?>
+    <!-- modal and navbar END -->
+    <main>
+        <section id="vehicle-port">
+            <div class="container">
+                <div class="gallery col-lg-12 mx-auto">
+                    <h1 class="section-head mb-5">Our Vehicle Gallery</h1>
+                </div>
+                <div class="d-flex mb-3 bg-white shadow">
+                    <button class="px-5 py-3 filter-button active-gallery" data-filter="all">All Vehicles</button>
+                    <button class="px-5 py-3 filter-button" data-filter="two">Two Wheelers</button>
+                    <button class="px-5 py-3 filter-button" data-filter="four">Four Wheelers</button>
+                    <button class="px-5 py-3 filter-button" data-filter="luxuries">Luxuries</button>
+                </div>
+                <div class="row">
+
+                    <!-- <div class="my-3 col-4 flip-box center two">
+                        <div class="flip-box-inner">
+                            <div class="flip-box-front">
+                                <img src="images/sports1.png" class="w-100 zoom-image rounded" alt="two">
+                            </div>
+                            <div class="flip-box-back">
+                                <img src="images/sports1.png" style="filter: brightness(50%);"
+                                    class="w-100 zoom-image rounded" alt="two">
+                                <div class="position-absolute fs-5 top-0 text-center" style="left:5%">
+                                    <p class="text-light fw-bolder fs-3 mt-3">BMW G 310 R</p>
+                                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Saepe alias optio unde, </p>
+                                    <div class="d-flex gap-2 justify-content-center">
+                                        <button class="btn btn-light">View More</button>
+                                        <button class="btn btn-theme">View More</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>  -->
+
+
+                    <!-- <div class="my-3 col-4 flip-box center two"> 
+                        <div class="flip-box-inner">
+                            <div class="flip-box-front">
+                                <img src="images/sosty2.png" class="w-100 zoom-image rounded" alt="two">
+                            </div>
+                            <div class="flip-box-back">
+                                <img src="images/sosty2.png" style="filter: brightness(50%);"
+                                    class="w-100 zoom-image rounded" alt="two">
+                                <div class="position-absolute fs-5 top-0 text-center" style="left:5%">
+                                    <p class="text-light">
+                                        Model:~ BMW G 310 R
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div> -->
+
+
+                    <div class="my-3 col-4 filter center two">
+                        <img src="images/sports1.png" class="w-100 zoom-image rounded" alt="two">
+                    </div>
+                    <div class="my-3 col-4 filter center two">
+                        <img src="images/sosty2.png" class="w-100 zoom-image rounded" alt="two">
+                    </div>
+                    <div class="my-3 col-4 filter center four">
+                        <img src="images/fourw1.png" class="w-100 zoom-image rounded" alt="four">
+                    </div>
+                    <div class="my-3 col-4 filter center luxuries">
+                        <img src="images/lux1.png" class="w-100 zoom-image rounded" alt="luxuries">
+                    </div>
+                    <div class="my-3 col-4 filter center four">
+                        <img src="images/traveller3.png" class="w-100 zoom-image rounded" alt="traveller">
+                    </div>
+                    <div class="my-3 col-4 filter center two">
+                        <img src="images/sosty1.png" class="w-100 zoom-image rounded" alt="two">
+                    </div>
+                    <div class="my-3 col-4 filter center two">
+                        <img src="images/sports2.png" class="w-100 zoom-image rounded" alt="two">
+                    </div>
+                    <div class="my-3 col-4 filter center four">
+                        <img src="images/fourw2.png" class="w-100 zoom-image rounded" alt="four">
+                    </div>
+                    <div class="my-3 col-4 filter center luxuries">
+                        <img src="images/lux2.png" class="w-100 zoom-image rounded" alt="luxuries">
+                    </div>
+                    <div class="my-3 col-4 filter center four">
+                        <img src="images/traveller4.png" class="w-100 zoom-image rounded" alt="traveller">
+                    </div>
+                    <div class="my-3 col-4 filter center two">
+                        <img src="images/sports3.png" class="w-100 zoom-image rounded" alt="two">
+                    </div>
+                    <div class="my-3 col-4 filter center four">
+                        <img src="images/fourw3.png" class="w-100 zoom-image rounded" alt="four">
+                    </div>
+                    <div class="my-3 col-4 filter center luxuries">
+                        <img src="images/lux3.png" class="w-100 zoom-image rounded" alt="luxuries">
+                    </div>
+                    <div class="my-3 col-4 filter center two">
+                        <img src="images/cycle1.png" class="w-100 zoom-image rounded" alt="cycle">
+                    </div>
+                    <div class="my-3 col-4 filter center luxuries">
+                        <img src="images/lux4.png" class="w-100 zoom-image rounded" alt="luxuries">
+                    </div>
+                    <div class="my-3 col-4 filter center four">
+                        <img src="images/fourw4.png" class="w-100 zoom-image rounded" alt="four">
+                    </div>
+                    <div class="my-3 col-4 filter center four">
+                        <img src="images/traveller1.png" class="w-100 zoom-image rounded" alt="traveller">
+                    </div>
+                    <div class="my-3 col-4 filter center two">
+                        <img src="images/cycle2.png" class="w-100 zoom-image rounded" alt="cycle">
+                    </div>
+                    <div class="my-3 col-4 filter center luxuries">
+                        <img src="images/lux5.png" class="w-100 zoom-image rounded" alt="luxuries">
+                    </div>
+                    <div class="my-3 col-4 filter center four">
+                        <img src="images/traveller2.png" class="w-100 zoom-image rounded" alt="traveller">
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+    <footer id="pq-footer">
+        <!-- ghumi pavilionz start -->
+        <div class="repeat-image">
+            <!-- footer home image are repeated in responsive way -->
+        </div>
+        <div class="vehicle-section-divider">
+            <div class="section-divider-content bg-dark">
+                <div class="vehicle-border">
+                    <img src="images/pept.png" alt="car-item" width="70" />
+                </div>
+                <!-- /.car-border -->
+            </div>
+            <!-- /.section-divider-content -->
+            <!-- /.row -->
+        </div>
+        <!-- ghumi pavilionz end -->
+        <div class="pq-footer-style-1 bg-dark">
+            <div class="pq-footer-top">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-xl-3 col-md-6 col-sm-6">
+                            <div class="widget">
+                                <div class="row">
+                                    <div class="col-sm-12">
+                                        <img src="images/ghumi2.png" class="pq-footer-logo" alt="gym-footer-logo" />
+                                        <p>
+                                            Our motive is to provide the rides and tours in a
+                                            flexible price because living the life without
+                                            exploring other stuffs like an dumb is such ridiclous
+                                            thing you can do </p>
+                                        <div class="pq-footer-items">
+                                            <i class="fa fa-phone-alt"></i>
+                                            <div class="pq-footer-items-info">
+                                                <a href="tel:+91-000000000000">
+                                                    <span>+91000-000-0000</span>
+                                                </a>
+                                            </div>
+                                        </div>
+                                        <div class="pq-footer-items">
+                                            <i class="fa fa-envelope"></i>
+                                            <div class="pq-footer-items-info">
+                                                <a href="ohyeah@yahoo.com">
+                                                    <span>ohyeah@yahoo.com</span>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-3 col-md-6 col-sm-6">
+                            <div class="widget">
+                                <h1 class="footer-title">Our Services</h1>
+                                <div class="menu-our-services-container">
+                                    <ul id="menu-our-services" class="menu">
+                                        <li class="menu-item">
+                                            <a href="two-wheeler.php">Two Wheelers</a>
+                                        </li>
+                                        <li class="menu-item">
+                                            <a href="four-wheeler.php">Four Wheelers</a>
+                                        </li>
+                                        <li class="menu-item">
+                                            <a href="luxuries.php">Luxuries</a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-3 col-md-6 col-sm-6">
+                            <div class="widget">
+                                <h1 class="footer-title">Contact Us</h1>
+                                <div class="menu-usefull-link-container">
+                                    <ul id="menu-usefull-link" class="menu">
+                                        <li class="menu-item">
+                                            <a href="about.php">About Us</a>
+                                        </li>
+                                        <li class="menu-item">
+                                            <a href="gallery.php">Gallery</a>
+                                        </li>
+                                        <li class="menu-item">
+                                            <a href="contact-us.php">24/7 Hour Support</a>
+                                        </li>
+                                        <li class="menu-item">
+                                            <a href="faqs.php">Faqs</a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-3 col-md-6 col-sm-6">
+                            <div class="widget">
+                                <div class="pq-subscribe-content">
+                                    <h4 class="footer-title text-center">Newsletter</h4>
+                                    <p class="text-center">
+                                        Sign up to get exclusive offers from our favorite Vehicles
+                                    </p>
+                                    <form novalidate>
+                                        <div class="row text-center">
+                                            <div class="col-lg-12">
+                                                <input type="email" name="EMAIL" class="form-control"
+                                                    placeholder="Your email address" />
+                                            </div>
+                                            <div class="col-lg-12">
+                                                <input type="submit" class="w-100 btn btn-primary" value="Subscribe" />
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="pq-copyright-footer">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-12 align-self-center">
+                            <div class="col-md-12 align-self-center">
+                                <span class="pq-copyright">
+                                    COPYRIGHT 2022 GHUMI-GHUMI&#174;CRAZYBOI_14DZ
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!--Footer End-->
+
+    <!--Back To Top Start-->
+    <div id="back-to-top">
+        <a class="top" id="top" href="#top">&uarr;</a>
+    </div>
+    <!--Back To Top End-->
+</body>
+<script src="jquery/jquery-3.6.3.min.js"></script>
+<script src="custom/every-pg-custom.js"></script>
+ 
+<script>
+    $(document).ready(function () {
+
+        $(".filter-button").click(function () {
+            var value = $(this).attr('data-filter')
+
+            $('.filter-button').removeClass('active-gallery')
+            $(this).closest('.filter-button').addClass('active-gallery')
+            if (value == "all") {
+                $('.filter').show('1000');
+            } else {
+                $(".filter").not('.' + value).hide('3000');
+                $(".filter").filter('.' + value).show('3000');
+            }
+        })
+    })
+</script>
+
+</html>

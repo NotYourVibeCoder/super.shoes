@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Faqs</title>
+    <!-- Bootstrap v5.3 -->
+    <link rel="shortcut icon" href="images/ghumi.png" type="image/x-icon">
+    <link href="bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="custom/every-pg-custom.css">
+    <script src="bootstrap/js/bootstrap.bundle.min.js"></script>
+    <!-- fontawesome -->
+    <script src="https://kit.fontawesome.com/33b91abd2b.js" crossorigin="anonymous"></script>
+    <style>
+        #faqs {
+            padding-top: 60px;
+            padding-bottom: 130px;
+        }
+    </style>
+</head>
+
+<body>
+<!-- modal and navbar START -->
+<?php
+include 'header.php';
+?>
+    <!-- modal and navbar END -->
+    <main>
+        <div id="faqs">
+            <div class="container my-5">
+                <div class="row justify-content-center">
+                    <div class="col-12 col-sm-8 col-lg-6">
+                        <!-- Section Heading-->
+                        <div class="text-center">
+                            <h3><span>Frequently </span> Asked Questions</h3>
+                            <p>Appland is completely creative, lightweight, clean &amp; super responsive app landing
+                                page.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="row justify-content-center">
+                    <!-- FAQ Area-->
+                    <div class="col-12 col-sm-10 col-lg-8">
+                        <div class="accordion" id="accordionExample">
+                            <!-- first Question START -->
+                            <div class="accordion-item  border-0 rounded-0 mb-3">
+                                <h2 class="accordion-header" id="headingOne">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                        data-bs-target="#collapseOne" aria-expanded="false" aria-controls="collapseOne">
+                                        How can I Get Membership of GHUMI-GHUMI in Low price
+                                    </button>
+                                </h2>
+                                <div id="collapseOne" class="accordion-collapse collapse rounded-0"
+                                    aria-labelledby="headingOne" data-bs-parent="#accordionExample">
+                                    <div class="accordion-body">
+                                        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Architecto quidem
+                                            facere deserunt sint animi sapiente vitae suscipit.</p>
+                                        <p>Appland is completely creative, lightweight, clean &amp; super responsive app
+                                            landing page.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- first Question END -->
+                            <!-- Second Question START -->
+                            <div class="accordion-item border-0 rounded-0 mb-3">
+                                <h2 class="accordion-header" id="headingTwo">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                        data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                                        How can I Get Membership of GHUMI-GHUMI in Low price
+                                    </button>
+                                </h2>
+                                <div id="collapseTwo" class="accordion-collapse collapse rounded-0"
+                                    aria-labelledby="headingTwo" data-bs-parent="#accordionExample">
+                                    <div class="accordion-body">
+                                        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Architecto quidem
+                                            facere deserunt sint animi sapiente vitae suscipit.</p>
+                                        <p>Appland is completely creative, lightweight, clean &amp; super responsive app
+                                            landing page.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Second Question END -->
+                            <!-- Third Question START -->
+                            <div class="accordion-item border-0 rounded-0 mb-3">
+                                <h2 class="accordion-header" id="headingThree">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                        data-bs-target="#collapseThree" aria-expanded="false"
+                                        aria-controls="collapseThree">
+                                        How can I Get Membership of GHUMI-GHUMI in Low price
+                                    </button>
+                                </h2>
+                                <div id="collapseThree" class="accordion-collapse collapse rounded-0"
+                                    aria-labelledby="headingThree" data-bs-parent="#accordionExample">
+                                    <div class="accordion-body">
+                                        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Architecto quidem
+                                            facere deserunt sint animi sapiente vitae suscipit.</p>
+                                        <p>Appland is completely creative, lightweight, clean &amp; super responsive app
+                                            landing page.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Third Question END -->
+
+                        </div>
+
+
+                        <div class="text-center d-flex align-items-center my-3 justify-content-center">
+                            <p class="mb-0  px-2">Can't find your answers?</p>
+                            <a href="contact-us.php" class="text-decoration-none theme-color"> Contact us</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+    <footer id="pq-footer">
+        <!-- ghumi pavilionz start -->
+        <div class="repeat-image">
+            <!-- footer home image are repeated in responsive way -->
+        </div>
+        <div class="vehicle-section-divider">
+            <div class="section-divider-content bg-dark">
+                <div class="vehicle-border">
+                    <img src="images/pept.png" alt="car-item" width="70" />
+                </div>
+                <!-- /.car-border -->
+            </div>
+            <!-- /.section-divider-content -->
+            <!-- /.row -->
+        </div>
+        <!-- ghumi pavilionz end -->
+        <div class="pq-footer-style-1 bg-dark">
+            <div class="pq-footer-top">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-xl-3 col-md-6 col-sm-6">
+                            <div class="widget">
+                                <div class="row">
+                                    <div class="col-sm-12">
+                                        <img src="images/ghumi2.png" class="pq-footer-logo" alt="gym-footer-logo" />
+                                        <p>
+                                            Our motive is to provide the rides and tours in a
+                                            flexible price because living the life without
+                                            exploring other stuffs like an dumb is such ridiclous
+                                            thing you can do </p>
+                                        <div class="pq-footer-items">
+                                            <i class="fa fa-phone-alt"></i>
+                                            <div class="pq-footer-items-info">
+                                                <a href="tel:+91-000000000000">
+                                                    <span>+91000-000-0000</span>
+                                                </a>
+                                            </div>
+                                        </div>
+                                        <div class="pq-footer-items">
+                                            <i class="fa fa-envelope"></i>
+                                            <div class="pq-footer-items-info">
+                                                <a href="ohyeah@yahoo.com">
+                                                    <span>ohyeah@yahoo.com</span>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-3 col-md-6 col-sm-6">
+                            <div class="widget">
+                                <h1 class="footer-title">Our Services</h1>
+                                <div class="menu-our-services-container">
+                                    <ul id="menu-our-services" class="menu">
+                                        <li class="menu-item">
+                                            <a href="two-wheeler.php">Two Wheelers</a>
+                                        </li>
+                                        <li class="menu-item">
+                                            <a href="four-wheeler.php">Four Wheelers</a>
+                                        </li>
+                                        <li class="menu-item">
+                                            <a href="luxuries.php">Luxuries</a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-3 col-md-6 col-sm-6">
+                            <div class="widget">
+                                <h1 class="footer-title">Contact Us</h1>
+                                <div class="menu-usefull-link-container">
+                                    <ul id="menu-usefull-link" class="menu">
+                                        <li class="menu-item">
+                                            <a href="about.php">About Us</a>
+                                        </li>
+                                        <li class="menu-item">
+                                            <a href="gallery.php">Gallery</a>
+                                        </li>
+                                        <li class="menu-item">
+                                            <a href="contact-us.php">24/7 Hour Support</a>
+                                        </li>
+                                        <li class="menu-item">
+                                            <a href="faqs.php">Faqs</a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-3 col-md-6 col-sm-6">
+                            <div class="widget">
+                                <div class="pq-subscribe-content">
+                                    <h4 class="footer-title text-center">Newsletter</h4>
+                                    <p class="text-center">
+                                        Sign up to get exclusive offers from our favorite Vehicles
+                                    </p>
+                                    <form novalidate>
+                                        <div class="row text-center">
+                                            <div class="col-lg-12">
+                                                <input type="email" name="EMAIL" class="form-control"
+                                                    placeholder="Your email address" />
+                                            </div>
+                                            <div class="col-lg-12">
+                                                <input type="submit" class="w-100 btn btn-primary" value="Subscribe" />
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="pq-copyright-footer">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-12 align-self-center">
+                            <div class="col-md-12 align-self-center">
+                                <span class="pq-copyright">
+                                    COPYRIGHT 2022 GHUMI-GHUMI&#174;CRAZYBOI_14DZ
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!--Footer End-->
+
+    <!--Back To Top Start-->
+    <div id="back-to-top">
+        <a class="top" id="top" href="#top">&uarr;</a>
+    </div>
+    <!--Back To Top End-->
+</body>
+<script src="jquery/jquery-3.6.3.min.js"></script>
+<script src="custom/every-pg-custom.js"></script>
+ 
+
+</html>
+
+</body>
+
+</html>

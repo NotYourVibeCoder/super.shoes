@@ -1,0 +1,251 @@
+<?php
+include 'connect.php';
+
+if (isset($_POST['submit'])) {
+    $first_name = $_POST['first-name-contact'];
+    $last_name = $_POST['last-name-contact'];
+    $pin_code = $_POST['pincode-contact'];
+    $mail_address = $_POST['mail-contact'];
+    $feedback = $_POST['feedback-contact'];
+    $sql = "insert into `contact`(first_name,last_name,pin_code,mail_address,feedback) values('$first_name','$last_name','$pin_code','$mail_address','$feedback')";
+    $result = mysqli_query($con, $sql);
+}
+?>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact Us</title>
+    <!-- Bootstrap v5.3 -->
+    <link rel="shortcut icon" href="images/ghumi.png" type="image/x-icon">
+    <link href="bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="custom/every-pg-custom.css">
+    <script src="bootstrap/js/bootstrap.bundle.min.js"></script>
+    <!-- fontawesome -->
+    <script src="https://kit.fontawesome.com/33b91abd2b.js" crossorigin="anonymous"></script>
+    <style>
+
+
+    </style>
+    <!-- Bootstrap v5.3 -->
+</head>
+
+<body>
+    <header>
+        <!-- modal and navbar START -->
+        <?php
+        include 'header.php';
+        ?>
+        <!-- modal and navbar END -->
+    </header>
+    <main>
+        <div class="container my-5">
+            <div class="my-5">
+                <h3 class="section-title">Get in touch</h3>
+                <p class="text-center text-secondary">Lorem ipsum dolor sit amet consectetur adipisicing elit. Similique
+                    ab aliquid in! Repellat sit
+                    laudantium facilis vero culpa error incidunt sunt, sed quod possimus aliquam. Suscipit officia minus
+                    possimus asperiores.</p>
+            </div>
+
+            <div class="row">
+                <!-- Contact Us form START -->
+                <div class="col-12 col-lg-6 my-5">
+                    <div class="card shadow">
+                        <div class="card-body">
+                            <form method="post">
+                                <h3 class="text-center py-3 theme-color">Contact Us</h3>
+                                <div class="row">
+                                    <div class="mb-3 col-6">
+                                        <label for="first-name-contact" class="form-label">First Name</label>
+                                        <input type="text" class="form-control" id="first-name-contact"
+                                            name="first-name-contact" placeholder="Enter Your First Name">
+                                    </div>
+                                    <div class="mb-3 col-6">
+                                        <label for="last-name-contact" class="form-label">Last Name</label>
+                                        <input type="text" class="form-control" id="last-name-contact"
+                                            name="last-name-contact" placeholder="Enter Your Last Name">
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="pincode-contact" class="form-label">Pin Code</label>
+                                    <input type="tel" class="form-control" id="pincode-contact" placeholder="Pin Code"
+                                        name="pincode-contact">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="mail-contact" class="form-label">Mail address</label>
+                                    <input type="email" class="form-control" id="mail-contact" name="mail-contact"
+                                        placeholder="name@example.com" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="feedback-contact" class="form-label">Feedback</label>
+                                    <textarea class="form-control" id="feedback-contact" name="feedback-contact"
+                                        rows="3"></textarea>
+                                </div>
+                                <button class="btn btn-theme w-100" name="submit" type="submit">Send Message</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                <!-- Contact Us form END -->
+                <!-- Map START -->
+                <div class="col-12 col-lg-6 my-5">
+                    <div class="d-flex justify-content-center align-items-center w-100 h-100    ">
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d235014.257920238!2d72.43965638232845!3d23.020181763437073!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x395e848aba5bd449%3A0x4fcedd11614f6516!2sAhmedabad%2C%20Gujarat!5e0!3m2!1sen!2sin!4v1678345309868!5m2!1sen!2sin"
+                            width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                </div>
+                <!-- Map END -->
+            </div>
+        </div>
+    </main>
+    <footer id="pq-footer">
+        <!-- ghumi pavilionz start -->
+        <div class="repeat-image">
+            <!-- footer home image are repeated in responsive way -->
+        </div>
+        <div class="vehicle-section-divider">
+            <div class="section-divider-content bg-dark">
+                <div class="vehicle-border">
+                    <img src="images/pept.png" alt="car-item" width="70" />
+                </div>
+                <!-- /.car-border -->
+            </div>
+            <!-- /.section-divider-content -->
+            <!-- /.row -->
+        </div>
+        <!-- ghumi pavilionz end -->
+        <div class="pq-footer-style-1 bg-dark">
+            <div class="pq-footer-top">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-xl-3 col-md-6 col-sm-6">
+                            <div class="widget">
+                                <div class="row">
+                                    <div class="col-sm-12">
+                                        <img src="images/ghumi2.png" class="pq-footer-logo" alt="gym-footer-logo" />
+                                        <p>
+                                            Our motive is to provide the rides and tours in a
+                                            flexible price because living the life without
+                                            exploring other stuffs like an dumb is such ridiclous
+                                            thing you can do </p>
+                                        <div class="pq-footer-items">
+                                            <i class="fa fa-phone-alt"></i>
+                                            <div class="pq-footer-items-info">
+                                                <a href="tel:+91-000000000000">
+                                                    <span>+91000-000-0000</span>
+                                                </a>
+                                            </div>
+                                        </div>
+                                        <div class="pq-footer-items">
+                                            <i class="fa fa-envelope"></i>
+                                            <div class="pq-footer-items-info">
+                                                <a href="ohyeah@yahoo.com">
+                                                    <span>ohyeah@yahoo.com</span>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-3 col-md-6 col-sm-6">
+                            <div class="widget">
+                                <h1 class="footer-title">Our Services</h1>
+                                <div class="menu-our-services-container">
+                                    <ul id="menu-our-services" class="menu">
+                                        <li class="menu-item">
+                                            <a href="two-wheeler.php">Two Wheelers</a>
+                                        </li>
+                                        <li class="menu-item">
+                                            <a href="four-wheeler.php">Four Wheelers</a>
+                                        </li>
+                                        <li class="menu-item">
+                                            <a href="luxuries.php">Luxuries</a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-3 col-md-6 col-sm-6">
+                            <div class="widget">
+                                <h1 class="footer-title">Contact Us</h1>
+                                <div class="menu-usefull-link-container">
+                                    <ul id="menu-usefull-link" class="menu">
+                                        <li class="menu-item">
+                                            <a href="about.php">About Us</a>
+                                        </li>
+                                        <li class="menu-item">
+                                            <a href="gallery.php">Gallery</a>
+                                        </li>
+                                        <li class="menu-item">
+                                            <a href="contact-us.php">24/7 Hour Support</a>
+                                        </li>
+                                        <li class="menu-item">
+                                            <a href="faqs.php">Faqs</a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-3 col-md-6 col-sm-6">
+                            <div class="widget">
+                                <div class="pq-subscribe-content">
+                                    <h4 class="footer-title text-center">Newsletter</h4>
+                                    <p class="text-center">
+                                        Sign up to get exclusive offers from our favorite Vehicles
+                                    </p>
+                                    <form novalidate>
+                                        <div class="row text-center">
+                                            <div class="col-lg-12">
+                                                <input type="email" name="EMAIL" class="form-control"
+                                                    placeholder="Your email address" />
+                                            </div>
+                                            <div class="col-lg-12">
+                                                <input type="submit" class="w-100 btn btn-primary" value="Subscribe" />
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="pq-copyright-footer">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-12 align-self-center">
+                            <div class="col-md-12 align-self-center">
+                                <span class="pq-copyright">
+                                    COPYRIGHT 2022 GHUMI-GHUMI&#174;CRAZYBOI_14DZ
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!--Footer End-->
+
+    <!--Back To Top Start-->
+    <div id="back-to-top">
+        <a class="top" id="top" href="#top">&uarr;</a>
+    </div>
+    <!--Back To Top End-->
+</body>
+<script src="jquery/jquery-3.6.3.min.js"></script>
+<script src="custom/every-pg-custom.js"></script>
+
+
+</html>
+
+</body>
+
+</html>

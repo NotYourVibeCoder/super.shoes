@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bookings</title>
+    <!-- Bootstrap v5.3 -->
+    <link rel="shortcut icon" href="images/ghumi.png" type="image/x-icon">
+    <link href="bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="custom/every-pg-custom.css">
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="swiper/swiper-bundle.min.css">
+    <!-- Services CSS -->
+    <link rel="stylesheet" href="custom/services.css">
+    <script src="bootstrap/js/bootstrap.bundle.min.js"></script>
+    <!-- fontawesome -->
+    <script src="https://kit.fontawesome.com/33b91abd2b.js" crossorigin="anonymous"></script>
+
+    <style>
+
+
+    </style>
+    <!-- Bootstrap v5.3 -->
+</head>
+
+<body>
+  <!-- modal and navbar START -->
+<?php
+include 'header.php';
+?>
+    <!-- modal and navbar END -->
+    <main>
+        <div class="container-fluid">
+            <!-- Booking Heading START -->
+            <h3 class="section-title my-5">Bookings</h3>
+            <!-- Booking Heading END-->
+
+            <!-- Booking data START -->
+            <div class="row justify-content-center">
+
+                <!--booking first side START-->
+                <div class="col-lg-8 col-md-8 col-12 ps-lg-5 ps-2">
+                    <div class="row mt-3">
+
+                        <!-- booking data-1 START -->
+                        <div class="col-lg-12 ">
+
+                            <div class="card border-0 mb-4 shadow">
+                                <div class="row">
+                                    <img src="images/fourw4.png" class="col-lg-5 col-12" style="" alt="">
+                                    <div class="card-body col-lg-7 col-12 p-4">
+                                        <p class="h3 text-secondary">Swift X3</p>
+                                        <div class="d-flex justify-content-between">
+                                            <p class="text-secondary">CLASS: ECONOMY</p>
+                                            <p class="text-secondary fw-bolder">INR 1000</p>
+                                        </div>
+
+                                        <div class="row">
+                                            <p class="col-6 text-secondary fs-5"><i
+                                                    class="fa-solid fa-car-side theme-color"></i> 4 Seats</p>
+                                            <p class="col-6 text-secondary fs-5"><i
+                                                    class="fa-solid fa-fan theme-color"></i> AC</p>
+                                            <p class="col-6 text-secondary fs-5"><i
+                                                    class="fa-solid fa-gear theme-color"></i> Auto</p>
+                                            <p class="col-6 text-secondary fs-5"><i
+                                                    class="fa-solid fa-suitcase-rolling theme-color"></i> 1 Baggage</p>
+                                        </div>
+                                        <a href="" class="btn btn-theme">BOOK NOW</a>
+                                        <a href="" class="btn btn-danger">REMOVE</a>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                        <!-- booking data-1 END -->
+
+                        <!-- booking data-2 START -->
+                        <div class="col-lg-12 ">
+
+                            <div class="card border-0 mb-4 shadow">
+                                <div class="row">
+                                    <img src="images/bmw-bike.jpg" class="col-lg-5 col-12" style="" alt="">
+                                    <div class="card-body col-lg-7 col-12 p-4">
+                                        <p class="h3 text-secondary">BMW Chopper</p>
+                                        <div class="d-flex justify-content-between">
+                                            <p class="text-secondary">CLASS: Sports</p>
+                                            <p class="text-secondary fw-bolder">INR 4000</p>
+                                        </div>
+
+                                        <div class="row">
+                                            <p class="col-6 text-secondary fs-5"><i
+                                                    class="fa-solid fa-car-side theme-color"></i> 1 Seats</p>
+                                            <p class="col-6 text-secondary fs-5"><i
+                                                    class="fa-solid fa-gear theme-color"></i> Manual</p>
+                                            <p class="col-6 text-secondary fs-5"> <i
+                                                    class="fa-solid fa-suitcase-rolling theme-color"></i> 0 Baggage</p>
+                                        </div>
+                                        <a href="" class="btn btn-theme">BOOK NOW</a>
+                                        <a href="" class="btn btn-danger">REMOVE</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- booking data-2 END -->
+
+                        <!-- booking data-3 START -->
+                        <div class="col-lg-12 ">
+
+                            <div class="card border-0 mb-4 shadow">
+                                <div class="row">
+                                    <img src="images/traveller4.png" class="col-lg-5 col-12" style="" alt="">
+                                    <div class="card-body col-lg-7 col-12 p-4">
+                                        <p class="h3 text-secondary">Land Rover Defender Melville</p>
+                                        <div class="d-flex justify-content-between">
+                                            <p class="text-secondary">CLASS: COMBAT</p>
+                                            <p class="text-secondary fw-bolder">INR 4000</p>
+                                        </div>
+
+                                        <div class="row">
+                                            <p class="col-6 text-secondary fs-5"><i
+                                                    class="fa-solid fa-car-side theme-color"></i> 6 Seats</p>
+                                            <p class="col-6 text-secondary fs-5"><i
+                                                    class="fa-solid fa-fan theme-color"></i> AC</p>
+                                            <p class="col-6 text-secondary fs-5"><i
+                                                    class="fa-solid fa-gear theme-color"></i> Auto</p>
+                                            <p class="col-6 text-secondary fs-5"><i
+                                                    class="fa-solid fa-suitcase-rolling theme-color"></i> 2 Baggage</p>
+                                        </div>
+                                        <a href="" class="btn btn-theme">BOOK NOW</a>
+                                        <a href="" class="btn btn-danger">REMOVE</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- booking data-3 END -->
+
+                        <!-- booking data-4 START -->
+                        <div class="col-lg-12 ">
+                            <div class="card border-0 mb-4 shadow">
+                                <div class="row">
+                                    <img src="images/fourw2.png" class="col-lg-5 col-12" style="" alt="">
+                                    <div class="card-body col-lg-7 col-12 p-4">
+                                        <p class="h3 text-secondary">Nissan X-Trail</p>
+                                        <div class="d-flex justify-content-between">
+                                            <p class="text-secondary">CLASS: ECONOMY</p>
+                                            <p class="text-secondary fw-bolder">INR 2000</p>
+                                        </div>
+
+                                        <div class="row">
+                                            <p class="col-6 text-secondary fs-5"><i
+                                                    class="fa-solid fa-car-side theme-color"></i> 4 Seats</p>
+                                            <p class="col-6 text-secondary fs-5"><i
+                                                    class="fa-solid fa-fan theme-color"></i> AC</p>
+                                            <p class="col-6 text-secondary fs-5"><i
+                                                    class="fa-solid fa-gear theme-color"></i> Auto</p>
+                                            <p class="col-6 text-secondary fs-5"><i
+                                                    class="fa-solid fa-suitcase-rolling theme-color"></i> 1 Baggage</p>
+                                        </div>
+                                        <a href="" class="btn btn-theme">BOOK NOW</a>
+                                        <a href="" class="btn btn-danger">REMOVE</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- booking data-4 END -->
+                        <!-- booking data-5 START -->
+                        <div class="col-lg-12 ">
+
+                            <div class="card border-0 mb-4 shadow ">
+                                <div class="row">
+                                    <img src="images/audi-vehicle.png" class="col-lg-5 col-12" style="" alt="">
+                                    <div class="card-body col-lg-7 col-12 p-4">
+                                        <p class="h3 text-secondary">Audi A3</p>
+                                        <div class="d-flex justify-content-between">
+                                            <p class="text-secondary">CLASS: ECONOMY</p>
+                                            <p class="text-secondary fw-bolder">INR 4000</p>
+                                        </div>
+
+                                        <div class="row">
+                                            <p class="col-6 text-secondary fs-5"><i
+                                                    class="fa-solid fa-car-side theme-color"></i> 4 Seats</p>
+                                            <p class="col-6 text-secondary fs-5"><i
+                                                    class="fa-solid fa-fan theme-color"></i> AC</p>
+                                            <p class="col-6 text-secondary fs-5"><i
+                                                    class="fa-solid fa-gear theme-color"></i> Auto</p>
+                                            <p class="col-6 text-secondary fs-5"><i
+                                                    class="fa-solid fa-suitcase-rolling theme-color"></i> 1 Baggage</p>
+                                        </div>
+                                        <a href="" class="btn btn-theme">BOOK NOW</a>
+                                        <a href="" class="btn btn-danger">REMOVE</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- booking data-5 END -->
+
+                    </div>
+                </div>
+                <!--booking first side START-->
+
+                <!--booking second side START-->
+                <div class="col-lg-4 col-md-4 col-12 px-2 ps-lg-5 pe-lg-5 sticky-lg-top"
+                    style="top:3px;height: 100vh; overflow:auto;">
+
+                    <div class="card border-0 w-100 mt-3">
+                        <div class="card-body">
+                            <p class="text-secondary fw-bolder">Vehicle Pricing</p>
+                            <hr>
+                            <div class="d-flex justify-content-between">
+                                <p>BMW MTB</p>
+                                <p class="text-secondary">$111 &times; 2 &equals; $222 </p>
+                            </div>
+                            <div class="d-flex justify-content-between">
+                                <p>Audi S3</p>
+                                <p class="text-secondary">$95 &times; 1 &equals; $99</p>
+                            </div>
+                            <div class="d-flex justify-content-between">
+                                <p>GST</p>
+                                <p class="text-secondary">$15 &times; 2 &equals; $30</p>
+                            </div>
+                            <hr>
+                            <div class="d-flex justify-content-between">
+                                <p class="fw-bolder">Total</p>
+                                <p class="text-secondary">$347</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <!--booking second side END-->
+
+            </div>
+            <!-- Booking data END -->
+
+
+        </div>
+
+    </main>
+    <footer id="pq-footer">
+        <!-- ghumi pavilionz START -->
+        <div class="repeat-image">
+            <!-- footer home image are repeated in responsive way -->
+        </div>
+        <div class="vehicle-section-divider">
+            <div class="section-divider-content bg-dark">
+                <div class="vehicle-border">
+                    <img src="images/pept.png" alt="car-item" width="70" />
+                </div>
+                <!-- /.car-border -->
+            </div>
+            <!-- /.section-divider-content -->
+            <!-- /.row -->
+        </div>
+        <!-- ghumi pavilionz END -->
+        <div class="pq-footer-style-1 bg-dark">
+            <div class="pq-footer-top">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-xl-3 col-md-6 col-sm-6">
+                            <div class="widget">
+                                <div class="row">
+                                    <div class="col-sm-12">
+                                        <img src="images/ghumi2.png" class="pq-footer-logo" alt="gym-footer-logo" />
+                                        <p>
+                                            Our motive is to provide the rides and tours in a
+                                            flexible price because living the life without
+                                            exploring other stuffs like an dumb is such ridiclous
+                                            thing you can do </p>
+                                        <div class="pq-footer-items">
+                                            <i class="fa fa-phone-alt"></i>
+                                            <div class="pq-footer-items-info">
+                                                <a href="tel:+91-000000000000">
+                                                    <span>+91000-000-0000</span>
+                                                </a>
+                                            </div>
+                                        </div>
+                                        <div class="pq-footer-items">
+                                            <i class="fa fa-envelope"></i>
+                                            <div class="pq-footer-items-info">
+                                                <a href="ohyeah@yahoo.com">
+                                                    <span>ohyeah@yahoo.com</span>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-3 col-md-6 col-sm-6">
+                            <div class="widget">
+                                <h1 class="footer-title">Our Services</h1>
+                                <div class="menu-our-services-container">
+                                    <ul id="menu-our-services" class="menu">
+                                        <li class="menu-item">
+                                            <a href="two-wheeler.php">Two Wheelers</a>
+                                        </li>
+                                        <li class="menu-item">
+                                            <a href="four-wheeler.php">Four Wheelers</a>
+                                        </li>
+                                        <li class="menu-item">
+                                            <a href="luxuries.php">Luxuries</a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-3 col-md-6 col-sm-6">
+                            <div class="widget">
+                                <h1 class="footer-title">Contact Us</h1>
+                                <div class="menu-usefull-link-container">
+                                    <ul id="menu-usefull-link" class="menu">
+                                        <li class="menu-item">
+                                            <a href="about.php">About Us</a>
+                                        </li>
+                                        <li class="menu-item">
+                                            <a href="gallery.php">Gallery</a>
+                                        </li>
+                                        <li class="menu-item">
+                                            <a href="contact-us.php">24/7 Hour Support</a>
+                                        </li>
+                                        <li class="menu-item">
+                                            <a href="faqs.php">Faqs</a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-3 col-md-6 col-sm-6">
+                            <div class="widget">
+                                <div class="pq-subscribe-content">
+                                    <h4 class="footer-title text-center">Newsletter</h4>
+                                    <p class="text-center">
+                                        Sign up to get exclusive offers from our favorite Vehicles
+                                    </p>
+                                    <form novalidate>
+                                        <div class="row text-center">
+                                            <div class="col-lg-12">
+                                                <input type="email" name="EMAIL" class="form-control"
+                                                    placeholder="Your email address" />
+                                            </div>
+                                            <div class="col-lg-12">
+                                                <input type="submit" class="w-100 btn btn-primary" value="Subscribe" />
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="pq-copyright-footer">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-12 align-self-center">
+                            <div class="col-md-12 align-self-center">
+                                <span class="pq-copyright">
+                                    COPYRIGHT 2022 GHUMI-GHUMI&#174;CRAZYBOI_14DZ
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!--Footer END-->
+
+    <!--Back To Top START-->
+    <div id="back-to-top">
+        <a class="top" id="top" href="#top">&uarr;</a>
+    </div>
+</body>
+<!-- Jquery File -->
+<script src="jquery/jquery-3.6.3.min.js"></script>
+<!-- Custom JS -->
+<script src="custom/every-pg-custom.js"></script>
+
+
+</html>
