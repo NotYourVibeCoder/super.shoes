@@ -5,16 +5,23 @@ if (isset($_POST['submit'])) {
     $company_name = $_POST['company_name'];
     $vehicle_name = $_POST['vehicle_name'];
     $model_name = $_POST['model_name'];
+    $class = $_POST['class'];
+    // print_r($class);
     $ac_type = $_POST['ac_type'];
     $seater = $_POST['seater'];
     $gear_type = $_POST['gear_type'];
     $luggage_capacity = $_POST['luggage_capacity'];
-    $vehicle_image = $_POST['vehicle_image'];
+
+    $vehicle_image = $_FILES['vehicle_image']['tmp_name'];
+    $image_name = $_FILES['vehicle_image']['name'];
+    move_uploaded_file($vehicle_image, "upload-file/" . $image_name);
+
     $avail_from = $_POST['avail_from'];
     $avail_to = $_POST['avail_to'];
     $with_ac = $_POST['with_ac'];
     $without_ac = $_POST['without_ac'];
-    $sql = "insert into `vehicle`(company,name,model,ac_type,seater,gear_type,luggage_capacity,avail_from,avail_to,with_ac,without_ac,image) values('$company_name','$vehicle_name','$model_name','$ac_type','$seater','$gear_type','$luggage_capacity','$avail_from','$avail_to','$with_ac','$without_ac','$vehicle_image')";
+    $sql = "insert into `vehicle`(company,name,model,ac_type,class,seater,gear_type,luggage_capacity,avail_from,avail_to,with_ac,without_ac,image) 
+    values('$company_name','$vehicle_name','$model_name','$ac_type','$class','$seater','$gear_type','$luggage_capacity','$avail_from','$avail_to','$with_ac','$without_ac','$image_name')";
     $result = mysqli_query($con, $sql);
 }
 ?>
@@ -41,35 +48,49 @@ if (isset($_POST['submit'])) {
 
 <body>
     <div class="theme-bg">
-        <h3 class="fw-bolder text-center text-white py-5">Insert data for vehicle card</h3>
+        <h3 class="fw-bolder text-center text-white py-3">Insert data for vehicle card</h3>
     </div>
     <div class="container p-3">
-        <form method="post">
+        <form method="post" enctype="multipart/form-data">
             <div class="row">
 
                 <div class="mb-3 col-6">
                     <label for="" class="form-label">Company Name</label>
-                    <input type="text" class="form-control col-6" name="company_name" id="" placeholder="Company Name">
+                    <input type="text" class="form-control col-6" name="company_name" id="" placeholder="Company Name"
+                        autocomplete="off">
                 </div>
                 <div class="mb-3 col-6">
                     <label for="" class="form-label">Vehicle Name</label>
-                    <input type="text" class="form-control col-6" name="vehicle_name" id="" placeholder="Vehicle Name">
+                    <input type="text" class="form-control col-6" name="vehicle_name" id="" placeholder="Vehicle Name"
+                        autocomplete="off">
                 </div>
 
 
                 <div class="mb-3 col-6">
                     <label for="" class="form-label">Model Name</label>
-                    <input type="text" class="form-control col-6" name="model_name" id="" placeholder="Model Name">
+                    <input type="text" class="form-control col-6" name="model_name" id="" placeholder="Model Name"
+                        autocomplete="off">
                 </div>
                 <div class="mb-3 col-6">
                     <label for="" class="form-label">AC Type</label>
-                    <input type="text" class="form-control col-6" name="ac_type" id="" placeholder="AC Type">
+                    <input type="text" class="form-control col-6" name="ac_type" id="" placeholder="AC Type"
+                        autocomplete="off">
                 </div>
 
+                <div class="mb-3 col-12">
+                    <label for="" class="form-label">Class</label>
+                    <select class="form-select" name="class" id="">
+                        <option selected disabled>Select Class</option>
+                        <option value="ECONOMY">ECONOMY</option>
+                        <option value="COMBAT">COMBAT</option>
+                        <option value="LUXURY">LUXURY</option>
+                    </select>
+                </div>
 
                 <div class="mb-3 col-6">
                     <label for="" class="form-label">Seats</label>
-                    <input type="text" class="form-control col-6" name="seater" id="" placeholder="How Many Seaters">
+                    <input type="text" class="form-control col-6" name="seater" id="" placeholder="How Many Seaters"
+                        autocomplete="off">
                 </div>
                 <div class="mb-3 col-6">
                     <label for="" class="form-label">Gear</label>
@@ -84,11 +105,11 @@ if (isset($_POST['submit'])) {
                 <div class="mb-3 col-6">
                     <label for="" class="form-label">Luggage capactiy</label>
                     <input type="text" class="form-control col-6" name="luggage_capacity" id=""
-                        placeholder="How much can carry">
+                        placeholder="How much can carry" autocomplete="off">
                 </div>
                 <div class="mb-3 col-6">
                     <label for="" class="form-label">image</label>
-                    <input type="file" class="form-control col-6" name="vehicle_image" id="">
+                    <input type="file" class="form-control col-6" name="vehicle_image" id="" autocomplete="off">
                 </div>
 
 
@@ -113,11 +134,13 @@ if (isset($_POST['submit'])) {
 
                 <div class="mb-3 col-6">
                     <label for="" class="form-label">With AC</label>
-                    <input type="text" class="form-control col-6" name="with_ac" id="" placeholder="With AC Rent">
+                    <input type="text" class="form-control col-6" name="with_ac" id="" placeholder="With AC Rent"
+                        autocomplete="off">
                 </div>
                 <div class="mb-3 col-6">
                     <label for="" class="form-label">Without AC</label>
-                    <input type="text" class="form-control col-6" name="without_ac" id="" placeholder="Without AC Rent">
+                    <input type="text" class="form-control col-6" name="without_ac" id="" placeholder="Without AC Rent"
+                        autocomplete="off">
                 </div>
 
                 <button type="submit" name="submit" class="btn btn-theme">Insert</button>
