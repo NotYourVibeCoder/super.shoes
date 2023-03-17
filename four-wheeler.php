@@ -1,3 +1,10 @@
+<?php
+include 'connect.php';
+
+
+
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -22,10 +29,10 @@
 </head>
 
 <body>
-<!-- modal and navbar START -->
-<?php
-include 'header.php';
-?>
+    <!-- modal and navbar START -->
+    <?php
+    include 'header.php';
+    ?>
     <!-- modal and navbar END -->
     <main>
         <div class="d-flex">
@@ -85,13 +92,36 @@ include 'header.php';
             </div>
 
             <div class="col-10 py-4">
-                <div class="d-flex justify-content-center flex-wrap gap-4">
+                <div class="d-flex px-1 flex-wrap gap-4">
 
-                    <!-- card-1 -->
-                    <div class=" col-md-3 col-12 card shadow border-none width-vehicle-card">
-                        <img src="images/luxury2.jpeg" class="card-img-top" alt="...">
+                    <!-- SELECT Query START -->
+                    <?php
+                    $sql = "select * from `vehicle`";
+                    $result = mysqli_query($con, $sql);
+                    if ($result) {
+
+                        while ($data_vehicle = mysqli_fetch_assoc($result)) {
+
+                            $company = $data_vehicle['company'];
+                            $name = $data_vehicle['name'];
+                            $model = $data_vehicle['model'];
+                            $image = $data_vehicle['image'];
+                            $seater = $data_vehicle['seater'];
+                            $gear_type = $data_vehicle['gear_type'];
+                            $luggage_capacity = $data_vehicle['luggage_capacity'];
+                            $avail_from = $data_vehicle['avail_from'];
+                            $avail_to = $data_vehicle['avail_to'];
+                            $with_ac = $data_vehicle['with_ac'];
+                            $without_ac = $data_vehicle['without_ac'];
+                        }
+                    }
+                    ?>
+                    <!-- SELECT Query END -->
+
+                    <div class="col-md-3 col-12 card shadow border-none width-vehicle-card">
+                        <img src="images/<?php echo $image;?>" class="card-img-top" alt="...">
                         <div class="card-body p-4">
-                            <p class="h3 text-secondary">Swift X3</p>
+                            <p class="h3 text-secondary"><?php echo $company;?> <?php echo $name;?> <?php echo $model;?></p>
                             <div class="d-flex justify-content-between">
                                 <p class="text-secondary">CLASS: ECONOMY</p>
                                 <p class="text-secondary fw-bolder">INR 1000</p>
@@ -109,353 +139,9 @@ include 'header.php';
                             <a href="view-vehicle.php" class="btn btn-theme w-100">Checkout</a>
                         </div>
                     </div>
-                    <!-- card-1 -->
 
-                    <!-- card-2 -->
-                    <div class=" col-md-3 col-12 card shadow border-none width-vehicle-card">
-                        <img src="images/luxury2.jpeg" class="card-img-top" alt="...">
-                        <div class="card-body p-4">
-                            <p class="h3 text-secondary">Swift X3</p>
-                            <div class="d-flex justify-content-between">
-                                <p class="text-secondary">CLASS: ECONOMY</p>
-                                <p class="text-secondary fw-bolder">INR 1000</p>
-                            </div>
 
-                            <div class="row">
-                                <p class="col-6 text-secondary fs-5"><i class="fa-solid fa-car-side theme-color"></i> 4
-                                    Seats</p>
-                                <p class="col-6 text-secondary fs-5"><i class="fa-solid fa-fan theme-color"></i> AC</p>
-                                <p class="col-6 text-secondary fs-5"><i class="fa-solid fa-gear theme-color"></i> Auto
-                                </p>
-                                <p class="col-6 text-secondary fs-5"><i
-                                        class="fa-solid fa-suitcase-rolling theme-color"></i> 1</p>
-                            </div>
-                            <a href="view-vehicle.php" class="btn btn-theme w-100">Checkout</a>
-                        </div>
-                    </div>
-                    <!-- card-2 -->
-                    <!-- card-3 -->
-                    <div class=" col-md-3 col-12 card shadow border-none width-vehicle-card">
-                        <img src="images/luxury2.jpeg" class="card-img-top" alt="...">
-                        <div class="card-body p-4">
-                            <p class="h3 text-secondary">Swift X3</p>
-                            <div class="d-flex justify-content-between">
-                                <p class="text-secondary">CLASS: ECONOMY</p>
-                                <p class="text-secondary fw-bolder">INR 1000</p>
-                            </div>
 
-                            <div class="row">
-                                <p class="col-6 text-secondary fs-5"><i class="fa-solid fa-car-side theme-color"></i> 4
-                                    Seats</p>
-                                <p class="col-6 text-secondary fs-5"><i class="fa-solid fa-fan theme-color"></i> AC</p>
-                                <p class="col-6 text-secondary fs-5"><i class="fa-solid fa-gear theme-color"></i> Auto
-                                </p>
-                                <p class="col-6 text-secondary fs-5"><i
-                                        class="fa-solid fa-suitcase-rolling theme-color"></i> 1</p>
-                            </div>
-                            <a href="view-vehicle.php" class="btn btn-theme w-100">Checkout</a>
-                        </div>
-                    </div>
-                    <!-- card-3 -->
-                    <!-- card-4 -->
-                    <div class=" col-md-3 col-12 card shadow border-none width-vehicle-card">
-                        <img src="images/luxury2.jpeg" class="card-img-top" alt="...">
-                        <div class="card-body p-4">
-                            <p class="h3 text-secondary">Swift X3</p>
-                            <div class="d-flex justify-content-between">
-                                <p class="text-secondary">CLASS: ECONOMY</p>
-                                <p class="text-secondary fw-bolder">INR 1000</p>
-                            </div>
-
-                            <div class="row">
-                                <p class="col-6 text-secondary fs-5"><i class="fa-solid fa-car-side theme-color"></i> 4
-                                    Seats</p>
-                                <p class="col-6 text-secondary fs-5"><i class="fa-solid fa-fan theme-color"></i> AC</p>
-                                <p class="col-6 text-secondary fs-5"><i class="fa-solid fa-gear theme-color"></i> Auto
-                                </p>
-                                <p class="col-6 text-secondary fs-5"><i
-                                        class="fa-solid fa-suitcase-rolling theme-color"></i> 1</p>
-                            </div>
-                            <a href="view-vehicle.php" class="btn btn-theme w-100">Checkout</a>
-                        </div>
-                    </div>
-                    <!-- card-4 -->
-                    <!-- card-5 -->
-                    <div class=" col-md-3 col-12 card shadow border-none width-vehicle-card">
-                        <img src="images/luxury2.jpeg" class="card-img-top" alt="...">
-                        <div class="card-body p-4">
-                            <p class="h3 text-secondary">Swift X3</p>
-                            <div class="d-flex justify-content-between">
-                                <p class="text-secondary">CLASS: ECONOMY</p>
-                                <p class="text-secondary fw-bolder">INR 1000</p>
-                            </div>
-
-                            <div class="row">
-                                <p class="col-6 text-secondary fs-5"><i class="fa-solid fa-car-side theme-color"></i> 4
-                                    Seats</p>
-                                <p class="col-6 text-secondary fs-5"><i class="fa-solid fa-fan theme-color"></i> AC</p>
-                                <p class="col-6 text-secondary fs-5"><i class="fa-solid fa-gear theme-color"></i> Auto
-                                </p>
-                                <p class="col-6 text-secondary fs-5"><i
-                                        class="fa-solid fa-suitcase-rolling theme-color"></i> 1</p>
-                            </div>
-                            <a href="view-vehicle.php" class="btn btn-theme w-100">Checkout</a>
-                        </div>
-                    </div>
-                    <!-- card-5 -->
-                    <!-- card-6 -->
-                    <div class=" col-md-3 col-12 card shadow border-none width-vehicle-card">
-                        <img src="images/luxury2.jpeg" class="card-img-top" alt="...">
-                        <div class="card-body p-4">
-                            <p class="h3 text-secondary">Swift X3</p>
-                            <div class="d-flex justify-content-between">
-                                <p class="text-secondary">CLASS: ECONOMY</p>
-                                <p class="text-secondary fw-bolder">INR 1000</p>
-                            </div>
-
-                            <div class="row">
-                                <p class="col-6 text-secondary fs-5"><i class="fa-solid fa-car-side theme-color"></i> 4
-                                    Seats</p>
-                                <p class="col-6 text-secondary fs-5"><i class="fa-solid fa-fan theme-color"></i> AC</p>
-                                <p class="col-6 text-secondary fs-5"><i class="fa-solid fa-gear theme-color"></i> Auto
-                                </p>
-                                <p class="col-6 text-secondary fs-5"><i
-                                        class="fa-solid fa-suitcase-rolling theme-color"></i> 1</p>
-                            </div>
-                            <a href="view-vehicle.php" class="btn btn-theme w-100">Checkout</a>
-                        </div>
-                    </div>
-                    <!-- card-6 -->
-                    <!-- card-7 -->
-                    <div class=" col-md-3 col-12 card shadow border-none width-vehicle-card">
-                        <img src="images/luxury2.jpeg" class="card-img-top" alt="...">
-                        <div class="card-body p-4">
-                            <p class="h3 text-secondary">Swift X3</p>
-                            <div class="d-flex justify-content-between">
-                                <p class="text-secondary">CLASS: ECONOMY</p>
-                                <p class="text-secondary fw-bolder">INR 1000</p>
-                            </div>
-
-                            <div class="row">
-                                <p class="col-6 text-secondary fs-5"><i class="fa-solid fa-car-side theme-color"></i> 4
-                                    Seats</p>
-                                <p class="col-6 text-secondary fs-5"><i class="fa-solid fa-fan theme-color"></i> AC</p>
-                                <p class="col-6 text-secondary fs-5"><i class="fa-solid fa-gear theme-color"></i> Auto
-                                </p>
-                                <p class="col-6 text-secondary fs-5"><i
-                                        class="fa-solid fa-suitcase-rolling theme-color"></i> 1</p>
-                            </div>
-                            <a href="view-vehicle.php" class="btn btn-theme w-100">Checkout</a>
-                        </div>
-                    </div>
-                    <!-- card-7 -->
-                    <!-- card-8 -->
-                    <div class=" col-md-3 col-12 card shadow border-none width-vehicle-card">
-                        <img src="images/luxury2.jpeg" class="card-img-top" alt="...">
-                        <div class="card-body p-4">
-                            <p class="h3 text-secondary">Swift X3</p>
-                            <div class="d-flex justify-content-between">
-                                <p class="text-secondary">CLASS: ECONOMY</p>
-                                <p class="text-secondary fw-bolder">INR 1000</p>
-                            </div>
-
-                            <div class="row">
-                                <p class="col-6 text-secondary fs-5"><i class="fa-solid fa-car-side theme-color"></i> 4
-                                    Seats</p>
-                                <p class="col-6 text-secondary fs-5"><i class="fa-solid fa-fan theme-color"></i> AC</p>
-                                <p class="col-6 text-secondary fs-5"><i class="fa-solid fa-gear theme-color"></i> Auto
-                                </p>
-                                <p class="col-6 text-secondary fs-5"><i
-                                        class="fa-solid fa-suitcase-rolling theme-color"></i> 1</p>
-                            </div>
-                            <a href="view-vehicle.php" class="btn btn-theme w-100">Checkout</a>
-                        </div>
-                    </div>
-                    <!-- card-8 -->
-                    <!-- card-9 -->
-                    <div class=" col-md-3 col-12 card shadow border-none width-vehicle-card">
-                        <img src="images/luxury2.jpeg" class="card-img-top" alt="...">
-                        <div class="card-body p-4">
-                            <p class="h3 text-secondary">Swift X3</p>
-                            <div class="d-flex justify-content-between">
-                                <p class="text-secondary">CLASS: ECONOMY</p>
-                                <p class="text-secondary fw-bolder">INR 1000</p>
-                            </div>
-
-                            <div class="row">
-                                <p class="col-6 text-secondary fs-5"><i class="fa-solid fa-car-side theme-color"></i> 4
-                                    Seats</p>
-                                <p class="col-6 text-secondary fs-5"><i class="fa-solid fa-fan theme-color"></i> AC</p>
-                                <p class="col-6 text-secondary fs-5"><i class="fa-solid fa-gear theme-color"></i> Auto
-                                </p>
-                                <p class="col-6 text-secondary fs-5"><i
-                                        class="fa-solid fa-suitcase-rolling theme-color"></i> 1</p>
-                            </div>
-                            <a href="view-vehicle.php" class="btn btn-theme w-100">Checkout</a>
-                        </div>
-                    </div>
-                    <!-- card-9-->
-                    <!-- card-10 -->
-                    <div class=" col-md-3 col-12 card shadow border-none width-vehicle-card">
-                        <img src="images/luxury2.jpeg" class="card-img-top" alt="...">
-                        <div class="card-body p-4">
-                            <p class="h3 text-secondary">Swift X3</p>
-                            <div class="d-flex justify-content-between">
-                                <p class="text-secondary">CLASS: ECONOMY</p>
-                                <p class="text-secondary fw-bolder">INR 1000</p>
-                            </div>
-
-                            <div class="row">
-                                <p class="col-6 text-secondary fs-5"><i class="fa-solid fa-car-side theme-color"></i> 4
-                                    Seats</p>
-                                <p class="col-6 text-secondary fs-5"><i class="fa-solid fa-fan theme-color"></i> AC</p>
-                                <p class="col-6 text-secondary fs-5"><i class="fa-solid fa-gear theme-color"></i> Auto
-                                </p>
-                                <p class="col-6 text-secondary fs-5"><i
-                                        class="fa-solid fa-suitcase-rolling theme-color"></i> 1</p>
-                            </div>
-                            <a href="view-vehicle.php" class="btn btn-theme w-100">Checkout</a>
-                        </div>
-                    </div>
-                    <!-- card-10 -->
-                    <!-- card-11 -->
-                    <div class=" col-md-3 col-12 card shadow border-none width-vehicle-card">
-                        <img src="images/luxury2.jpeg" class="card-img-top" alt="...">
-                        <div class="card-body p-4">
-                            <p class="h3 text-secondary">Swift X3</p>
-                            <div class="d-flex justify-content-between">
-                                <p class="text-secondary">CLASS: ECONOMY</p>
-                                <p class="text-secondary fw-bolder">INR 1000</p>
-                            </div>
-
-                            <div class="row">
-                                <p class="col-6 text-secondary fs-5"><i class="fa-solid fa-car-side theme-color"></i> 4
-                                    Seats</p>
-                                <p class="col-6 text-secondary fs-5"><i class="fa-solid fa-fan theme-color"></i> AC</p>
-                                <p class="col-6 text-secondary fs-5"><i class="fa-solid fa-gear theme-color"></i> Auto
-                                </p>
-                                <p class="col-6 text-secondary fs-5"><i
-                                        class="fa-solid fa-suitcase-rolling theme-color"></i> 1</p>
-                            </div>
-                            <a href="view-vehicle.php" class="btn btn-theme w-100">Checkout</a>
-                        </div>
-                    </div>
-                    <!-- card-11 -->
-                    <!-- card-12 -->
-                    <div class=" col-md-3 col-12 card shadow border-none width-vehicle-card">
-                        <img src="images/luxury2.jpeg" class="card-img-top" alt="...">
-                        <div class="card-body p-4">
-                            <p class="h3 text-secondary">Swift X3</p>
-                            <div class="d-flex justify-content-between">
-                                <p class="text-secondary">CLASS: ECONOMY</p>
-                                <p class="text-secondary fw-bolder">INR 1000</p>
-                            </div>
-
-                            <div class="row">
-                                <p class="col-6 text-secondary fs-5"><i class="fa-solid fa-car-side theme-color"></i> 4
-                                    Seats</p>
-                                <p class="col-6 text-secondary fs-5"><i class="fa-solid fa-fan theme-color"></i> AC</p>
-                                <p class="col-6 text-secondary fs-5"><i class="fa-solid fa-gear theme-color"></i> Auto
-                                </p>
-                                <p class="col-6 text-secondary fs-5"><i
-                                        class="fa-solid fa-suitcase-rolling theme-color"></i> 1</p>
-                            </div>
-                            <a href="view-vehicle.php" class="btn btn-theme w-100">Checkout</a>
-                        </div>
-                    </div>
-                    <!-- card-12 -->
-                    <!-- card-13 -->
-                    <div class=" col-md-3 col-12 card shadow border-none width-vehicle-card">
-                        <img src="images/luxury2.jpeg" class="card-img-top" alt="...">
-                        <div class="card-body p-4">
-                            <p class="h3 text-secondary">Swift X3</p>
-                            <div class="d-flex justify-content-between">
-                                <p class="text-secondary">CLASS: ECONOMY</p>
-                                <p class="text-secondary fw-bolder">INR 1000</p>
-                            </div>
-
-                            <div class="row">
-                                <p class="col-6 text-secondary fs-5"><i class="fa-solid fa-car-side theme-color"></i> 4
-                                    Seats</p>
-                                <p class="col-6 text-secondary fs-5"><i class="fa-solid fa-fan theme-color"></i> AC</p>
-                                <p class="col-6 text-secondary fs-5"><i class="fa-solid fa-gear theme-color"></i> Auto
-                                </p>
-                                <p class="col-6 text-secondary fs-5"><i
-                                        class="fa-solid fa-suitcase-rolling theme-color"></i> 1</p>
-                            </div>
-                            <a href="view-vehicle.php" class="btn btn-theme w-100">Checkout</a>
-                        </div>
-                    </div>
-                    <!-- card-13 -->
-                    <!-- card-14 -->
-                    <div class=" col-md-3 col-12 card shadow border-none width-vehicle-card">
-                        <img src="images/luxury2.jpeg" class="card-img-top" alt="...">
-                        <div class="card-body p-4">
-                            <p class="h3 text-secondary">Swift X3</p>
-                            <div class="d-flex justify-content-between">
-                                <p class="text-secondary">CLASS: ECONOMY</p>
-                                <p class="text-secondary fw-bolder">INR 1000</p>
-                            </div>
-
-                            <div class="row">
-                                <p class="col-6 text-secondary fs-5"><i class="fa-solid fa-car-side theme-color"></i> 4
-                                    Seats</p>
-                                <p class="col-6 text-secondary fs-5"><i class="fa-solid fa-fan theme-color"></i> AC</p>
-                                <p class="col-6 text-secondary fs-5"><i class="fa-solid fa-gear theme-color"></i> Auto
-                                </p>
-                                <p class="col-6 text-secondary fs-5"><i
-                                        class="fa-solid fa-suitcase-rolling theme-color"></i> 1</p>
-                            </div>
-                            <a href="view-vehicle.php" class="btn btn-theme w-100">Checkout</a>
-                        </div>
-                    </div>
-                    <!-- card-14 -->
-                    <!-- card-15 -->
-                    <div class=" col-md-3 col-12 card shadow border-none width-vehicle-card">
-                        <img src="images/luxury2.jpeg" class="card-img-top" alt="...">
-                        <div class="card-body p-4">
-                            <p class="h3 text-secondary">Swift X3</p>
-                            <div class="d-flex justify-content-between">
-                                <p class="text-secondary">CLASS: ECONOMY</p>
-                                <p class="text-secondary fw-bolder">INR 1000</p>
-                            </div>
-
-                            <div class="row">
-                                <p class="col-6 text-secondary fs-5"><i class="fa-solid fa-car-side theme-color"></i> 4
-                                    Seats</p>
-                                <p class="col-6 text-secondary fs-5"><i class="fa-solid fa-fan theme-color"></i> AC</p>
-                                <p class="col-6 text-secondary fs-5"><i class="fa-solid fa-gear theme-color"></i> Auto
-                                </p>
-                                <p class="col-6 text-secondary fs-5"><i
-                                        class="fa-solid fa-suitcase-rolling theme-color"></i> 1</p>
-                            </div>
-                            <a href="view-vehicle.php" class="btn btn-theme w-100">Checkout</a>
-                        </div>
-                    </div>
-                    <!-- card-15 -->
-                    <!-- card-16 -->
-                    <div class=" col-md-3 col-12 card shadow border-none width-vehicle-card">
-                        <img src="images/luxury2.jpeg" class="card-img-top" alt="...">
-                        <div class="card-body p-4">
-                            <p class="h3 text-secondary">Swift X3</p>
-                            <div class="d-flex justify-content-between">
-                                <p class="text-secondary">CLASS: ECONOMY</p>
-                                <p class="text-secondary fw-bolder">INR 1000</p>
-                            </div>
-
-                            <div class="row">
-                                <p class="col-6 text-secondary fs-5"><i class="fa-solid fa-car-side theme-color"></i> 4
-                                    Seats</p>
-                                <p class="col-6 text-secondary fs-5"><i class="fa-solid fa-fan theme-color"></i> AC</p>
-                                <p class="col-6 text-secondary fs-5"><i class="fa-solid fa-gear theme-color"></i> Auto
-                                </p>
-                                <p class="col-6 text-secondary fs-5"><i
-                                        class="fa-solid fa-suitcase-rolling theme-color"></i> 1</p>
-                            </div>
-                            <a href="view-vehicle.php" class="btn btn-theme w-100">Checkout</a>
-                        </div>
-                    </div>
-                    <!-- card-16 -->
                     <nav aria-label="Page navigation example" class="col-12 d-flex justify-content-center">
                         <ul class="pagination">
                             <li class="page-item disabled">
