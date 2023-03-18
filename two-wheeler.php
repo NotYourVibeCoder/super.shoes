@@ -126,12 +126,14 @@ include 'header.php';
 
                         <div class="col-md-3 col-12 card shadow border-none width-vehicle-card">
                             <img src="upload-file/<?php echo $image; ?>" class="card-img-top" alt="vehicle image">
-                            <div class="card-body p-4">
-                                <p class="h3 text-secondary">
-                                    <?php echo $company; ?>
-                                    <?php echo $name; ?>
-                                    <?php echo $model; ?>
-                                </p>
+                            <div class="card-body">
+                                    <span class="text-secondary">
+                                        <?php echo $company; ?>
+                                    </span>
+                                    <p class="h3 text-secondary">
+                                        <?php echo $name; ?>
+                                        <?php echo $model; ?>
+                                    </p>
                                 <div class="d-flex justify-content-between">
                                     <p class="text-secondary">CLASS: <?php echo $class; ?></p>
                                     <p class="text-secondary fw-bolder">INR <?php echo $rent; ?></p>

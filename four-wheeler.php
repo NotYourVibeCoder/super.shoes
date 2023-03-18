@@ -127,9 +127,11 @@ include 'connect.php';
 
                             <div class="col-md-3 col-12 card shadow border-none width-vehicle-card">
                                 <img src="upload-file/<?php echo $image;?>" class="card-img-top" alt="vehicle image">
-                                <div class="card-body p-4">
-                                    <p class="h3 text-secondary">
+                                <div class="card-body">
+                                    <span class="text-secondary">
                                         <?php echo $company; ?>
+                                    </span>
+                                    <p class="h3 text-secondary">
                                         <?php echo $name; ?>
                                         <?php echo $model; ?>
                                     </p>
