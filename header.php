@@ -103,7 +103,7 @@
                                                     </ul>
                                                 </li>
                                                 <li class="menu-item menu-item-has-children">
-                                                    <a href="two-wheeler.php">Two Wheelers</a>
+                                                    <a href="two-wheeler.php">Two Wheeler</a>
                                                     <i class="fa fa-chevron-down pq-submenu-icon"></i>
                                                     <ul class="sub-menu">
                                                         <li class="menu-item">

@@ -5,7 +5,7 @@ if (isset($_POST['submit'])) {
     $company_name = $_POST['company_name'];
     $vehicle_name = $_POST['vehicle_name'];
     $model_name = $_POST['model_name'];
-    $class = $_POST['class'];
+    $wheeler = $_POST['wheeler'];
     // print_r($class);
     $ac_type = $_POST['ac_type'];
     $seater = $_POST['seater'];
@@ -20,8 +20,8 @@ if (isset($_POST['submit'])) {
     $avail_to = $_POST['avail_to'];
     $with_ac = $_POST['with_ac'];
     $without_ac = $_POST['without_ac'];
-    $sql = "insert into `vehicle`(company,name,model,ac_type,class,seater,gear_type,luggage_capacity,avail_from,avail_to,with_ac,without_ac,image) 
-    values('$company_name','$vehicle_name','$model_name','$ac_type','$class','$seater','$gear_type','$luggage_capacity','$avail_from','$avail_to','$with_ac','$without_ac','$image_name')";
+    $sql = "insert into `vehicle`(company,name,model,wheeler,ac_type,seater,gear_type,luggage_capacity,avail_from,avail_to,with_ac,without_ac,image) 
+    values('$company_name','$vehicle_name','$model_name','$wheeler','$ac_type','$seater','$gear_type','$luggage_capacity','$avail_from','$avail_to','$with_ac','$without_ac','$image_name')";
     $result = mysqli_query($con, $sql);
 }
 ?>
@@ -78,15 +78,15 @@ if (isset($_POST['submit'])) {
                 </div>
 
                 <div class="mb-3 col-12">
-                    <label for="" class="form-label">Class</label>
-                    <select class="form-select" name="class" id="">
-                        <option selected disabled>Select Class</option>
-                        <option value="ECONOMY">ECONOMY</option>
-                        <option value="COMBAT">COMBAT</option>
-                        <option value="LUXURY">LUXURY</option>
+                    <label for="" class="form-label">Wheeler</label>
+                    <select class="form-select" name="wheeler" id="">
+                        <option selected disabled>How many wheeler Vehicles?</option>
+                        <option value="Four Wheeler">Four Wheeler</option>
+                        <option value="Two Wheeler">Two Wheeler</option>
+                        <option value="Luxury">Luxury</option>
                     </select>
                 </div>
-
+                
                 <div class="mb-3 col-6">
                     <label for="" class="form-label">Seats</label>
                     <input type="text" class="form-control col-6" name="seater" id="" placeholder="How Many Seaters"
@@ -108,7 +108,7 @@ if (isset($_POST['submit'])) {
                         placeholder="How much can carry" autocomplete="off">
                 </div>
                 <div class="mb-3 col-6">
-                    <label for="" class="form-label">image</label>
+                    <label for="" class="form-label">Image</label>
                     <input type="file" class="form-control col-6" name="vehicle_image" id="" autocomplete="off">
                 </div>
 

@@ -69,8 +69,8 @@ include 'header.php';
                 </div>
                 <div class="d-flex mb-3 bg-white shadow">
                     <button class="px-5 py-3 filter-button active-gallery" data-filter="all">All Vehicles</button>
-                    <button class="px-5 py-3 filter-button" data-filter="two">Two Wheelers</button>
-                    <button class="px-5 py-3 filter-button" data-filter="four">Four Wheelers</button>
+                    <button class="px-5 py-3 filter-button" data-filter="two">Two Wheeler</button>
+                    <button class="px-5 py-3 filter-button" data-filter="four">Four Wheeler</button>
                     <button class="px-5 py-3 filter-button" data-filter="luxuries">Luxuries</button>
                 </div>
                 <div class="row">
@@ -236,10 +236,10 @@ include 'header.php';
                                 <div class="menu-our-services-container">
                                     <ul id="menu-our-services" class="menu">
                                         <li class="menu-item">
-                                            <a href="two-wheeler.php">Two Wheelers</a>
+                                            <a href="two-wheeler.php">Two Wheeler</a>
                                         </li>
                                         <li class="menu-item">
-                                            <a href="four-wheeler.php">Four Wheelers</a>
+                                            <a href="four-wheeler.php">Four Wheeler</a>
                                         </li>
                                         <li class="menu-item">
                                             <a href="luxuries.php">Luxuries</a>

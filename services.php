@@ -44,7 +44,7 @@
                     <img src="images/mercedes-vehicle.png" class="card-img-top" alt="...">
 
                     <div class="card-body">
-                        <h5 class="card-title fw-bold">Four Wheelers</h5>
+                        <h5 class="card-title fw-bold">Four Wheeler</h5>
                         <p class="card-text">Some quick example text to build on the card title and make up the bulk of
                             the card's content.</p>
                     </div>
@@ -61,7 +61,7 @@
             </div> -->
                     <img src="images/scooty.png" class="card-img-top" alt="...">
                     <div class="card-body">
-                        <h5 class="card-title  fw-bold">Two Wheelers</h5>
+                        <h5 class="card-title  fw-bold">Two Wheeler</h5>
                         <p class="card-text">Some quick example text to build on the card title and make up the bulk
                             of
                             the
@@ -342,10 +342,10 @@
                                 <div class="menu-our-services-container">
                                     <ul id="menu-our-services" class="menu">
                                         <li class="menu-item">
-                                            <a href="two-wheeler.php">Two Wheelers</a>
+                                            <a href="two-wheeler.php">Two Wheeler</a>
                                         </li>
                                         <li class="menu-item">
-                                            <a href="four-wheeler.php">Four Wheelers</a>
+                                            <a href="four-wheeler.php">Four Wheeler</a>
                                         </li>
                                         <li class="menu-item">
                                             <a href="luxuries.php">Luxuries</a>

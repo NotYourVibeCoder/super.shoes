@@ -261,10 +261,10 @@ include 'header.php';
                                 <div class="menu-our-services-container">
                                     <ul id="menu-our-services" class="menu">
                                         <li class="menu-item">
-                                            <a href="two-wheeler.php">Two Wheelers</a>
+                                            <a href="two-wheeler.php">Two Wheeler</a>
                                         </li>
                                         <li class="menu-item">
-                                            <a href="four-wheeler.php">Four Wheelers</a>
+                                            <a href="four-wheeler.php">Four Wheeler</a>
                                         </li>
                                         <li class="menu-item">
                                             <a href="luxuries.php">Luxuries</a>

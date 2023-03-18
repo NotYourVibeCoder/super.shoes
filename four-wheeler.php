@@ -105,7 +105,7 @@ include 'connect.php';
                             $company = $data_vehicle['company'];
                             $name = $data_vehicle['name'];
                             $model = $data_vehicle['model'];
-                            $class=$data_vehicle['class'];
+                            $wheeler=$data_vehicle['wheeler'];
                             $ac_type=$data_vehicle['ac_type'];
                             $image = $data_vehicle['image'];
                             $seater = $data_vehicle['seater'];
@@ -135,8 +135,7 @@ include 'connect.php';
                                         <?php echo $name; ?>
                                         <?php echo $model; ?>
                                     </p>
-                                    <div class="d-flex justify-content-between">
-                                        <p class="text-secondary">CLASS: <?php echo $class; ?></p>
+                                    <div class="d-flex justify-content-end">
                                         <p class="text-secondary fw-bolder">INR <?php echo $rent; ?></p>
                                     </div>
 
@@ -231,10 +230,10 @@ include 'connect.php';
                                 <div class="menu-our-services-container">
                                     <ul id="menu-our-services" class="menu">
                                         <li class="menu-item">
-                                            <a href="two-wheeler.php">Two Wheelers</a>
+                                            <a href="two-wheeler.php">Two Wheeler</a>
                                         </li>
                                         <li class="menu-item">
-                                            <a href="four-wheeler.php">Four Wheelers</a>
+                                            <a href="four-wheeler.php">Four Wheeler</a>
                                         </li>
                                         <li class="menu-item">
                                             <a href="luxuries.php">Luxuries</a>
