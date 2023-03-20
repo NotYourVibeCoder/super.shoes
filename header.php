@@ -2,6 +2,8 @@
 <html lang="en">
 
 <head>
+    <!-- Favicon -->
+    <link rel="shortcut icon" href="images/ghumi.png" type="image/x-icon">
     <!-- Bootstrap v5.3 -->
     <link href="bootstrap/css/bootstrap.min.css" rel="stylesheet" />
     <script src="bootstrap/js/bootstrap.bundle.min.js"></script>
@@ -11,6 +13,20 @@
     <link rel="stylesheet" href="custom/every-pg-custom.css">
     <!-- fontawesome -->
     <script src="https://kit.fontawesome.com/33b91abd2b.js" crossorigin="anonymous"></script>
+    <style>
+        /* index page carousel custom css START */
+        @media(min-width: 0px) {
+            .relative{
+                position: relative !important;
+            }
+        }
+        @media(min-width: 992px) {
+            .position-lg-absolute {
+                position: absolute !important;
+            }
+        }
+        /* index page carousel custom css END */
+    </style>
 </head>
 
 <body>
@@ -196,11 +212,3 @@
         <!-- navbar END -->
     </header>
 
-</body>
-<!-- jquery js -->
-<script src="jquery/jquery-3.6.3.min.js"></script>
-<!-- custom js -->
-<script src="custom/every-pg-custom.js"></script>
-<!-- Swiper JS -->
-<script src="swiper/swiper-bundle.min.js"></script>
-</html>
