@@ -17,7 +17,7 @@ if (isset($_POST['submit'])) {
     $without_ac = $_POST['without_ac'];
 
     /*++++++++++++++++++++++++++++++++++ 
-            Multiple Image START
+    Multiple Image START
     ++++++++++++++++++++++++++++++++++++*/
     $image_names = '';
     foreach ($_FILES['vehicle_image']['name'] as $key => $value) {
@@ -27,26 +27,26 @@ if (isset($_POST['submit'])) {
         move_uploaded_file($_FILES['vehicle_image']['tmp_name'][$key], "upload-file/" . $value);
         $image_names .= $value . ',';
     }
-    
+
     // Remove the last comma from the image names list
     $image_names = rtrim($image_names, ',');
-    
+
     // Insert vehicle information and image names into vehicle table
     $sql = "insert into `vehicle`(company,name,model,wheeler,ac_type,seater,gear_type,luggage_capacity,avail_from,avail_to,with_ac,without_ac,image) 
         values('$company_name','$vehicle_name','$model_name','$wheeler','$ac_type','$seater','$gear_type','$luggage_capacity','$avail_from','$avail_to','$with_ac','$without_ac', '$image_names')";
     $result = mysqli_query($con, $sql);
-    
+
     /*++++++++++++++++++++++++++++++++++ 
-            Multiple Image END
+    Multiple Image END
     ++++++++++++++++++++++++++++++++++++*/
-    
+
 }
 ?>
 <!DOCTYPE html>
 <html lang="en">
-    
-    <head>
-        <meta charset="UTF-8">
+
+<head>
+    <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>admin</title>
@@ -208,6 +208,7 @@ if (isset($_POST['submit'])) {
                                 <option value="8">Sports & Outdoors</option>
                             </select>
 
+                            <button type="submit" name="submit-vehicle-details" class="btn btn-theme">Insert</button>
 
                         </form>
                     </div>
