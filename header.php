@@ -2,6 +2,7 @@
 <html lang="en">
 
 <head>
+    <title><?php echo $title;?></title>
     <!-- Favicon -->
     <link rel="shortcut icon" href="images/ghumi.png" type="image/x-icon">
     <!-- Bootstrap v5.3 -->

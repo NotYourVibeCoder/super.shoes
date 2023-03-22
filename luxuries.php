@@ -89,42 +89,40 @@ include 'header.php';
 </div>
 
 <div class="col-10 py-4">
-    <div class="d-flex px-1 flex-wrap gap-4">
+                <div class="d-flex px-1 flex-wrap gap-4">
 
-        <!-- SELECT Query START -->
-        <?php
-        $sql = "select * from `vehicle`";
-        $result = mysqli_query($con, $sql);
-        if ($result) {
+                    <!-- SELECT Query START -->
+                    <?php
+                    $sql = "select * from `vehicle`";
+                    $result = mysqli_query($con, $sql);
+                    if ($result) {
 
-            while ($data_vehicle = mysqli_fetch_assoc($result)) {
+                        while ($data_vehicle = mysqli_fetch_assoc($result)) {
+                            
+                            $vehicle_id = $data_vehicle['id'];
+                            $company = $data_vehicle['company'];
+                            $name = $data_vehicle['name'];
+                            $model = $data_vehicle['model'];
+                            $wheeler=$data_vehicle['wheeler'];
+                            $ac_type=$data_vehicle['ac_type'];
 
-                $company = $data_vehicle['company'];
-                $name = $data_vehicle['name'];
-                $model = $data_vehicle['model'];
-                $wheeler=$data_vehicle['wheeler'];
-                $ac_type = $data_vehicle['ac_type'];
-                $image = $data_vehicle['image'];
-                $seater = $data_vehicle['seater'];
-                $gear_type = $data_vehicle['gear_type'];
-                $luggage_capacity = $data_vehicle['luggage_capacity'];
-                $avail_from = $data_vehicle['avail_from'];
-                $avail_to = $data_vehicle['avail_to'];
-                $with_ac = $data_vehicle['with_ac'];
-                $without_ac = $data_vehicle['without_ac'];
+                            $image = explode(',', $data_vehicle['image']);
+                            
+                            $seater = $data_vehicle['seater'];
+                            $gear_type = $data_vehicle['gear_type'];
+                            $luggage_capacity = $data_vehicle['luggage_capacity'];
+                            $avail_from = $data_vehicle['avail_from'];
+                            $avail_to = $data_vehicle['avail_to'];
+                            $with_ac = $data_vehicle['with_ac'];
+                            $without_ac = $data_vehicle['without_ac'];
 
-                if ($ac_type === "AC" || $ac_type === "ac" || $ac_type === "Ac" || $ac_type === "aC") {
-                    $rent = $with_ac;
-                } else {
-                    $rent = $without_ac;
-                }
+                            $rent = ($ac_type==="AC" || $ac_type==="ac" || $ac_type==="Ac" || $ac_type==="aC") ? $rent = $with_ac : $rent=$without_ac ;
+                            ?>
+                            <!-- SELECT Query END -->
 
-                ?>
-                        <!-- SELECT Query END -->
-
-                        <div class="col-md-3 col-12 card shadow border-none width-vehicle-card">
-                            <img src="upload-file/<?php echo $image; ?>" class="card-img-top" alt="vehicle image">
-                            <div class="card-body">
+                            <div class="col-md-3 col-12 card shadow border-none width-vehicle-card">
+                                <img src="upload-file/<?php echo $image[0];?>" class="card-img-top" alt="vehicle image">
+                                <div class="card-body">
                                     <span class="text-secondary">
                                         <?php echo $company; ?>
                                     </span>
@@ -136,38 +134,38 @@ include 'header.php';
                                         <p class="text-secondary fw-bolder">INR <?php echo $rent; ?></p>
                                     </div>
 
-                                <div class="row">
-                                    <p class="col-6 text-secondary fs-5"><i class="fa-solid fa-car-side theme-color"></i> <?php echo $seater; ?>
-                                        Seats</p>
-                                    <p class="col-6 text-secondary fs-5"><i class="fa-solid fa-fan theme-color"></i> <?php echo $ac_type; ?></p>
-                                    <p class="col-6 text-secondary fs-5"><i class="fa-solid fa-gear theme-color"></i> <?php echo $gear_type; ?>
-                                    </p>
-                                    <p class="col-6 text-secondary fs-5"><i
-                                            class="fa-solid fa-suitcase-rolling theme-color"></i>  <?php echo $luggage_capacity; ?></p>
+                                    <div class="row">
+                                        <p class="col-6 text-secondary fs-5"><i class="fa-solid fa-car-side theme-color"></i> <?php echo $seater; ?>
+                                            Seats</p>
+                                        <p class="col-6 text-secondary fs-5"><i class="fa-solid fa-fan theme-color"></i> <?php echo $ac_type; ?></p>
+                                        <p class="col-6 text-secondary fs-5"><i class="fa-solid fa-gear theme-color"></i> <?php echo $gear_type; ?>
+                                        </p>
+                                        <p class="col-6 text-secondary fs-5"><i
+                                                class="fa-solid fa-suitcase-rolling theme-color"></i>  <?php echo $luggage_capacity; ?></p>
+                                    </div>
+                                    <a href="view-vehicle.php?vehicle_id=<?php echo $vehicle_id; ?>" class="btn btn-theme w-100">Checkout</a>
                                 </div>
-                                <a href="view-vehicle.php" class="btn btn-theme w-100">Checkout</a>
                             </div>
-                        </div>
-                        <?php
-            }
-        }
-        ?>
+                            <?php
+                        }
+                    }
+                    ?>
 
-        <nav aria-label="Page navigation example" class="col-12 d-flex justify-content-center">
-            <ul class="pagination">
-                <li class="page-item disabled">
-                    <a class="page-link">Previous</a>
-                </li>
-                <li class="page-item"><a class="page-link" href="#">1</a></li>
-                <li class="page-item"><a class="page-link" href="#">2</a></li>
-                <li class="page-item"><a class="page-link" href="#">3</a></li>
-                <li class="page-item">
-                    <a class="page-link" href="#">Next</a>
-                </li>
-            </ul>
-        </nav>
-    </div>
-</div>
+                    <nav aria-label="Page navigation example" class="col-12 d-flex justify-content-center">
+                        <ul class="pagination">
+                            <li class="page-item disabled">
+                                <a class="page-link">Previous</a>
+                            </li>
+                            <li class="page-item"><a class="page-link" href="#">1</a></li>
+                            <li class="page-item"><a class="page-link" href="#">2</a></li>
+                            <li class="page-item"><a class="page-link" href="#">3</a></li>
+                            <li class="page-item">
+                                <a class="page-link" href="#">Next</a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
 </div>
 
 

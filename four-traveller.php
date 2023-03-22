@@ -98,13 +98,16 @@ include 'connect.php';
                     if ($result) {
 
                         while ($data_vehicle = mysqli_fetch_assoc($result)) {
-
+                            
+                            $vehicle_id = $data_vehicle['id'];
                             $company = $data_vehicle['company'];
                             $name = $data_vehicle['name'];
                             $model = $data_vehicle['model'];
                             $wheeler=$data_vehicle['wheeler'];
-                            $ac_type = $data_vehicle['ac_type'];
-                            $image = $data_vehicle['image'];
+                            $ac_type=$data_vehicle['ac_type'];
+
+                            $image = explode(',', $data_vehicle['image']);
+                            
                             $seater = $data_vehicle['seater'];
                             $gear_type = $data_vehicle['gear_type'];
                             $luggage_capacity = $data_vehicle['luggage_capacity'];
@@ -113,17 +116,12 @@ include 'connect.php';
                             $with_ac = $data_vehicle['with_ac'];
                             $without_ac = $data_vehicle['without_ac'];
 
-                            if ($ac_type === "AC" || $ac_type === "ac" || $ac_type === "Ac" || $ac_type === "aC") {
-                                $rent = $with_ac;
-                            } else {
-                                $rent = $without_ac;
-                            }
-
+                            $rent = ($ac_type==="AC" || $ac_type==="ac" || $ac_type==="Ac" || $ac_type==="aC") ? $rent = $with_ac : $rent=$without_ac ;
                             ?>
                             <!-- SELECT Query END -->
 
                             <div class="col-md-3 col-12 card shadow border-none width-vehicle-card">
-                                <img src="upload-file/<?php echo $image; ?>" class="card-img-top" alt="vehicle image">
+                                <img src="upload-file/<?php echo $image[0];?>" class="card-img-top" alt="vehicle image">
                                 <div class="card-body">
                                     <span class="text-secondary">
                                         <?php echo $company; ?>
@@ -137,22 +135,15 @@ include 'connect.php';
                                     </div>
 
                                     <div class="row">
-                                        <p class="col-6 text-secondary fs-5"><i class="fa-solid fa-car-side theme-color"></i>
-                                            <?php echo $seater; ?>
-                                            Seats
-                                        </p>
-                                        <p class="col-6 text-secondary fs-5"><i class="fa-solid fa-fan theme-color"></i>
-                                            <?php echo $ac_type; ?>
-                                        </p>
-                                        <p class="col-6 text-secondary fs-5"><i class="fa-solid fa-gear theme-color"></i>
-                                            <?php echo $gear_type; ?>
+                                        <p class="col-6 text-secondary fs-5"><i class="fa-solid fa-car-side theme-color"></i> <?php echo $seater; ?>
+                                            Seats</p>
+                                        <p class="col-6 text-secondary fs-5"><i class="fa-solid fa-fan theme-color"></i> <?php echo $ac_type; ?></p>
+                                        <p class="col-6 text-secondary fs-5"><i class="fa-solid fa-gear theme-color"></i> <?php echo $gear_type; ?>
                                         </p>
                                         <p class="col-6 text-secondary fs-5"><i
-                                                class="fa-solid fa-suitcase-rolling theme-color"></i>
-                                            <?php echo $luggage_capacity; ?>
-                                        </p>
+                                                class="fa-solid fa-suitcase-rolling theme-color"></i>  <?php echo $luggage_capacity; ?></p>
                                     </div>
-                                    <a href="view-vehicle.php" class="btn btn-theme w-100">Checkout</a>
+                                    <a href="view-vehicle.php?vehicle_id=<?php echo $vehicle_id; ?>" class="btn btn-theme w-100">Checkout</a>
                                 </div>
                             </div>
                             <?php

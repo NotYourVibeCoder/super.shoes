@@ -1,5 +1,6 @@
     <!-- modal and navbar START -->
     <?php
+    $title = "Home";
     include 'header.php';
     ?>
     <!-- modal and navbar END -->

@@ -1,3 +1,31 @@
+<?php
+include 'connect.php';
+$vehicle_id = $_GET['vehicle_id'];
+$sql = "select * from vehicle where id=$vehicle_id";
+$result = mysqli_query($con, $sql);
+$data_vehicle = mysqli_fetch_assoc($result);
+
+$company = $data_vehicle['company'];
+$name = $data_vehicle['name'];
+$model = $data_vehicle['model'];
+$wheeler = $data_vehicle['wheeler'];
+$ac_type = $data_vehicle['ac_type'];
+
+$image = explode(',', $data_vehicle['image']);
+
+$seater = $data_vehicle['seater'];
+$gear_type = $data_vehicle['gear_type'];
+$luggage_capacity = $data_vehicle['luggage_capacity'];
+$avail_from = $data_vehicle['avail_from'];
+$avail_to = $data_vehicle['avail_to'];
+$with_ac = $data_vehicle['with_ac'];
+$without_ac = $data_vehicle['without_ac'];
+
+$rent = ($ac_type === "AC" || $ac_type === "ac" || $ac_type === "Ac" || $ac_type === "aC") ? $rent = $with_ac : $rent = $without_ac;
+
+?>
+
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -22,10 +50,10 @@
 </head>
 
 <body>
-<!-- modal and navbar START -->
-<?php
-include 'header.php';
-?>
+    <!-- modal and navbar START -->
+    <?php
+    include 'header.php';
+    ?>
     <!-- modal and navbar END -->
     <!-- Start -->
     <main class="container mt-5">
@@ -35,14 +63,14 @@ include 'header.php';
                 <div id="carouselExampleDark" class="carousel carousel-dark slide">
                     <div class="carousel-inner">
                         <div class="carousel-item active">
-                            <img src="images/cycle5.png" class="d-block w-100" alt="...">
+                            <img src="upload-file/<?php echo $image[0]; ?>" class="d-block w-100" alt="...">
                         </div>
                         <div class="carousel-item">
-                            <img src="images/cycle4.png" class="d-block w-100" alt="...">
+                            <img src="upload-file/<?php echo $image[1]; ?>" class="d-block w-100" alt="...">
 
                         </div>
                         <div class="carousel-item">
-                            <img src="images/cycle6.png" class="d-block w-100" alt="...">
+                            <img src="upload-file/<?php echo $image[2]; ?>" class="d-block w-100" alt="...">
                         </div>
                         <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleDark"
                             data-bs-slide="prev">
@@ -58,13 +86,13 @@ include 'header.php';
 
                     <div class="carousel-indicators justify-content-start"
                         style="position: relative; margin-right: 0; margin-left: 0;">
-                        <img src="images/cycle5.png" style="width: 32.5%; height: auto; padding: auto;"
+                        <img src="upload-file/<?php echo $image[0]; ?>" style="width: 32.5%; height: auto; padding: auto;"
                             data-bs-target="#carouselExampleDark" data-bs-slide-to="0" class="active"
                             aria-current="true" aria-label="Slide 1" alt="other_photos">
-                        <img src="images/cycle4.png" style="width: 32.5%; height: auto; padding: auto;"
+                        <img src="upload-file/<?php echo $image[1]; ?>" style="width: 32.5%; height: auto; padding: auto;"
                             data-bs-target="#carouselExampleDark" data-bs-slide-to="1" aria-label="Slide 2"
                             alt="other_photos">
-                        <img src="images/cycle6.png" style="width: 32.5%; height: auto; padding: auto;"
+                        <img src="upload-file/<?php echo $image[2]; ?>" style="width: 32.5%; height: auto; padding: auto;"
                             data-bs-target="#carouselExampleDark" data-bs-slide-to="2" aria-label="Slide 3"
                             alt="other_photos">
                     </div>
@@ -73,13 +101,21 @@ include 'header.php';
             <!-- carousel END  -->
             <!-- Vehicle Info START -->
             <div class="col-12 col-lg-6">
-                <h3 class="fw-bolder">Firefox Viper 26 D Mountain Bike</h3>
+                <h3 class="fw-bolder">
+                    <?php echo $company;
+                    echo " ";
+                    echo $name;
+                    echo " ";
+                    echo $model; ?>
+                </h3>
                 <div class="d-flex justify-content-between">
                     <p><i class="fa-solid fa-star theme-color"></i><i class="fa-solid fa-star theme-color"></i><i
                             class="fa-solid fa-star theme-color"></i><i
                             class="fa-solid fa-star-half-stroke theme-color"></i><i
                             class="fa-sharp fa-regular fa-star theme-color"></i></p>
-                    <p class="fw-bolder text-secondary">Rent/Day: $350</p>
+                    <p class="fw-bolder text-secondary">Rent/Day:
+                        <?php echo $rent; ?>
+                    </p>
                 </div>
                 <p class="text-secondary">Lorem ipsum dolor sit amet consectetur adipisicing elit. At numquam animi
                     dolore ipsa, illo quisquam deleniti quidem nam ex tempora repellendus. Delectus doloribus nostrum
