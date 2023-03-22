@@ -1,5 +1,8 @@
 <?php
 include 'connect.php';
+/* +++++++++++++++++++++++++++++
+Vehicle Overview START
++++++++++++++++++++++++++++++++*/
 if (isset($_POST['submit'])) {
 
     $company_name = $_POST['company_name'];
@@ -38,9 +41,45 @@ if (isset($_POST['submit'])) {
 
     /*++++++++++++++++++++++++++++++++++ 
     Multiple Image END
-    ++++++++++++++++++++++++++++++++++++*/
+    ++++++++++++++++++++++++++++++++++++*/    
+}
+/* +++++++++++++++++++++++++++++
+Vehicle Overview START
++++++++++++++++++++++++++++++++*/
+
+/* +++++++++++++++++++++++++++++
+Vehicle Details START
++++++++++++++++++++++++++++++++*/
+
+if (isset($_POST['submit-vehicle-details'])) {
+
+    $description=$_POST['description'];
+    $mileage=$_POST['mileage'];
+    $fuel=$_POST['fuel'];
+    
+
+    $internal_feature=implode(',',$_POST['internal_feature']);
+
+    $external_feature=implode(',',$_POST['external_feature']);
+
+    
+    $rating=$_POST['rating'];
+    
+    // echo $internal_feature;
+    // echo "<br>";
+    // echo $external_feature;
+    // echo $rating;
+    // die();
+    
+    
+    $sql = "insert into `vehicle_details`(description,mileage,fuel,internal_feature,external_feature,rating)
+    values('$description','$mileage','$fuel','$internal_feature','$external_feature','$rating')";
+    $result = mysqli_query($con, $sql);
 
 }
+/* +++++++++++++++++++++++++++++
+Vehicle Details END
++++++++++++++++++++++++++++++++*/
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -60,9 +99,6 @@ if (isset($_POST['submit'])) {
 
 <body>
 
-    <!-- ++++++++++++++++++++++++++++++++
-                    START
-+++++++++++++++++++++++++++++++++++++++++++++ -->
 
     <div class="container-fluid">
         <p class="d-flex justify-content-end gap-2 mt-1">
@@ -75,6 +111,9 @@ if (isset($_POST['submit'])) {
                 aria-expanded="false" aria-controls="vehicleDetails">Vehicle Details</a>
         </p>
         <div class="row">
+            <!-- ++++++++++++++++++++++++++++++++
+                         Vehicle Overview  START
+        +++++++++++++++++++++++++++++++++++++++++++++ -->
             <div class="col">
                 <div class="collapse multi-collapse" id="vehicleOverview">
                     <div class="border">
@@ -181,45 +220,141 @@ if (isset($_POST['submit'])) {
 
                             </form>
                         </div>
-
                     </div>
                 </div>
             </div>
+            <!-- ++++++++++++++++++++++++++++++++
+                        Vehicle Overview END
+        +++++++++++++++++++++++++++++++++++++++++++++ -->
 
+            <!-- ++++++++++++++++++++++++++++++++
+                        Vehicle Details START
+        +++++++++++++++++++++++++++++++++++++++++++++ -->
             <div class="col">
                 <div class="collapse multi-collapse" id="vehicleDetails">
                     <div class="border">
+
                         <div class="theme-bg">
                             <h3 class="fw-bolder text-center text-white py-3">Insert details for vehicle </h3>
                         </div>
                         <form action="" method="post">
+                            <div class="container">
 
-                            <label>
-                                Multi-select
-                            </label>
-                            <select id="multiselect" multiple="">
-                                <option value="1">Books</option>
-                                <option value="2">Movies, Music & Games</option>
-                                <option value="3">Electronics & Computers</option>
-                                <option value="4">Home, Garden & Tools</option>
-                                <option value="5">Health & Beauty</option>
-                                <option value="6">Toys, Kids & Baby</option>
-                                <option value="7">Clothing & Jewelry</option>
-                                <option value="8">Sports & Outdoors</option>
-                            </select>
+                                <div class="row">
 
-                            <button type="submit" name="submit-vehicle-details" class="btn btn-theme">Insert</button>
+                                    <div class="mb-3">
+                                        <label for="" class="form-label">Description</label>
+                                        <textarea class="form-control" name="description" id="" rows="3"></textarea>
+                                    </div>
 
+                                    <div class="mb-3">
+                                        <label for="" class="form-label">Mileage</label>
+                                        <input type="text" class="form-control" name="mileage" id="" placeholder="">
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="" class="form-label">Fuel</label>
+                                        <select class="form-select form-select-lg" name="fuel" id="">
+                                            <option disabled selected>Select one</option>
+                                            <option value="">Petrol</option>
+                                            <option value="">Diesel</option>
+                                        </select>
+                                    </div>
+
+
+                                    <div class="mb-3">
+                                        <label for="" class="form-label">
+                                            Internal features
+                                        </label>
+                                        <select id="multiselect" name="internal_feature[]" multiple
+                                            class="form-select form-select-lg">
+                                            <option value="A/C fulltime">A/C fulltime</option>
+                                            <option value="Audio Music">Audio Music</option>
+                                            <option value="Video Music">Video Music</option>
+                                            <option value="Special Set">Special Set</option>
+                                            <option value="Fire exit">Fire exit</option>
+                                            <option value="Sound Proof">Sound Proof</option>
+                                            <option value="Statellite Tracker">Statellite Tracker</option>
+                                            <option value="Car Heater">Car Heater</option>
+                                            <option value="Mineral Water">Mineral Water</option>
+                                            <option value="Cold Drinks">Cold Drinks</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="" class="form-label">
+                                            External features
+                                        </label>
+                                        <select id="multiselect" name="external_feature[]" multiple
+                                            class="form-select form-select-lg">
+                                            <option value="4 Doors">4 Doors</option>
+                                            <option value="2 Outlooking Glass">2 Outlooking Glass</option>
+                                            <option value="Awesome Balance System">Awesome Balance System</option>
+                                            <option value="Powerful Head Light">Powerful Head Light</option>
+                                            <option value="Backup Fuel">Backup Fuel</option>
+                                            <option value="Emergency Break">Emergency Break</option>
+                                            <option value="Emergency Safety Tools">Emergency Safety Tools</option>
+                                        </select>
+
+                                        <div class="row gap-4 mt-3">
+                                            <label class="col-12" for="">Rating</label>
+                                            <div class="d-flex gap-4">
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="radio" value="1" name="rating"
+                                                        id="1">
+                                                    <label class="form-check-label" for="1">
+                                                        1
+                                                    </label>
+                                                </div>
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="radio" value="2" name="rating"
+                                                        id="2">
+                                                    <label class="form-check-label" for="2">
+                                                        2
+                                                    </label>
+                                                </div>
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="radio" value="3" name="rating"
+                                                        id="3">
+                                                    <label class="form-check-label" for="3">
+                                                        3
+                                                    </label>
+                                                </div>
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="radio" value="4" name="rating"
+                                                        id="4">
+                                                    <label class="form-check-label" for="4">
+                                                        4
+                                                    </label>
+                                                </div>
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="radio" value="5" name="rating"
+                                                        id="5">
+                                                    <label class="form-check-label" for="5">
+                                                        5
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        </div>
+
+
+
+                                        <button type="submit" name="submit-vehicle-details"
+                                            class="btn btn-theme mt-3 w-100">Insert</button>
+                                    </div>
+
+                                </div>
+
+                            </div>
                         </form>
                     </div>
                 </div>
             </div>
+            <!-- ++++++++++++++++++++++++++++++++
+                            Vehicle Details END
+            +++++++++++++++++++++++++++++++++++++++++++++ -->
         </div>
-
     </div>
-    <!-- ++++++++++++++++++++++++++++++++
-                    END
-+++++++++++++++++++++++++++++++++++++++++++++ -->
 
 
     <!--Back To Top Start-->

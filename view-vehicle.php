@@ -202,19 +202,6 @@ $rent = ($ac_type === "AC" || $ac_type === "ac" || $ac_type === "Ac" || $ac_type
                         <p class="text-secondary fw-bolder"><span class="fw-bolder fs-3">-- </span> Car Heater</p>
                         <p class="text-secondary fw-bolder"><span class="fw-bolder fs-3">-- </span> Mineral Water</p>
                         <p class="text-secondary fw-bolder"><span class="fw-bolder fs-3">-- </span> Cold Drinks</p>
-                        <p class="text-secondary fw-bolder"><span class="fw-bolder fs-3">-- </span> External features:
-                        </p>
-                        <p class="text-secondary fw-bolder"><span class="fw-bolder fs-3">-- </span> 4 Doors</p>
-                        <p class="text-secondary fw-bolder"><span class="fw-bolder fs-3">-- </span> 2 Outlooking Glass
-                        </p>
-                        <p class="text-secondary fw-bolder"><span class="fw-bolder fs-3">-- </span> Awesome Balance
-                            System</p>
-                        <p class="text-secondary fw-bolder"><span class="fw-bolder fs-3">-- </span> Powerful Head Light
-                        </p>
-                        <p class="text-secondary fw-bolder"><span class="fw-bolder fs-3">-- </span> Backup Fuel</p>
-                        <p class="text-secondary fw-bolder"><span class="fw-bolder fs-3">-- </span> Emergency Break</p>
-                        <p class="text-secondary fw-bolder"><span class="fw-bolder fs-3">-- </span> Emergency Safety
-                            Tools</p>
                     </div>
                     <div class="col-6">
                         <h3 class="fw-bolder">External features:</h3>
