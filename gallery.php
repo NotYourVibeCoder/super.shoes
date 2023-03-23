@@ -15,7 +15,7 @@
 
 
     <script src="bootstrap/js/bootstrap.bundle.min.js"></script>
-    <!-- fontawesome -->
+    <!-- fontawesome crazyboi_14dz -->
     <script src="https://kit.fontawesome.com/33b91abd2b.js" crossorigin="anonymous"></script>
     <style>
 

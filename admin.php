@@ -44,7 +44,7 @@ if (isset($_POST['submit'])) {
     ++++++++++++++++++++++++++++++++++++*/    
 }
 /* +++++++++++++++++++++++++++++
-Vehicle Overview START
+Vehicle Overview END
 +++++++++++++++++++++++++++++++*/
 
 /* +++++++++++++++++++++++++++++
@@ -254,10 +254,10 @@ Vehicle Details END
 
                                     <div class="mb-3">
                                         <label for="" class="form-label">Fuel</label>
-                                        <select class="form-select form-select-lg" name="fuel" id="">
+                                        <select class="form-select" name="fuel" id="">
                                             <option disabled selected>Select one</option>
-                                            <option value="">Petrol</option>
-                                            <option value="">Diesel</option>
+                                            <option value="Petrol">Petrol</option>
+                                            <option value="Diesel">Diesel</option>
                                         </select>
                                     </div>
 
@@ -267,7 +267,7 @@ Vehicle Details END
                                             Internal features
                                         </label>
                                         <select id="multiselect" name="internal_feature[]" multiple
-                                            class="form-select form-select-lg">
+                                            class="form-select">
                                             <option value="A/C fulltime">A/C fulltime</option>
                                             <option value="Audio Music">Audio Music</option>
                                             <option value="Video Music">Video Music</option>
@@ -286,7 +286,7 @@ Vehicle Details END
                                             External features
                                         </label>
                                         <select id="multiselect" name="external_feature[]" multiple
-                                            class="form-select form-select-lg">
+                                            class="form-select">
                                             <option value="4 Doors">4 Doors</option>
                                             <option value="2 Outlooking Glass">2 Outlooking Glass</option>
                                             <option value="Awesome Balance System">Awesome Balance System</option>
