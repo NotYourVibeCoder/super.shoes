@@ -27,10 +27,10 @@
 </head>
 
 <body>
-  <!-- modal and navbar START -->
-<?php
-include 'header.php';
-?>
+    <!-- modal and navbar START -->
+    <?php
+    include 'header.php';
+    ?>
     <!-- modal and navbar END -->
     <main>
         <div class="container-fluid">
@@ -68,135 +68,13 @@ include 'header.php';
                                             <p class="col-6 text-secondary fs-5"><i
                                                     class="fa-solid fa-suitcase-rolling theme-color"></i> 1 Baggage</p>
                                         </div>
-                                        <a href="" class="btn btn-theme">BOOK NOW</a>
-                                        <a href="" class="btn btn-danger">REMOVE</a>
+                                        <a href="" class="btn btn-danger col-12">Cancel</a>
                                     </div>
                                 </div>
                             </div>
 
                         </div>
                         <!-- booking data-1 END -->
-
-                        <!-- booking data-2 START -->
-                        <div class="col-lg-12 ">
-
-                            <div class="card border-0 mb-4 shadow">
-                                <div class="row">
-                                    <img src="images/bmw-bike.jpg" class="col-lg-5 col-12" style="" alt="">
-                                    <div class="card-body col-lg-7 col-12 p-4">
-                                        <p class="h3 text-secondary">BMW Chopper</p>
-                                        <div class="d-flex justify-content-between">
-                                            <p class="text-secondary">CLASS: Sports</p>
-                                            <p class="text-secondary fw-bolder">INR 4000</p>
-                                        </div>
-
-                                        <div class="row">
-                                            <p class="col-6 text-secondary fs-5"><i
-                                                    class="fa-solid fa-car-side theme-color"></i> 1 Seats</p>
-                                            <p class="col-6 text-secondary fs-5"><i
-                                                    class="fa-solid fa-gear theme-color"></i> Manual</p>
-                                            <p class="col-6 text-secondary fs-5"> <i
-                                                    class="fa-solid fa-suitcase-rolling theme-color"></i> 0 Baggage</p>
-                                        </div>
-                                        <a href="" class="btn btn-theme">BOOK NOW</a>
-                                        <a href="" class="btn btn-danger">REMOVE</a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- booking data-2 END -->
-
-                        <!-- booking data-3 START -->
-                        <div class="col-lg-12 ">
-
-                            <div class="card border-0 mb-4 shadow">
-                                <div class="row">
-                                    <img src="images/traveller4.png" class="col-lg-5 col-12" style="" alt="">
-                                    <div class="card-body col-lg-7 col-12 p-4">
-                                        <p class="h3 text-secondary">Land Rover Defender Melville</p>
-                                        <div class="d-flex justify-content-between">
-                                            <p class="text-secondary">CLASS: COMBAT</p>
-                                            <p class="text-secondary fw-bolder">INR 4000</p>
-                                        </div>
-
-                                        <div class="row">
-                                            <p class="col-6 text-secondary fs-5"><i
-                                                    class="fa-solid fa-car-side theme-color"></i> 6 Seats</p>
-                                            <p class="col-6 text-secondary fs-5"><i
-                                                    class="fa-solid fa-fan theme-color"></i> AC</p>
-                                            <p class="col-6 text-secondary fs-5"><i
-                                                    class="fa-solid fa-gear theme-color"></i> Auto</p>
-                                            <p class="col-6 text-secondary fs-5"><i
-                                                    class="fa-solid fa-suitcase-rolling theme-color"></i> 2 Baggage</p>
-                                        </div>
-                                        <a href="" class="btn btn-theme">BOOK NOW</a>
-                                        <a href="" class="btn btn-danger">REMOVE</a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- booking data-3 END -->
-
-                        <!-- booking data-4 START -->
-                        <div class="col-lg-12 ">
-                            <div class="card border-0 mb-4 shadow">
-                                <div class="row">
-                                    <img src="images/fourw2.png" class="col-lg-5 col-12" style="" alt="">
-                                    <div class="card-body col-lg-7 col-12 p-4">
-                                        <p class="h3 text-secondary">Nissan X-Trail</p>
-                                        <div class="d-flex justify-content-between">
-                                            <p class="text-secondary">CLASS: ECONOMY</p>
-                                            <p class="text-secondary fw-bolder">INR 2000</p>
-                                        </div>
-
-                                        <div class="row">
-                                            <p class="col-6 text-secondary fs-5"><i
-                                                    class="fa-solid fa-car-side theme-color"></i> 4 Seats</p>
-                                            <p class="col-6 text-secondary fs-5"><i
-                                                    class="fa-solid fa-fan theme-color"></i> AC</p>
-                                            <p class="col-6 text-secondary fs-5"><i
-                                                    class="fa-solid fa-gear theme-color"></i> Auto</p>
-                                            <p class="col-6 text-secondary fs-5"><i
-                                                    class="fa-solid fa-suitcase-rolling theme-color"></i> 1 Baggage</p>
-                                        </div>
-                                        <a href="" class="btn btn-theme">BOOK NOW</a>
-                                        <a href="" class="btn btn-danger">REMOVE</a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- booking data-4 END -->
-                        <!-- booking data-5 START -->
-                        <div class="col-lg-12 ">
-
-                            <div class="card border-0 mb-4 shadow ">
-                                <div class="row">
-                                    <img src="images/audi-vehicle.png" class="col-lg-5 col-12" style="" alt="">
-                                    <div class="card-body col-lg-7 col-12 p-4">
-                                        <p class="h3 text-secondary">Audi A3</p>
-                                        <div class="d-flex justify-content-between">
-                                            <p class="text-secondary">CLASS: ECONOMY</p>
-                                            <p class="text-secondary fw-bolder">INR 4000</p>
-                                        </div>
-
-                                        <div class="row">
-                                            <p class="col-6 text-secondary fs-5"><i
-                                                    class="fa-solid fa-car-side theme-color"></i> 4 Seats</p>
-                                            <p class="col-6 text-secondary fs-5"><i
-                                                    class="fa-solid fa-fan theme-color"></i> AC</p>
-                                            <p class="col-6 text-secondary fs-5"><i
-                                                    class="fa-solid fa-gear theme-color"></i> Auto</p>
-                                            <p class="col-6 text-secondary fs-5"><i
-                                                    class="fa-solid fa-suitcase-rolling theme-color"></i> 1 Baggage</p>
-                                        </div>
-                                        <a href="" class="btn btn-theme">BOOK NOW</a>
-                                        <a href="" class="btn btn-danger">REMOVE</a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- booking data-5 END -->
-
                     </div>
                 </div>
                 <!--booking first side START-->

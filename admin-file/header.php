@@ -64,27 +64,56 @@
             <div class="sidebar-heading">
                 Operations
             </div>
-
-            <!--Nav Item - Insert  -->
+            
+            <!-- Nav Item - Vehicle -->
             <li class="nav-item">
-                <a class="nav-link" href="insert.php">
-                    <i class="fas fa-fw fa-bug"></i>
-                    <span>Insert</span></a>
+                <a class="nav-link" href="vehicle.php">
+                    <i class="fas fa-fw fa-car-side"></i>
+                    <span>Vehicle</span></a>
             </li>
 
-            <!--Nav Item - Update  -->
+            <!-- Nav Item - Booking -->
             <li class="nav-item">
+                <a class="nav-link" href="booking.php">
+                    <i class="fas fa-fw fa-book"></i>
+                    <span>Booking</span></a>
+            </li>
+
+            <!-- Nav Item - Wishlist -->
+            <li class="nav-item">
+                <a class="nav-link" href="wishlist.php">
+                    <i class="fas fa-fw fa-heart"></i>
+                    <span>Wishlist</span></a>
+            </li>
+            
+            <!-- Nav Item - Contact -->
+            
+            <li class="nav-item">
+                <a class="nav-link" href="contact.php">
+                    <i class="fas fa-fw fa-comments"></i>
+                    <span>Contact</span></a>
+            </li>
+
+            <!--Nav Item - Insert  -->
+            <!-- <li class="nav-item">
+                <a class="nav-link" href="insert-vehicle.php">
+                    <i class="fas fa-fw fa-bug"></i>
+                    <span>Insert</span></a>
+            </li> -->
+
+            <!--Nav Item - Update  -->
+            <!-- <li class="nav-item">
                 <a class="nav-link" href="insertVehicleDetail.php">
                     <i class="fas fa-fw fa-screwdriver"></i>
                     <span>Update</span></a>
-            </li>
+            </li> -->
 
             <!-- Nav Item - Tables -->
-            <li class="nav-item">
+            <!-- <li class="nav-item">
                 <a class="nav-link" href="tables.php">
                     <i class="fas fa-fw fa-table"></i>
                     <span>View Data</span></a>
-            </li>
+            </li> -->
 
             <!-- Divider -->
             <hr class="sidebar-divider d-none d-md-block">
@@ -133,7 +162,7 @@
                             <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button"
                                 data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                 <span class="mr-2 d-none d-lg-inline text-gray-600 small">Admin</span>
-                                <img class="img-profile rounded-circle" src="img/undraw_profile.svg">
+                                <img class="img-profile rounded-circle" src="img/belu_gang.jpeg">
                             </a>
                             <!-- Dropdown - User Information -->
                             <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in"
@@ -154,12 +183,3 @@
 
                 </nav>
                 <!-- End of Topbar -->
-
-
-
-                <!-- </div> -->
-                <!-- End of Main Content -->
-                <!-- </div> -->
-                <!-- End of Content Wrapper -->
-                <!-- </div> -->
-                <!-- End of Page Wrapper -->

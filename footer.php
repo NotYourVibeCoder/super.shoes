@@ -10,6 +10,9 @@
     <script src="bootstrap/js/bootstrap.bundle.min.js"></script>
     <!-- fontawesome -->
     <script src="https://kit.fontawesome.com/33b91abd2b.js" crossorigin="anonymous"></script>
+
+    <link rel="stylesheet" href="admin-file/vendor/fontawesome-free/css/all.min.css">
+    
 </head>
 <body>
     <footer id="pq-footer">
@@ -144,7 +147,7 @@
 
     <!--Back To Top Start-->
     <div id="back-to-top">
-        <a class="top" id="top" href="#top">&uarr;</a>
+        <a class="top fas fa-angle-up" id="top" href="#top"></a>
     </div>
     <!--Back To Top End-->
 </body>

@@ -67,7 +67,7 @@ Vehicle Details END
                 <label for="" class="form-label">
                     Internal features
                 </label>
-                <select id="multiselect" name="internal_feature[]" multiple class="select2 w-100">
+                <select id="multiselect" name="internal_feature[]" multiple class="form-select w-100">
                     <option value="A/C fulltime">A/C fulltime</option>
                     <option value="Audio Music">Audio Music</option>
                     <option value="Video Music">Video Music</option>

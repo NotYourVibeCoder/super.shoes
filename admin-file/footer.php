@@ -48,7 +48,7 @@
 <script src="vendor/jquery/jquery.min.js"></script>
 <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
 <!-- Bootstrap v5.3 -->
-<script src="../bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="bootstrap/js/bootstrap.bundle.min.js"></script>
 
 <!-- Core plugin JavaScript-->
 <script src="vendor/jquery-easing/jquery.easing.min.js"></script>
@@ -69,15 +69,9 @@
 <script src="../jquery/select2.min.js"></script>
 <script>
     $(document).ready(function () {
-
-        // $('#multi-select1').select2({
-            //     placeholder: 'Choose the features',
-        // });
-        // $('.select2').select2('destroy');
         $('.select2').select2({
             placeholder: 'Choose the features',
         });
-
     });
 </script>
 </body>

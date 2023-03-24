@@ -571,7 +571,7 @@
 
     <!--Back To Top Start-->
     <div id="back-to-top">
-        <a class="top" id="top" href="#top">&uarr;</a>
+        <a class="top fas fa-angle-up" id="top" href="#top"></a>
     </div>
     <!--Back To Top End-->
 </body>
