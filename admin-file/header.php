@@ -64,7 +64,7 @@
             <div class="sidebar-heading">
                 Operations
             </div>
-            
+
             <!-- Nav Item - Vehicle -->
             <li class="nav-item">
                 <a class="nav-link" href="vehicle.php">
@@ -85,35 +85,14 @@
                     <i class="fas fa-fw fa-heart"></i>
                     <span>Wishlist</span></a>
             </li>
-            
+
             <!-- Nav Item - Contact -->
-            
+
             <li class="nav-item">
                 <a class="nav-link" href="contact.php">
                     <i class="fas fa-fw fa-comments"></i>
                     <span>Contact</span></a>
             </li>
-
-            <!--Nav Item - Insert  -->
-            <!-- <li class="nav-item">
-                <a class="nav-link" href="insert-vehicle.php">
-                    <i class="fas fa-fw fa-bug"></i>
-                    <span>Insert</span></a>
-            </li> -->
-
-            <!--Nav Item - Update  -->
-            <!-- <li class="nav-item">
-                <a class="nav-link" href="insertVehicleDetail.php">
-                    <i class="fas fa-fw fa-screwdriver"></i>
-                    <span>Update</span></a>
-            </li> -->
-
-            <!-- Nav Item - Tables -->
-            <!-- <li class="nav-item">
-                <a class="nav-link" href="tables.php">
-                    <i class="fas fa-fw fa-table"></i>
-                    <span>View Data</span></a>
-            </li> -->
 
             <!-- Divider -->
             <hr class="sidebar-divider d-none d-md-block">

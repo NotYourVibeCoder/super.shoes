@@ -1,7 +1,9 @@
 <?php
 include 'connect.php';
 $vehicle_id = $_GET['vehicle_id'];
-$sql = "select * from vehicle where id=$vehicle_id";
+$sql = "SELECT vehicle.*,vehicle_details.* FROM vehicle,vehicle_details 
+        WHERE vehicle.id=$vehicle_id=vehicle_details.vehicle_id=$vehicle_id";
+
 $result = mysqli_query($con, $sql);
 $data_vehicle = mysqli_fetch_assoc($result);
 
@@ -20,9 +22,19 @@ $avail_from = $data_vehicle['avail_from'];
 $avail_to = $data_vehicle['avail_to'];
 $with_ac = $data_vehicle['with_ac'];
 $without_ac = $data_vehicle['without_ac'];
-
 $rent = ($ac_type === "AC" || $ac_type === "ac" || $ac_type === "Ac" || $ac_type === "aC") ? $rent = $with_ac : $rent = $without_ac;
 
+$description = $data_vehicle['description'];
+$mileage = $data_vehicle['mileage'];
+$fuel = $data_vehicle['fuel'];
+
+$internal_feature = explode(',', $data_vehicle['internal_feature']);
+$external_feature = explode(',', $data_vehicle['external_feature']);
+
+$rating = $data_vehicle['rating'];
+
+// print_r($internal_feature);
+// die();
 ?>
 
 
@@ -86,15 +98,16 @@ $rent = ($ac_type === "AC" || $ac_type === "ac" || $ac_type === "Ac" || $ac_type
 
                     <div class="carousel-indicators justify-content-start"
                         style="position: relative; margin-right: 0; margin-left: 0;">
-                        <img src="upload-file/<?php echo $image[0]; ?>" style="width: 32.5%; height: auto; padding: auto;"
-                            data-bs-target="#carouselExampleDark" data-bs-slide-to="0" class="active"
-                            aria-current="true" aria-label="Slide 1" alt="other_photos">
-                        <img src="upload-file/<?php echo $image[1]; ?>" style="width: 32.5%; height: auto; padding: auto;"
-                            data-bs-target="#carouselExampleDark" data-bs-slide-to="1" aria-label="Slide 2"
+                        <img src="upload-file/<?php echo $image[0]; ?>"
+                            style="width: 32.5%; height: auto; padding: auto;" data-bs-target="#carouselExampleDark"
+                            data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"
                             alt="other_photos">
-                        <img src="upload-file/<?php echo $image[2]; ?>" style="width: 32.5%; height: auto; padding: auto;"
-                            data-bs-target="#carouselExampleDark" data-bs-slide-to="2" aria-label="Slide 3"
-                            alt="other_photos">
+                        <img src="upload-file/<?php echo $image[1]; ?>"
+                            style="width: 32.5%; height: auto; padding: auto;" data-bs-target="#carouselExampleDark"
+                            data-bs-slide-to="1" aria-label="Slide 2" alt="other_photos">
+                        <img src="upload-file/<?php echo $image[2]; ?>"
+                            style="width: 32.5%; height: auto; padding: auto;" data-bs-target="#carouselExampleDark"
+                            data-bs-slide-to="2" aria-label="Slide 3" alt="other_photos">
                     </div>
                 </div>
             </div>
@@ -117,9 +130,7 @@ $rent = ($ac_type === "AC" || $ac_type === "ac" || $ac_type === "Ac" || $ac_type
                         <?php echo $rent; ?>
                     </p>
                 </div>
-                <p class="text-secondary">Lorem ipsum dolor sit amet consectetur adipisicing elit. At numquam animi
-                    dolore ipsa, illo quisquam deleniti quidem nam ex tempora repellendus. Delectus doloribus nostrum
-                    libero voluptates, dolores distinctio excepturi quis.</p>
+                <p class="text-secondary"><?php echo $description;?></p>
 
                 <div class="d-flex gap-2">
                     <button class=" btn btn-outline-theme"><i class="fa-regular fa-heart"></i> Wish List</button>
@@ -154,34 +165,27 @@ $rent = ($ac_type === "AC" || $ac_type === "ac" || $ac_type === "Ac" || $ac_type
                     <h3 class="mt-5 fw-bold">Vehicle Overview:</h3>
                     <div class="row justify-content-between">
                         <div class="col-6">
-                            <p class="fw-bolder text-secondary bg-white w-100 p-3 text-center">Class: Compact</p>
+                            <p class="fw-bolder text-secondary bg-white w-100 p-3 text-center">Class: <?php echo $wheeler;?></p>
                         </div>
                         <div class="col-6">
-                            <p class="fw-bolder text-secondary bg-white w-100 p-3 text-center">Price from: 8.26 USD /
+                            <p class="fw-bolder text-secondary bg-white w-100 p-3 text-center">Price from: <?php echo $without_ac;?> INR /
                                 day</p>
                         </div>
                         <div class="col-6">
-                            <p class="fw-bolder text-secondary bg-white w-100 p-3 text-center">Gear box: Manual</p>
+                            <p class="fw-bolder text-secondary bg-white w-100 p-3 text-center">Gear box:<?php echo $gear_type;?></p>
                         </div>
                         <div class="col-6">
-                            <p class="fw-bolder text-secondary bg-white w-100 p-3 text-center">Mileage: 60km/ hour</p>
+                            <p class="fw-bolder text-secondary bg-white w-100 p-3 text-center">Mileage: <?php echo $mileage;?>km/ Litre</p>
                         </div>
                         <div class="col-6">
-                            <p class="fw-bolder text-secondary bg-white w-100 p-3 text-center">Max passengers: 1</p>
+                            <p class="fw-bolder text-secondary bg-white w-100 p-3 text-center">Max passengers: <?php echo $seater;?></p>
                         </div>
                         <div class="col-6">
                             <p class="fw-bolder text-secondary bg-white w-100 p-3 text-center">Fuel:
-                                Octen/Petrol</p>
+                            <?php echo $fuel;?></p>
                         </div>
                         <div class="col-6">
-                            <p class="fw-bolder text-secondary bg-white w-100 p-3 text-center">Max luggage: 1</p>
-                        </div>
-                        <div class="col-6">
-                            <p class="fw-bolder text-secondary bg-white w-100 p-3 text-center">Fuel usage: 5-6/100km</p>
-                        </div>
-                        <div class="col-6">
-                            <p class="fw-bolder text-secondary bg-white w-100 p-3 text-center">Engine capacity: 1400 ccm
-                            </p>
+                            <p class="fw-bolder text-secondary bg-white w-100 p-3 text-center">Max luggage: <?php echo $luggage_capacity;?></p>
                         </div>
                     </div>
                 </div>
@@ -191,31 +195,25 @@ $rent = ($ac_type === "AC" || $ac_type === "ac" || $ac_type === "Ac" || $ac_type
                 <div class="row mb-5">
                     <div class="col-6">
                         <h3 class="fw-bolder">Internal features:</h3>
-                        <p class="text-secondary fw-bolder"><span class="fw-bolder fs-3">-- </span> A/C full-time</p>
-                        <p class="text-secondary fw-bolder"><span class="fw-bolder fs-3">-- </span> Audio Music</p>
-                        <p class="text-secondary fw-bolder"><span class="fw-bolder fs-3">-- </span> Video Music</p>
-                        <p class="text-secondary fw-bolder"><span class="fw-bolder fs-3">-- </span> Special Set</p>
-                        <p class="text-secondary fw-bolder"><span class="fw-bolder fs-3">-- </span> Fire exit</p>
-                        <p class="text-secondary fw-bolder"><span class="fw-bolder fs-3">-- </span> Sound Proof</p>
-                        <p class="text-secondary fw-bolder"><span class="fw-bolder fs-3">-- </span> Satellite Tracker
-                        </p>
-                        <p class="text-secondary fw-bolder"><span class="fw-bolder fs-3">-- </span> Car Heater</p>
-                        <p class="text-secondary fw-bolder"><span class="fw-bolder fs-3">-- </span> Mineral Water</p>
-                        <p class="text-secondary fw-bolder"><span class="fw-bolder fs-3">-- </span> Cold Drinks</p>
-                    </div>
+                        <?php
+                        foreach($internal_feature as $feature){?>
+                            <p class="text-secondary fw-bolder"><span class="fw-bolder fs-3">-- </span><?php echo $feature;?></p>
+                            <?php
+                        }
+                        ?>
+  
+                        </div>
                     <div class="col-6">
                         <h3 class="fw-bolder">External features:</h3>
+                        <?php
+                        foreach($external_feature as $feature){
+                            ?>
+                            <p class="text-secondary fw-bolder"><span class="fw-bolder fs-3">-- </span><?php echo $feature;?></p>
+                            <?php
+                        }
+                        ?>
                         <p class="text-secondary fw-bolder"><span class="fw-bolder fs-3">-- </span> 4 Doors</p>
-                        <p class="text-secondary fw-bolder"><span class="fw-bolder fs-3">-- </span> 2 Outlooking Glass
-                        </p>
-                        <p class="text-secondary fw-bolder"><span class="fw-bolder fs-3">-- </span> Awesome Balance
-                            System</p>
-                        <p class="text-secondary fw-bolder"><span class="fw-bolder fs-3">-- </span> Powerful Head Light
-                        </p>
-                        <p class="text-secondary fw-bolder"><span class="fw-bolder fs-3">-- </span> Backup Fuel</p>
-                        <p class="text-secondary fw-bolder"><span class="fw-bolder fs-3">-- </span> Emergency Break</p>
-                        <p class="text-secondary fw-bolder"><span class="fw-bolder fs-3">-- </span> Emergency Safety
-                            Tools</p>
+                        
                     </div>
                 </div>
                 <!-- Vehicle features END -->
