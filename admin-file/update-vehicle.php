@@ -5,17 +5,24 @@ $title = "Update Vehicle";
 include 'header.php';
 $updateId = $_GET['updateId'];
 // Vehicle Table 
-$query = "SELECT vehicle.*,vehicle_details.* FROM vehicle,vehicle_details WHERE vehicle.id=$updateId=vehicle_details.vehicle_id=$updateId";
-$run = mysqli_query($con, $query);
-$data = mysqli_fetch_assoc($run);
+// $sql = "SELECT vehicle.*,vehicle_details.* FROM vehicle,vehicle_details WHERE vehicle.id=$updateId=vehicle_details.vehicle_id=$updateId";
+// $result = mysqli_query($con, $sql);
+// $data = mysqli_fetch_assoc($result);
 
+$sql = "SELECT * FROM vehicle WHERE id = $updateId";
+$result = mysqli_query($con, $sql);
+$data = mysqli_fetch_assoc($result);
 
+$sql = "SELECT * FROM vehicle_details WHERE vehicle_id = $updateId";
+$result = mysqli_query($con, $sql);
+$data_details = mysqli_fetch_assoc($result);
 
 /* +++++++++++++++++++++++++++++
 Vehicle Overview START
 +++++++++++++++++++++++++++++++*/
 if (isset($_POST['update'])) {
-
+    
+    
     $company_name = $_POST['company_name'];
     $vehicle_name = $_POST['vehicle_name'];
     $model_name = $_POST['model_name'];
@@ -29,67 +36,69 @@ if (isset($_POST['update'])) {
     $avail_to = $_POST['avail_to'];
     $with_ac = $_POST['with_ac'];
     $without_ac = $_POST['without_ac'];
+    
 
-/*++++++++++++++++++++++++++++++++++ 
-Multiple Image START
-++++++++++++++++++++++++++++++++++++*/
-$image_names = '';
-foreach ($_FILES['vehicle_image']['name'] as $key => $value) {
-    if ($_FILES['vehicle_image']['type'][$key] === 'image/pdf') {
-        break;
+    if ($_FILES['vehicle_image']['name']!='') {
+        /*++++++++++++++++++++++++++++++++++ 
+        Multiple Image START
+        ++++++++++++++++++++++++++++++++++++*/
+        $image_names = '';
+
+        foreach ($_FILES['vehicle_image']['name'] as $key => $value) {
+            if ($_FILES['vehicle_image']['type'][$key] === 'image/pdf') {
+                break;
+            }
+            move_uploaded_file($_FILES['vehicle_image']['tmp_name'][$key], "../upload-file/" . $value);
+            $image_names .= $value . ',';
+        }
+    
+        // Remove the last comma from the image names list
+        $image_names = rtrim($image_names, ',');
+
+        /*++++++++++++++++++++++++++++++++++ 
+        Multiple Image END
+        ++++++++++++++++++++++++++++++++++++*/
+        $sql = "UPDATE `vehicle` SET `company`='$company_name',`name`='$vehicle_name',`model`='$model_name',`wheeler`='$wheeler',`ac_type`='$ac_type',`seater`='$seater',`gear_type`='$gear_type',`luggage_capacity`='$luggage_capacity',`avail_from`='$avail_from',`avail_to`='$avail_to',`with_ac`='$with_ac',`without_ac`='$without_ac',`image`='$image_names' WHERE `id`=$updateId";
+
     }
-    move_uploaded_file($_FILES['vehicle_image']['tmp_name'][$key], "../upload-file/" . $value);
-    $image_names .= $value . ',';
-}
+    
+    if($_FILES['vehicle_image']['name']==''){
+        $sql = "UPDATE `vehicle` SET `company`='$company_name',`name`='$vehicle_name',`model`='$model_name',`wheeler`='$wheeler',`ac_type`='$ac_type',`seater`='$seater',`gear_type`='$gear_type',`luggage_capacity`='$luggage_capacity',`avail_from`='$avail_from',`avail_to`='$avail_to',`with_ac`='$with_ac',`without_ac`='$without_ac' WHERE `id`=$updateId";
+    }
+    // Insert vehicle information and image names into vehicle table
+    $result = mysqli_query($con, $sql);
 
-// Remove the last comma from the image names list
-$image_names = rtrim($image_names, ',');
-
-// // Insert vehicle information and image names into vehicle table
-$sql = "UPDATE `vehicle` SET `company`='$company_name',`name`='$vehicle_name',`model`='$model_name',`wheeler`='$wheeler',`ac_type`='$ac_type',`seater`='$seater',`gear_type`='$gear_type',`luggage_capacity`='$luggage_capacity',`avail_from`='$avail_from',`avail_to`='$avail_to',`with_ac`='$with_ac',`without_ac`='$without_ac',`image`='$image_names') WHERE `id`=$updateId";
-$result = mysqli_query($con, $sql);
-
-/*++++++++++++++++++++++++++++++++++ 
-Multiple Image END
-++++++++++++++++++++++++++++++++++++*/
 /* +++++++++++++++++++++++++++++
 Vehicle Overview END
 +++++++++++++++++++++++++++++++*/
 
-
-
-
-// header('location:vehicle.php');
-}
 /* +++++++++++++++++++++++++++++
 Vehicle Details START
 +++++++++++++++++++++++++++++++*/
-// if (isset($_POST['update-vehicleDetails'])) {
-// $description = $_POST['description'];
-// $mileage = $_POST['mileage'];
-// $fuel = $_POST['fuel'];
-// $internal_feature = implode(',', $_POST['internal_feature']);
-// $external_feature = implode(',', $_POST['external_feature']);
-// $rating = $_POST['rating'];
+$description = $_POST['description'];
+$mileage = $_POST['mileage'];
+$fuel = $_POST['fuel'];
+$internal_feature = implode(',', $_POST['internal_feature']);
+$external_feature = implode(',', $_POST['external_feature']);
+$rating = $_POST['rating'];
 
 
-// $sql = "UPDATE `vehicle_details` SET `description`='$description',`mileage`='$mileage',`fuel`='$fuel',`internal_feature`='$internal_feature',`external_feature`='$external_feature',`rating`='$rating') WHERE `id`=$updateId";
-// $result = mysqli_query($con, $sql);
+$sql = "UPDATE `vehicle_details` SET `description`='$description',`mileage`='$mileage',`fuel`='$fuel',`internal_feature`='$internal_feature',`external_feature`='$external_feature',`rating`='$rating' WHERE `id`=$updateId";
+$result = mysqli_query($con, $sql);
 
-// }
 /* +++++++++++++++++++++++++++++
 Vehicle Details END
 +++++++++++++++++++++++++++++++*/
+// header('location:vehicle.php');
+}
 
 ?>
 
 <!-- Begin Page Content -->
 <div class="container-fluid">
-
+    
     <!-- Page Heading -->
-    <h1 class="h3 text-gray-800">Update Page</h1>
-    <hr class="bg-dark  mb-4">
-    <h2 class="h3 mb-4">Vehicle Overview</h2>
+    <h1 class="h3 mb-4 text-gray-800">Update Page</h1>
     <!-- <div class="container-fluid"> -->
     <form method="post" enctype="multipart/form-data">
         <div class="row mb-4">
@@ -188,6 +197,21 @@ Vehicle Details END
                     value="<?php echo $data['image']; ?>" multiple />
             </div>
 
+            <div class="mb-3 col-6">
+                <div class="row">
+                    <div class="col-6">
+                        <label for="" class="form-label">With AC</label>
+                        <input type="text" class="form-control" name="with_ac" id="" placeholder="With AC Rent"
+                            value="<?php echo $data['with_ac']; ?>" autocomplete="off">
+                    </div>
+                    <div class="col-6">
+                        <label for="" class="form-label">Without AC</label>
+                        <input type="text" class="form-control" name="without_ac" id="" placeholder="Without AC Rent"
+                            value="<?php echo $data['without_ac']; ?>" autocomplete="off">
+                    </div>
+                </div>
+            </div>
+
 
             <div class="mb-3 col-6">
                 <label for="" class="form-label">Avail From</label>
@@ -234,20 +258,6 @@ Vehicle Details END
                 </select>
             </div>
 
-            <div class="mb-3 col-6">
-                <div class="row">
-                    <div class="col-6">
-                        <label for="" class="form-label">With AC</label>
-                        <input type="text" class="form-control" name="with_ac" id="" placeholder="With AC Rent"
-                            value="<?php echo $data['with_ac']; ?>" autocomplete="off">
-                    </div>
-                    <div class="col-6">
-                        <label for="" class="form-label">Without AC</label>
-                        <input type="text" class="form-control" name="without_ac" id="" placeholder="Without AC Rent"
-                            value="<?php echo $data['without_ac']; ?>" autocomplete="off">
-                    </div>
-                </div>
-            </div>
             <!--+++++++++++++++++++++++++++++
             Vehicle Overview END
             +++++++++++++++++++++++++++++++ -->
@@ -259,12 +269,12 @@ Vehicle Details END
 
             <div class="mb-3">
                 <label for="" class="form-label">Description</label>
-                <textarea class="form-control" name="description" id="" rows="3"><?php echo $data['description']; ?></textarea>
+                <textarea class="form-control" name="description" id="" rows="3"><?php echo $data_details['description']; ?></textarea>
             </div>
 
             <div class="col-6 mb-3">
                 <label for="" class="form-label">Mileage</label>
-                <input type="text" class="form-control" name="mileage" value="<?php echo $data['mileage']; ?>" id="" placeholder="">
+                <input type="text" class="form-control" name="mileage" value="<?php echo $data_details['mileage']; ?>" id="" placeholder="">
             </div>
 
             <div class="col-6 mb-3">
@@ -273,13 +283,13 @@ Vehicle Details END
                     <option disabled selected>Select one</option>
                     <option
                     <?php
-                    if ($data['fuel'] == 'Petrol') {
+                    if ($data_details['fuel'] == 'Petrol') {
                         echo "selected";
                     }?>
                     value="Petrol">Petrol</option>
                     <option 
                     <?php
-                    if ($data['fuel'] == 'Diesel') {
+                    if ($data_details['fuel'] == 'Diesel') {
                         echo "selected";
                     }?>
                     value="Diesel">Diesel</option>
@@ -294,7 +304,7 @@ Vehicle Details END
                 <select name="internal_feature[]" multiple class="form-select w-100">
                     <option
                     <?php
-                    $internal_feature = explode(',',$data['internal_feature']);
+                    $internal_feature = explode(',',$data_details['internal_feature']);
                     if (in_array('A/C fulltime',$internal_feature)){
                         echo "selected";
                     }?>
@@ -363,7 +373,7 @@ Vehicle Details END
                 <select name="external_feature[]" multiple class="select2 h-100 w-100">
                     <option
                     <?php
-                    $external_feature = explode(',',$data['external_feature']);
+                    $external_feature = explode(',',$data_details['external_feature']);
                     if (in_array('4 Doors',$external_feature)){
                         echo "selected";
                     }?>
@@ -414,7 +424,7 @@ Vehicle Details END
                         <div class="form-check">
                             <input class="form-check-input" type="radio" value="1" name="rating" id="1" 
                             <?php 
-                                if ($data['rating']=='1'){
+                                if ($data_details['rating']=='1'){
                                 echo "checked";
                                 }
                             ?>
@@ -426,7 +436,7 @@ Vehicle Details END
                         <div class="form-check">
                             <input class="form-check-input" type="radio" value="2" name="rating" id="2" 
                             <?php 
-                                if ($data['rating']=='2'){
+                                if ($data_details['rating']=='2'){
                                 echo "checked";
                                 }
                             ?>
@@ -438,7 +448,7 @@ Vehicle Details END
                         <div class="form-check">
                             <input class="form-check-input" type="radio" value="3" name="rating" id="3" 
                             <?php 
-                                if ($data['rating']=='3'){
+                                if ($data_details['rating']=='3'){
                                 echo "checked";
                                 }
                             ?>
@@ -450,7 +460,7 @@ Vehicle Details END
                         <div class="form-check">
                             <input class="form-check-input" type="radio" value="4" name="rating" id="4" 
                             <?php 
-                                if ($data['rating']=='4'){
+                                if ($data_details['rating']=='4'){
                                 echo "checked";
                                 }
                             ?>
@@ -462,7 +472,7 @@ Vehicle Details END
                         <div class="form-check">
                             <input class="form-check-input" type="radio" value="5" name="rating" id="5" 
                             <?php 
-                                if ($data['rating']=='5'){
+                                if ($data_details['rating']=='5'){
                                 echo "checked";
                                 }
                             ?>

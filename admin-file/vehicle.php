@@ -4,11 +4,11 @@ include '../connect.php';
 $title = "Vehicle";
 include 'header.php';
 
-$query = "SELECT * FROM vehicle";
-$run = mysqli_query($con, $query);
+$sql = "SELECT * FROM vehicle";
+$result = mysqli_query($con, $sql);
 $sr = 0;
-$query_2 = "SELECT * FROM vehicle_details";
-$run_2 = mysqli_query($con, $query_2);
+$sql_2 = "SELECT * FROM vehicle_details";
+$result_2 = mysqli_query($con, $sql_2);
 
 ?>
 <!-- Begin Page Content -->
@@ -57,7 +57,7 @@ $run_2 = mysqli_query($con, $query_2);
                             <th>Operations</th>
                         </tr>
                     </thead>
-                    <tfoot>
+                    <!-- <tfoot>
                         <tr>
                             <th>SR NO</th>
                             <th>Image</th>
@@ -75,10 +75,10 @@ $run_2 = mysqli_query($con, $query_2);
                             <th>Without AC (&#x20B9;)</th>
                             <th>Operations</th>
                         </tr>
-                    </tfoot>
+                    </tfoot> -->
                     <tbody>
                         <?php
-                        while ($data = mysqli_fetch_assoc($run)) {
+                        while ($data = mysqli_fetch_assoc($result)) {
                             $sr++;
                             ?>
                             <tr>
@@ -187,7 +187,7 @@ $run_2 = mysqli_query($con, $query_2);
                     </tfoot>
                     <tbody>
                         <?php
-                        while ($data = mysqli_fetch_assoc($run_2)) {
+                        while ($data = mysqli_fetch_assoc($result_2)) {
                             $sr = 0;
                             $sr++;
                             ?>

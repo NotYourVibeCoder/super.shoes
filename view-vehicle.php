@@ -1,11 +1,15 @@
 <?php
 include 'connect.php';
 $vehicle_id = $_GET['vehicle_id'];
-$sql = "SELECT vehicle.*,vehicle_details.* FROM vehicle,vehicle_details 
-        WHERE vehicle.id=$vehicle_id=vehicle_details.vehicle_id=$vehicle_id";
-
+// $sql = "SELECT vehicle.*,vehicle_details.* FROM vehicle, vehicle_details 
+//         WHERE vehicle.id=$vehicle_id=vehicle_details.vehicle_id=$vehicle_id";
+$sql = "SELECT * FROM vehicle WHERE id = $vehicle_id";
 $result = mysqli_query($con, $sql);
 $data_vehicle = mysqli_fetch_assoc($result);
+
+$sql = "SELECT * FROM vehicle_details WHERE vehicle_id = $vehicle_id";
+$result = mysqli_query($con, $sql);
+$data_vehicle_details = mysqli_fetch_assoc($result);
 
 $company = $data_vehicle['company'];
 $name = $data_vehicle['name'];
@@ -24,15 +28,15 @@ $with_ac = $data_vehicle['with_ac'];
 $without_ac = $data_vehicle['without_ac'];
 $rent = ($ac_type === "AC" || $ac_type === "ac" || $ac_type === "Ac" || $ac_type === "aC") ? $rent = $with_ac : $rent = $without_ac;
 
-$description = $data_vehicle['description'];
-$mileage = $data_vehicle['mileage'];
-$fuel = $data_vehicle['fuel'];
+$description = $data_vehicle_details['description'];
+$mileage = $data_vehicle_details['mileage'];
+$fuel = $data_vehicle_details['fuel'];
 
-$internal_feature = explode(',', $data_vehicle['internal_feature']);
-$external_feature = explode(',', $data_vehicle['external_feature']);
+$internal_feature = explode(',', $data_vehicle_details['internal_feature']);
+$external_feature = explode(',', $data_vehicle_details['external_feature']);
 
-$rating = $data_vehicle['rating'];
-
+$rating = $data_vehicle_details['rating'];
+// echo $data_vehicle['company'];
 // print_r($internal_feature);
 // die();
 ?>
@@ -130,7 +134,9 @@ $rating = $data_vehicle['rating'];
                         <?php echo $rent; ?>
                     </p>
                 </div>
-                <p class="text-secondary"><?php echo $description;?></p>
+                <p class="text-secondary">
+                    <?php echo $description; ?>
+                </p>
 
                 <div class="d-flex gap-2">
                     <button class=" btn btn-outline-theme"><i class="fa-regular fa-heart"></i> Wish List</button>
@@ -165,27 +171,40 @@ $rating = $data_vehicle['rating'];
                     <h3 class="mt-5 fw-bold">Vehicle Overview:</h3>
                     <div class="row justify-content-between">
                         <div class="col-6">
-                            <p class="fw-bolder text-secondary bg-white w-100 p-3 text-center">Class: <?php echo $wheeler;?></p>
+                            <p class="fw-bolder text-secondary bg-white w-100 p-3 text-center">Class:
+                                <?php echo $wheeler; ?>
+                            </p>
                         </div>
                         <div class="col-6">
-                            <p class="fw-bolder text-secondary bg-white w-100 p-3 text-center">Price from: <?php echo $without_ac;?> INR /
-                                day</p>
+                            <p class="fw-bolder text-secondary bg-white w-100 p-3 text-center">Price from:
+                                <?php echo $without_ac; ?> INR /
+                                day
+                            </p>
                         </div>
                         <div class="col-6">
-                            <p class="fw-bolder text-secondary bg-white w-100 p-3 text-center">Gear box:<?php echo $gear_type;?></p>
+                            <p class="fw-bolder text-secondary bg-white w-100 p-3 text-center">Gear box:
+                                <?php echo $gear_type; ?>
+                            </p>
                         </div>
                         <div class="col-6">
-                            <p class="fw-bolder text-secondary bg-white w-100 p-3 text-center">Mileage: <?php echo $mileage;?>km/ Litre</p>
+                            <p class="fw-bolder text-secondary bg-white w-100 p-3 text-center">Mileage:
+                                <?php echo $mileage; ?>km/ Litre
+                            </p>
                         </div>
                         <div class="col-6">
-                            <p class="fw-bolder text-secondary bg-white w-100 p-3 text-center">Max passengers: <?php echo $seater;?></p>
+                            <p class="fw-bolder text-secondary bg-white w-100 p-3 text-center">Max passengers:
+                                <?php echo $seater; ?>
+                            </p>
                         </div>
                         <div class="col-6">
                             <p class="fw-bolder text-secondary bg-white w-100 p-3 text-center">Fuel:
-                            <?php echo $fuel;?></p>
+                                <?php echo $fuel; ?>
+                            </p>
                         </div>
                         <div class="col-6">
-                            <p class="fw-bolder text-secondary bg-white w-100 p-3 text-center">Max luggage: <?php echo $luggage_capacity;?></p>
+                            <p class="fw-bolder text-secondary bg-white w-100 p-3 text-center">Max luggage:
+                                <?php echo $luggage_capacity; ?>
+                            </p>
                         </div>
                     </div>
                 </div>
@@ -196,24 +215,26 @@ $rating = $data_vehicle['rating'];
                     <div class="col-6">
                         <h3 class="fw-bolder">Internal features:</h3>
                         <?php
-                        foreach($internal_feature as $feature){?>
-                            <p class="text-secondary fw-bolder"><span class="fw-bolder fs-3">-- </span><?php echo $feature;?></p>
+                        foreach ($internal_feature as $feature) { ?>
+                            <p class="text-secondary fw-bolder"><span class="fw-bolder fs-3">-- </span>
+                                <?php echo $feature; ?>
+                            </p>
                             <?php
                         }
                         ?>
-  
-                        </div>
+
+                    </div>
                     <div class="col-6">
                         <h3 class="fw-bolder">External features:</h3>
                         <?php
-                        foreach($external_feature as $feature){
+                        foreach ($external_feature as $feature) {
                             ?>
-                            <p class="text-secondary fw-bolder"><span class="fw-bolder fs-3">-- </span><?php echo $feature;?></p>
+                            <p class="text-secondary fw-bolder"><span class="fw-bolder fs-3">-- </span>
+                                <?php echo $feature; ?>
+                            </p>
                             <?php
                         }
                         ?>
-                        <p class="text-secondary fw-bolder"><span class="fw-bolder fs-3">-- </span> 4 Doors</p>
-                        
                     </div>
                 </div>
                 <!-- Vehicle features END -->

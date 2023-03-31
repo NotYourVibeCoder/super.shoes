@@ -8,14 +8,14 @@ include 'header.php';
 Vehicle Overview START
 +++++++++++++++++++++++++++++++*/
 $sql = "SELECT  count(*) as count FROM vehicle";
-$run = mysqli_query($con, $sql);
-$data = mysqli_fetch_assoc($run);
+$result = mysqli_query($con, $sql);
+$data = mysqli_fetch_assoc($result);
 $vehicle_id = $data['count'];
 $vehicle_id++;
 
 $sql = "SELECT id FROM vehicle WHERE id=$vehicle_id";
-$run = mysqli_query($con, $sql);
-while ($row = mysqli_fetch_assoc($run)) {
+$result = mysqli_query($con, $sql);
+while ($row = mysqli_fetch_assoc($result)) {
     if ($row['id'] === $vehicle_id) {
         $vehicle_id++;
     } else {
