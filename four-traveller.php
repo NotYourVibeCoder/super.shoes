@@ -92,7 +92,7 @@ include 'connect.php';
                 <div class="d-flex px-lg-3 flex-wrap">
                     <!-- SELECT Query START -->
                     <?php
-                    $sql = "select * from `vehicle`";
+                    $sql = "SELECT * FROM `vehicle` WHERE `wheeler`='Four Wheeler'";
                     $result = mysqli_query($con, $sql);
                     if ($result) {
 
