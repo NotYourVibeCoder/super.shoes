@@ -37,13 +37,17 @@ if (isset($_POST['update'])) {
     $with_ac = $_POST['with_ac'];
     $without_ac = $_POST['without_ac'];
     
-
-    if ($_FILES['vehicle_image']['name']!='') {
+    
+    $image = $_FILES['vehicle_image']['name'][0];
+    // print_r($_FILES['vehicle_image']['name'][0] != '');
+    
+    if ($image == "") {
+        $sql = "UPDATE `vehicle` SET `company`='$company_name',`name`='$vehicle_name',`model`='$model_name',`wheeler`='$wheeler',`ac_type`='$ac_type',`seater`='$seater',`gear_type`='$gear_type',`luggage_capacity`='$luggage_capacity',`avail_from`='$avail_from',`avail_to`='$avail_to',`with_ac`='$with_ac',`without_ac`='$without_ac' WHERE `id`=$updateId";
+    }else {
         /*++++++++++++++++++++++++++++++++++ 
         Multiple Image START
         ++++++++++++++++++++++++++++++++++++*/
         $image_names = '';
-
         foreach ($_FILES['vehicle_image']['name'] as $key => $value) {
             if ($_FILES['vehicle_image']['type'][$key] === 'image/pdf') {
                 break;
@@ -51,24 +55,22 @@ if (isset($_POST['update'])) {
             move_uploaded_file($_FILES['vehicle_image']['tmp_name'][$key], "../upload-file/" . $value);
             $image_names .= $value . ',';
         }
-    
+        
         // Remove the last comma from the image names list
         $image_names = rtrim($image_names, ',');
-
+        
         /*++++++++++++++++++++++++++++++++++ 
         Multiple Image END
         ++++++++++++++++++++++++++++++++++++*/
         $sql = "UPDATE `vehicle` SET `company`='$company_name',`name`='$vehicle_name',`model`='$model_name',`wheeler`='$wheeler',`ac_type`='$ac_type',`seater`='$seater',`gear_type`='$gear_type',`luggage_capacity`='$luggage_capacity',`avail_from`='$avail_from',`avail_to`='$avail_to',`with_ac`='$with_ac',`without_ac`='$without_ac',`image`='$image_names' WHERE `id`=$updateId";
-
     }
     
-    if($_FILES['vehicle_image']['name']==''){
-        $sql = "UPDATE `vehicle` SET `company`='$company_name',`name`='$vehicle_name',`model`='$model_name',`wheeler`='$wheeler',`ac_type`='$ac_type',`seater`='$seater',`gear_type`='$gear_type',`luggage_capacity`='$luggage_capacity',`avail_from`='$avail_from',`avail_to`='$avail_to',`with_ac`='$with_ac',`without_ac`='$without_ac' WHERE `id`=$updateId";
-    }
+    
     // Insert vehicle information and image names into vehicle table
-    $result = mysqli_query($con, $sql);
-
-/* +++++++++++++++++++++++++++++
+    // $result = mysqli_query($con, $sql);
+    // die();
+    
+    /* +++++++++++++++++++++++++++++
 Vehicle Overview END
 +++++++++++++++++++++++++++++++*/
 
@@ -84,7 +86,7 @@ $rating = $_POST['rating'];
 
 
 $sql = "UPDATE `vehicle_details` SET `description`='$description',`mileage`='$mileage',`fuel`='$fuel',`internal_feature`='$internal_feature',`external_feature`='$external_feature',`rating`='$rating' WHERE `id`=$updateId";
-$result = mysqli_query($con, $sql);
+// $result = mysqli_query($con, $sql);
 
 /* +++++++++++++++++++++++++++++
 Vehicle Details END
@@ -125,7 +127,7 @@ Vehicle Details END
             <div class="mb-3 col-6">
                 <label for="" class="form-label">AC Type</label>
                 <select class="form-select" name="ac_type" id="" value="<?php echo $data['ac_type']; ?>">
-                    <option selected disabled>Ac Type?</option>
+                    <option selected disabled>AC/ NON-AC</option>
                     <option <?php
                     if ($data['ac_type'] == 'AC') {
                         echo "selected";
