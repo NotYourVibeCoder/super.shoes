@@ -2,7 +2,9 @@
 <html lang="en">
 
 <head>
-    <title><?php echo $title;?></title>
+    <title>
+        <?php echo $title; ?>
+    </title>
     <!-- Favicon -->
     <link rel="shortcut icon" href="images/ghumi.png" type="image/x-icon">
     <!-- Bootstrap v5.3 -->
@@ -17,15 +19,17 @@
     <style>
         /* index page carousel custom css START */
         @media(min-width: 0px) {
-            .relative{
+            .relative {
                 position: relative !important;
             }
         }
+
         @media(min-width: 992px) {
             .position-lg-absolute {
                 position: absolute !important;
             }
         }
+
         /* index page carousel custom css END */
     </style>
 </head>
@@ -59,19 +63,27 @@
                         <input type="text" class="input-field" name="" id="user-name" placeholder="User name or Email">
                         <input type="password" class="input-field" name="" id="user-password" placeholder="Password">
                         <button type="submit" class="btn btn-theme w-100 rounded">Sign In</button>
-                        <a href="#" class="text-decoration-none" style="color:#1a237e">Forget password?</a>
-                    </form>
-                    <form id="register" class="input-group" action="">
-                        <input type="text" class="input-field" name="" id="full-name" placeholder="Full Name">
-
-                        <input type="text" class="input-field" name="" id="user-name" placeholder="Username">
-                        <input type="email" class="input-field" name="" id="email" placeholder="Email">
-                        <input type="password" class="input-field" name="" id="user-password" placeholder="Password">
-                        <div class="agree-field">
-                            <input type="checkbox" name="" id="">
-                            <span>Agree to terms and conditions</span>
-                        </div>
-                        <button type="submit" class="btn btn-theme w-100 rounded">Sign Up</button>
+                        <a href="#" class="text-decoration-none">
+                        Forget password?
+                        </a>
+                        <p class="mt-1">
+                        Don&apos;t have an Account?&nbsp;<a class="text-decoration-none" style="cursor:pointer"
+                        onclick="register()">Register</a></p>
+                        </form>
+                        <form id="register" class="input-group" action="">
+                            <input type="text" class="input-field" name="" id="full-name" placeholder="Full Name">
+                            
+                            <input type="text" class="input-field" name="" id="user-name" placeholder="Username">
+                            <input type="email" class="input-field" name="" id="email" placeholder="Email">
+                            <input type="password" class="input-field" name="" id="user-password" placeholder="Password">
+                            <div class="agree-field">
+                                <input type="checkbox" name="" id="">
+                                <span>Agree to terms and conditions</span>
+                            </div>
+                            <button type="submit" class="btn btn-theme w-100 rounded">Sign Up</button>
+                            <p>Already have an Account?&nbsp;</p><a  class="text-decoration-none" style="cursor:pointer"
+                                onclick="login()">Log In</a>
+                            
                     </form>
 
 
@@ -212,4 +224,3 @@
         </div>
         <!-- navbar END -->
     </header>
-

@@ -1498,7 +1498,7 @@ Login/Sign Up Modal START
 }
 
 .social-icons {
-  margin: 30px auto;
+  margin: 20px auto;
   text-align: center;
 }
 
@@ -1511,7 +1511,7 @@ Login/Sign Up Modal START
 }
 
 .input-group {
-  top: 155px;
+  top: 145px;
   position: absolute;
   width: 280px;
   transition: .5s;
@@ -1539,7 +1539,7 @@ Login/Sign Up Modal START
   /* top: 200px; */
 }
 .agree-field{
-  margin: 15px 0;
+  margin-bottom: 15px;
 }
 
 /* ++++++++++++++++++++++++++++++++++
