@@ -10,7 +10,7 @@
     <meta name="author" content="">
 
     <title>
-        <?php echo $title; ?>
+        Admin Panel
     </title>
 
     <link rel="shortcut icon" href="../images/ghumi.png" type="image/x-icon">
@@ -151,10 +151,12 @@
                                     Profile
                                 </a>
                                 <div class="dropdown-divider"></div>
-                                <a class="dropdown-item" href="#" data-toggle="modal" data-target="#logoutModal">
-                                    <i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400"></i>
-                                    Logout
-                                </a>
+                                <form method="post">
+                                    <button type="submit" class="dropdown-item" name="logout"><i
+                                            class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400"></i>
+                                        Logout</button>
+                                    </a>
+                                </form>
                             </div>
                         </li>
 
@@ -162,3 +164,5 @@
 
                 </nav>
                 <!-- End of Topbar -->
+            </div>
+            <!-- End of Main Content -->

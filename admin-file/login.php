@@ -1,3 +1,31 @@
+<?php
+include '../connect.php';
+session_start();
+if (isset($_POST['login'])) {
+
+    $filter_email = filter_var($_POST['email'], FILTER_SANITIZE_STRING);
+    $email = mysqli_real_escape_string($con, $filter_email);
+
+    $filter_password = filter_var($_POST['password'], FILTER_SANITIZE_STRING);
+    $password = mysqli_real_escape_string($con, $filter_password);
+
+    $select_user = mysqli_query($con, "SELECT * FROM `user` WHERE `email`='$email'") or die("query failed");
+
+    if (mysqli_num_rows($select_user) > 0) {
+        $row = mysqli_fetch_assoc($select_user);
+        if ($row['account'] == 'admin' && $password === $row['password']) {
+            $_SESSION['admin_id'] = $row['id'];
+            $_SESSION['admin_fname'] = $row['full_name'];
+            $_SESSION['admin_uname'] = $row['user_name'];
+            $_SESSION['admin_email'] = $row['email'];
+            header('location:index.php');
+        } else {
+            $message[] = "incorrect email or password";
+        }
+    }
+
+}
+?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -9,7 +37,7 @@
     <meta name="description" content="">
     <meta name="author" content="">
 
-    <title>SB Admin 2 - Login</title>
+    <title>Admin - Login</title>
 
     <!-- Custom fonts for this template-->
     <link href="vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
@@ -30,7 +58,18 @@
         <div class="row justify-content-center">
 
             <div class="col-xl-10 col-lg-12 col-md-9">
-
+                <?php
+                if (isset($message)) {
+                    foreach ($message as $message) {
+                        echo '
+                <div class="message">
+                    <span>' . $message . '</span>
+                    <i class="bi bi-x-circle" onclick="this.parentElement.remove()"></i>
+                </div>
+            ';
+                    }
+                }
+                ?>
                 <div class="card o-hidden border-0 shadow-lg my-5">
                     <div class="card-body p-0">
                         <!-- Nested Row within Card Body -->
@@ -41,15 +80,14 @@
                                     <div class="text-center">
                                         <h1 class="h4 text-gray-900 mb-4">Welcome Back!</h1>
                                     </div>
-                                    <form class="user">
+                                    <form class="user" method="post">
                                         <div class="form-group">
-                                            <input type="email" class="form-control form-control-user"
-                                                id="exampleInputEmail" aria-describedby="emailHelp"
+                                            <input type="email" class="form-control form-control-user" name="email"
                                                 placeholder="Enter Email Address...">
                                         </div>
                                         <div class="form-group">
-                                            <input type="password" class="form-control form-control-user"
-                                                id="exampleInputPassword" placeholder="Password">
+                                            <input type="password" name="password"
+                                                class="form-control form-control-user" placeholder="Password">
                                         </div>
                                         <div class="form-group">
                                             <div class="custom-control custom-checkbox small">
@@ -58,24 +96,9 @@
                                                     Me</label>
                                             </div>
                                         </div>
-                                        <a href="index.php" class="btn btn-primary btn-user btn-block">
-                                            Login
-                                        </a>
-                                        <hr>
-                                        <a href="index.php" class="btn btn-google btn-user btn-block">
-                                            <i class="fab fa-google fa-fw"></i> Login with Google
-                                        </a>
-                                        <a href="index.php" class="btn btn-facebook btn-user btn-block">
-                                            <i class="fab fa-facebook-f fa-fw"></i> Login with Facebook
-                                        </a>
+                                        <input type="submit" name="login" class="btn btn-primary btn-user btn-block"
+                                            value="Login">
                                     </form>
-                                    <hr>
-                                    <div class="text-center">
-                                        <a class="small" href="forgot-password.php">Forgot Password?</a>
-                                    </div>
-                                    <div class="text-center">
-                                        <a class="small" href="register.php">Create an Account!</a>
-                                    </div>
                                 </div>
                             </div>
                         </div>
