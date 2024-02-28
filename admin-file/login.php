@@ -20,7 +20,7 @@ if (isset($_POST['login'])) {
             $_SESSION['admin_email'] = $row['email'];
             header('location:index.php');
         } else {
-            $message[] = "incorrect email or password";
+            $message[] = "Incorrect Email or Password";
         }
     }
 
@@ -58,18 +58,6 @@ if (isset($_POST['login'])) {
         <div class="row justify-content-center">
 
             <div class="col-xl-10 col-lg-12 col-md-9">
-                <?php
-                if (isset($message)) {
-                    foreach ($message as $message) {
-                        echo '
-                <div class="message">
-                    <span>' . $message . '</span>
-                    <i class="bi bi-x-circle" onclick="this.parentElement.remove()"></i>
-                </div>
-            ';
-                    }
-                }
-                ?>
                 <div class="card o-hidden border-0 shadow-lg my-5">
                     <div class="card-body p-0">
                         <!-- Nested Row within Card Body -->
@@ -81,6 +69,18 @@ if (isset($_POST['login'])) {
                                         <h1 class="h4 text-gray-900 mb-4">Welcome Back!</h1>
                                     </div>
                                     <form class="user" method="post">
+                                        <?php
+                                        if (isset($message)) {
+                                            foreach ($message as $message) {
+                                                echo '
+                                                            <div class="message text-danger">
+                                                                <span>' . $message . '</span>
+                                                                <i class="bi bi-x-circle" onclick="this.parentElement.remove()"></i>
+                                                            </div>
+                                                            ';
+                                            }
+                                        }
+                                        ?>
                                         <div class="form-group">
                                             <input type="email" class="form-control form-control-user" name="email"
                                                 placeholder="Enter Email Address...">

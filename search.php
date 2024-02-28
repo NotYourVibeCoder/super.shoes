@@ -1,3 +1,11 @@
+<?php
+include 'connect.php';
+
+session_start();
+
+include 'header.php';
+
+?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -19,12 +27,6 @@
 
 
 <body>
-<!-- modal and navbar START -->
-<?php
-include 'header.php';
-?>
-<!-- modal and navbar END -->
-
     <main>
         <!-- search form START -->
         <div class="theme-bg py-4">
@@ -49,10 +51,10 @@ include 'header.php';
                         <!-- pickup-date START -->
                         <div class="col-6 mt-2 col-lg-3  text-center">
                             <input type="date" class="form-control col-12 ps-5 py-4" name="pickup-date"
-                                placeholder="Pick-up Date" id="pickup-date"/>
+                                placeholder="Pick-up Date" id="pickup-date" />
                             <small class="text-light">Pick-up Date</small>
                         </div>
-    
+
                         <!-- pickup-location END -->
                         <!-- dropoff-date START -->
                         <div class="col-6 mt-2 col-lg-3  text-center">
@@ -205,8 +207,8 @@ include 'header.php';
 
     </main>
 
-     <!-- footer START -->
-     <?php
+    <!-- footer START -->
+    <?php
     include 'footer.php';
     ?>
     <!-- footer END -->
@@ -217,7 +219,7 @@ include 'header.php';
 <script src="bootstrap/js/bootstrap.bundle.min.js"></script>
 <!-- Custom JS -->
 <script src="custom/every-pg-custom.js"></script>
- 
+
 <!-- Swiper JS -->
 <script src="swiper/swiper-bundle.min.js"></script>
 <script>

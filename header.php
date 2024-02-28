@@ -123,8 +123,8 @@
                                                 class="fa fa-chevron-down pq-submenu-icon"></i>
                                             <ul class="sub-menu">
                                                 <li class="menu-item menu-item-has-children">
-                                                    <a href="four-wheeler.php">Four Wheeler</a><i
-                                                        class="fa fa-chevron-down pq-submenu-icon"></i>
+                                                    <a href="four-wheeler.php">Four Wheeler</a>
+                                                    <!-- <i class="fa fa-chevron-down pq-submenu-icon"></i>
                                                     <ul class="sub-menu">
                                                         <li class="menu-item">
                                                             <a href="four-classic.php">Classic</a>
@@ -132,11 +132,11 @@
                                                         <li class="menu-item">
                                                             <a href="four-traveller.php">Traveller</a>
                                                         </li>
-                                                    </ul>
+                                                    </ul> -->
                                                 </li>
                                                 <li class="menu-item menu-item-has-children">
                                                     <a href="two-wheeler.php">Two Wheeler</a>
-                                                    <i class="fa fa-chevron-down pq-submenu-icon"></i>
+                                                    <!-- <i class="fa fa-chevron-down pq-submenu-icon"></i>
                                                     <ul class="sub-menu">
                                                         <li class="menu-item">
                                                             <a href="two-classic.php">Classic</a>
@@ -144,7 +144,7 @@
                                                         <li class="menu-item">
                                                             <a href="two-sportz.php">Sportz</a>
                                                         </li>
-                                                    </ul>
+                                                    </ul> -->
                                                 </li>
                                                 <li class="menu-item">
                                                     <a href="luxuries.php">Luxuries</a>
@@ -254,4 +254,65 @@
             </div>
         </div>
         <!-- navbar END -->
+
+        <?php
+        // Login code
+        if (isset($_POST['login'])) {
+
+            $filter_email = filter_var($_POST['login-email'], FILTER_SANITIZE_STRING);
+            $email = mysqli_real_escape_string($con, $filter_email);
+
+            $filter_password = filter_var($_POST['login-pwd'], FILTER_SANITIZE_STRING);
+            $password = mysqli_real_escape_string($con, $filter_password);
+
+            $select_user = mysqli_query($con, "SELECT * FROM `user` WHERE `email`='$email'") or die("query failed");
+
+            if (mysqli_num_rows($select_user) > 0) {
+                $row = mysqli_fetch_assoc($select_user);
+                if ($row['account'] == 'user' && $password === $row['password']) {
+                    $_SESSION['user_id'] = $row['id'];
+                    $_SESSION['user-fname'] = $row['full_name'];
+                    $_SESSION['user-name'] = $row['user_name'];
+                    $_SESSION['user_email'] = $row['email'];
+                    // header('location:four-wheeler.php');
+                } else {
+                    $message[] = "incorrect email or password";
+                }
+            } else {
+                $message[] = "Please go and register yourself!";
+            }
+
+        }
+
+        // Register code
+        if (isset($_POST['register'])) {
+            $filter_fname = filter_var($_POST['register-fname'], FILTER_SANITIZE_STRING);
+            $fname = mysqli_real_escape_string($con, $filter_fname);
+
+            $filter_uname = filter_var($_POST['register-uname'], FILTER_SANITIZE_STRING);
+            $uname = mysqli_real_escape_string($con, $filter_uname);
+
+            $filter_email = filter_var($_POST['register-email'], FILTER_SANITIZE_STRING);
+            $email = mysqli_real_escape_string($con, $filter_email);
+
+            $filter_password = filter_var($_POST['register-pwd'], FILTER_SANITIZE_STRING);
+            $password = mysqli_real_escape_string($con, $filter_password);
+
+
+            $select_user = mysqli_query($con, "SELECT * FROM `user` WHERE `email`='$email'") or die("query failed");
+
+            if (mysqli_num_rows($select_user) > 0) {
+                $message[] = 'user already exist';
+            } else {
+                mysqli_query($con, "INSERT INTO `user`(`full_name`,`user_name`,`email`,`password`) VALUES('$fname','$uname','$email','$password')") or die('query failed');
+                $message[] = "registered successfully";
+                $_SESSION['user_id'] = $row['id'];
+                $_SESSION['user-fname'] = $row['full_name'];
+                $_SESSION['user-name'] = $row['user_name'];
+                $_SESSION['user_email'] = $row['email'];
+                // header('location:four-wheeler.php');
+            }
+        }
+
+        ?>
     </header>

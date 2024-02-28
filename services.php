@@ -1,3 +1,11 @@
+<?php
+include 'connect.php';
+
+session_start();
+
+include 'header.php';
+
+?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -27,11 +35,6 @@
 </head>
 
 <body>
-    <!-- modal and navbar START -->
-    <?php 
-    include 'header.php';
-    ?>
-    <!-- modal and navbar END -->
     <main class="container my-5">
         <h1 class="section-title my-5">Our Services</h1>
 

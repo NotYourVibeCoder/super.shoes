@@ -1,3 +1,13 @@
+<?php
+include 'connect.php';
+
+session_start();
+
+$title = "Bookings";
+include 'header.php';
+
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -27,11 +37,6 @@
 </head>
 
 <body>
-    <!-- modal and navbar START -->
-    <?php
-    include 'header.php';
-    ?>
-    <!-- modal and navbar END -->
     <main>
         <div class="container-fluid">
             <!-- Booking Heading START -->

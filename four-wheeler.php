@@ -1,7 +1,10 @@
 <?php
 include 'connect.php';
 
+session_start();
 
+$title = "Four Wheeler";
+include 'header.php';
 
 ?>
 
@@ -31,9 +34,8 @@ include 'connect.php';
 <body>
     <!-- modal and navbar START -->
     <?php
-    include 'header.php';
-    $title = "Four Wheeler"
-        ?>
+
+    ?>
     <!-- modal and navbar END -->
     <main>
         <div class="d-flex">

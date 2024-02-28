@@ -1,11 +1,20 @@
 <?php
 include 'connect.php';
+
+session_start();
+
 $vehicle_id = $_GET['vehicle_id'];
 // $sql = "SELECT vehicle.*,vehicle_details.* FROM vehicle, vehicle_details 
 //         WHERE vehicle.id=$vehicle_id=vehicle_details.vehicle_id=$vehicle_id";
 $sql = "SELECT * FROM vehicle WHERE id = $vehicle_id";
 $result = mysqli_query($con, $sql);
 $data_vehicle = mysqli_fetch_assoc($result);
+
+
+
+$title = $data_vehicle['company'] . " " . $data_vehicle['name'] . " " . $data_vehicle['model'];
+include 'header.php';
+
 
 $sql = "SELECT * FROM vehicle_details WHERE vehicle_id = $vehicle_id";
 $result = mysqli_query($con, $sql);
@@ -49,7 +58,9 @@ $rating = $data_vehicle_details['rating'];
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>viewing car</title>
+    <title>
+        <?php echo $title; ?>
+    </title>
     <!-- Bootstrap v5.3 -->
     <link rel="shortcut icon" href="images/ghumi.png" type="image/x-icon" width="100">
     <link rel="shortcut icon" href="images/ghumi.png" type="image/x-icon">
@@ -66,11 +77,6 @@ $rating = $data_vehicle_details['rating'];
 </head>
 
 <body>
-    <!-- modal and navbar START -->
-    <?php
-    include 'header.php';
-    ?>
-    <!-- modal and navbar END -->
     <!-- Start -->
     <main class="container mt-5">
         <div class="row">

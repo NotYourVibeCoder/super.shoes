@@ -1,3 +1,11 @@
+<?php
+include 'connect.php';
+
+session_start();
+
+include 'header.php';
+
+?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -22,11 +30,6 @@
 </head>
 
 <body>
-    <!-- modal and navbar START -->
-    <?php
-    include 'header.php';
-    ?>
-    <!-- modal and navbar END -->
     <main>
         <div class="container">
             <!-- about-1 -->

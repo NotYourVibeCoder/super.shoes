@@ -1,3 +1,11 @@
+<?php
+include 'connect.php';
+
+session_start();
+
+include 'header.php';
+
+?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -56,11 +64,7 @@
 </style>
 
 <body>
- <!-- modal and navbar START -->
-<?php
-include 'header.php';
-?>
-    <!-- modal and navbar END -->
+
     <main>
         <section id="vehicle-port">
             <div class="container">
@@ -188,7 +192,7 @@ include 'header.php';
 </body>
 <script src="jquery/jquery-3.6.3.min.js"></script>
 <script src="custom/every-pg-custom.js"></script>
- 
+
 <script>
     $(document).ready(function () {
 

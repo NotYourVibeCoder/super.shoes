@@ -1,3 +1,13 @@
+<?php
+include 'connect.php';
+
+session_start();
+
+$title = "Wishlist";
+include 'header.php';
+
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -20,12 +30,9 @@
 </head>
 
 <body>
-    <?php
-    include 'header.php';
-    ?>
     <main>
         <h1 class="section-title my-5">My Wishlist</h1>
-        
+
         <div class="container my-5">
 
             <div class="row g-4">
@@ -39,16 +46,6 @@
                         </div>
                     </div>
                 </div>
-                
-                <div class="col-3">
-                    <div class="card">
-                        <img class="card-img-top" src="images/cycle.png" alt="Title">
-                        <div class="card-body">
-                            <h4 class="card-title">Title</h4>
-                            <p class="card-text">Text</p>
-                        </div>
-                    </div>
-                </div>
 
                 <div class="col-3">
                     <div class="card">
@@ -109,7 +106,17 @@
                         </div>
                     </div>
                 </div>
-                
+
+                <div class="col-3">
+                    <div class="card">
+                        <img class="card-img-top" src="images/cycle.png" alt="Title">
+                        <div class="card-body">
+                            <h4 class="card-title">Title</h4>
+                            <p class="card-text">Text</p>
+                        </div>
+                    </div>
+                </div>
+
             </div>
 
         </div>

@@ -1,5 +1,9 @@
 <?php
 include 'connect.php';
+session_start();
+
+include 'header.php';
+
 
 if (isset($_POST['submit'])) {
     $first_name = $_POST['first-name-contact'];
@@ -34,13 +38,6 @@ if (isset($_POST['submit'])) {
 </head>
 
 <body>
-    <header>
-        <!-- modal and navbar START -->
-        <?php
-        include 'header.php';
-        ?>
-        <!-- modal and navbar END -->
-    </header>
     <main>
         <div class="container my-5">
             <div class="my-5">

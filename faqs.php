@@ -24,8 +24,14 @@
 <body>
 <!-- modal and navbar START -->
 <?php
+include 'connect.php';
+
+session_start();
+
 include 'header.php';
+
 ?>
+
     <!-- modal and navbar END -->
     <!-- crazyboi_14dz -->
     <main>

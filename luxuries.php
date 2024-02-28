@@ -1,5 +1,10 @@
 <?php
 include 'connect.php';
+
+session_start();
+
+include 'header.php';
+
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -26,11 +31,6 @@ include 'connect.php';
 </head>
 
 <body>
-    <!-- modal and navbar START -->
-    <?php
-    include 'header.php';
-    ?>
-    <!-- modal and navbar END -->
     <main>
         <div class="d-flex">
 
