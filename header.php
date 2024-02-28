@@ -9,7 +9,7 @@
     <link rel="shortcut icon" href="images/ghumi.png" type="image/x-icon">
     <!-- Bootstrap v5.3 -->
     <link href="bootstrap/css/bootstrap.min.css" rel="stylesheet" />
-    <script src="bootstrap/js/bootstrap.bundle.min.js"></script>
+
     <!-- Swiper CSS -->
     <link rel="stylesheet" href="swiper/swiper-bundle.min.css">
     <!-- custom css -->
@@ -59,31 +59,34 @@
                             <hr class="w-25">
                         </div>
                     </div>
-                    <form id="login" class="input-group" action="">
-                        <input type="text" class="input-field" name="" id="user-name" placeholder="User name or Email">
-                        <input type="password" class="input-field" name="" id="user-password" placeholder="Password">
-                        <button type="submit" class="btn btn-theme w-100 rounded">Sign In</button>
+                    <!-- Login Form -->
+                    <form id="login" method="post" class="input-group">
+                        <input type="text" class="input-field" name="login-email" placeholder="Enter Email Address...">
+                        <input type="password" class="input-field" name="login-pwd" placeholder="Password">
+                        <button type="submit" class="btn btn-theme w-100 rounded" name="login">Sign In</button>
                         <a href="#" class="text-decoration-none">
-                        Forget password?
+                            Forget password?
                         </a>
                         <p class="mt-1">
-                        Don&apos;t have an Account?&nbsp;<a class="text-decoration-none" style="cursor:pointer"
-                        onclick="register()">Register</a></p>
-                        </form>
-                        <form id="register" class="input-group" action="">
-                            <input type="text" class="input-field" name="" id="full-name" placeholder="Full Name">
-                            
-                            <input type="text" class="input-field" name="" id="user-name" placeholder="Username">
-                            <input type="email" class="input-field" name="" id="email" placeholder="Email">
-                            <input type="password" class="input-field" name="" id="user-password" placeholder="Password">
-                            <div class="agree-field">
-                                <input type="checkbox" name="" id="">
-                                <span>Agree to terms and conditions</span>
-                            </div>
-                            <button type="submit" class="btn btn-theme w-100 rounded">Sign Up</button>
-                            <p>Already have an Account?&nbsp;</p><a  class="text-decoration-none" style="cursor:pointer"
-                                onclick="login()">Log In</a>
-                            
+                            Don&apos;t have an Account?&nbsp;<a class="text-decoration-none" style="cursor:pointer"
+                                onclick="register()">Register</a></p>
+                    </form>
+                    <!-- Registeration Form -->
+                    <form id="register" class="input-group" method="post">
+                        <input type="text" class="input-field" name="register-fname" placeholder="Full Name">
+
+                        <input type="text" class="input-field" name="register-uname" placeholder="Enter Username...">
+                        <input type="email" class="input-field" name="register-email"
+                            placeholder="Enter Email Address...">
+                        <input type="password" class="input-field" name="register-pwd" placeholder="Password">
+                        <div class="agree-field">
+                            <input type="checkbox" name="" required>
+                            <span>Agree to terms and conditions</span>
+                        </div>
+                        <button type="submit" name="register" class="btn btn-theme w-100 rounded">Sign Up</button>
+                        <p>Already have an Account?&nbsp;</p>
+                        <a class="text-decoration-none" style="cursor:pointer" onclick="login()">
+                            Log In</a>
                     </form>
 
 
@@ -182,7 +185,7 @@
 
                             <!-- mobile-ui change -->
 
-                            <div class="pq-menu-search-block me-md-5">
+                            <div class="pq-menu-search-block me-md-4">
                                 <a href="javascript:void(0)" id="pq-seacrh-btn"><i class="fa fa-search"></i></a>
                                 <div class="pq-search-form">
                                     <form role="search" method="get" class="search-form" action="#">
@@ -197,19 +200,47 @@
                                     </form>
                                 </div>
                             </div>
-                            <a data-bs-toggle="modal" href="#exampleModalToggle" role="button"
+                            <?php
+
+                            if (isset($_POST['logout'])) {
+                                session_destroy();
+
+                            }
+
+                            if (!isset($_SESSION['user_id'])) {
+                                echo '
+                                <a data-bs-toggle="modal" href="#exampleModalToggle" role="button"
                                 class="pq-button d-md-block d-none">
-                                <div class="pq-button-block">
-                                    <span class="pq-button-line-left"></span>
-                                    <span class="pq-button-text">Sign In</span>
-                                    <span class="pq-button-line-right"></span>
-                                    <i class="fa-sharp fa-solid fa-play"></i>
-                                </div>
-                            </a>
+                                    <div class="pq-button-block">
+                                        <span class="pq-button-line-left"></span>
+                                        <span class="pq-button-text">Sign In</span>
+                                        <span class="pq-button-line-right"></span>
+                                        <i class="fa-sharp fa-solid fa-play"></i>
+                                    </div>
+                                </a>';
+                            } else {
+                                echo '<ul id="pq-main-menu" class="navbar-nav ms-auto">
+                                        <!--User profile Start  -->
+                                        <li class="menu-item">
+                                            <a href="#">' . 'Welcome, ' . $_SESSION['user-name'] . '</a><i class="fa fa-chevron-down pq-submenu-icon"></i>
+                                            <ul class="sub-menu">
+                                                <li class="menu-item">
+                                                    <a href="#Profile">Edit Profile</a>
+                                                </li>
+                                                <li class="menu-item">
+                                                <form method="post">
+                                                    <button type="submit" class="dropdown-item text-danger" name="logout"><i
+                                                    class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400" style="color:red;"></i>
+                                                    Logout</button>
+                                                </form>
+                                                </li>
+                                            </ul>
+                                        </li>
+                                        <!--User profile End  -->    
+                                        </ul>';
+                            }
 
-
-
-
+                            ?>
                             <button class="navbar-toggler ms-3 border-0" type="button" data-bs-toggle="collapse"
                                 data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
                                 aria-expanded="false" aria-label="Toggle navigation">

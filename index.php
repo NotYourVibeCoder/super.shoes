@@ -1,10 +1,16 @@
-    <!-- modal and navbar START -->
-    <?php
-    $title = "Home";
-    include 'header.php';
-    ?>
-    <!-- modal and navbar END -->
-    <header>
+<!-- modal and navbar START -->
+<?php
+include 'connect.php';
+session_start();
+
+$title = "Home";
+include 'header.php';
+
+?>
+
+
+<!-- modal and navbar END -->
+    <subhead>
         <!-- Form START-->
         <form action=""
             class="col-lg-4 position-lg-absolute relative z-1 py-3 px-2 bg-white ms-lg-5 mt-lg-5 mt-0 rounded shadow">
@@ -105,7 +111,7 @@
         <!--carousel  -->
 
 
-    </header>
+    </subhead>
 
     <main>
 
@@ -574,7 +580,75 @@
         <a class="top fas fa-angle-up" id="top" href="#top"></a>
     </div>
     <!--Back To Top End-->
+
+    <?php
+
+    // Login code
+    if (isset($_POST['login'])) {
+
+        $filter_email = filter_var($_POST['login-email'], FILTER_SANITIZE_STRING);
+        $email = mysqli_real_escape_string($con, $filter_email);
+
+        $filter_password = filter_var($_POST['login-pwd'], FILTER_SANITIZE_STRING);
+        $password = mysqli_real_escape_string($con, $filter_password);
+
+        $select_user = mysqli_query($con, "SELECT * FROM `user` WHERE `email`='$email'") or die("query failed");
+
+        if (mysqli_num_rows($select_user) > 0) {
+            $row = mysqli_fetch_assoc($select_user);
+            if ($row['account'] == 'user' && $password === $row['password']) {
+                session_start();
+                $_SESSION['user_id'] = $row['id'];
+                $_SESSION['user-fname'] = $row['full_name'];
+                $_SESSION['user-name'] = $row['user_name'];
+                $_SESSION['user_email'] = $row['email'];
+                header('location:four-wheeler.php');
+            } else {
+                $message[] = "incorrect email or password";
+            }
+        } else {
+            $message[] = "Please go and register yourself!";
+        }
+
+    }
+
+    // Register code
+    if (isset($_POST['register'])) {
+        $filter_fname = filter_var($_POST['register-fname'], FILTER_SANITIZE_STRING);
+        $fname = mysqli_real_escape_string($con, $filter_fname);
+
+        $filter_uname = filter_var($_POST['register-uname'], FILTER_SANITIZE_STRING);
+        $uname = mysqli_real_escape_string($con, $filter_uname);
+
+        $filter_email = filter_var($_POST['register-email'], FILTER_SANITIZE_STRING);
+        $email = mysqli_real_escape_string($con, $filter_email);
+
+        $filter_password = filter_var($_POST['register-pwd'], FILTER_SANITIZE_STRING);
+        $password = mysqli_real_escape_string($con, $filter_password);
+
+
+        $select_user = mysqli_query($con, "SELECT * FROM `user` WHERE `email`='$email'") or die("query failed");
+
+        if (mysqli_num_rows($select_user) > 0) {
+            $message[] = 'user already exist';
+        } else {
+            mysqli_query($con, "INSERT INTO `user`(`full_name`,`user_name`,`email`,`password`) VALUES('$fname','$uname','$email','$password')") or die('query failed');
+            $message[] = "registered successfully";
+
+            $_SESSION['user_id'] = $row['id'];
+            $_SESSION['user-fname'] = $row['full_name'];
+            $_SESSION['user-name'] = $row['user_name'];
+            $_SESSION['user_email'] = $row['email'];
+            header('location:four-wheeler.php');
+        }
+    }
+
+
+
+    ?>
+
 </body>
+<script src="bootstrap/js/bootstrap.bundle.min.js"></script>
 <!-- Jquery file -->
 <script src="jquery/jquery-3.6.3.min.js"></script>
 <!-- Swiper JS -->
@@ -619,4 +693,5 @@
     });
 
 </script>
+
 </html>
