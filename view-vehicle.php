@@ -1,6 +1,5 @@
 <?php
 include 'connect.php';
-
 session_start();
 
 $vehicle_id = $_GET['vehicle_id'];
@@ -33,9 +32,8 @@ $gear_type = $data_vehicle['gear_type'];
 $luggage_capacity = $data_vehicle['luggage_capacity'];
 $avail_from = $data_vehicle['avail_from'];
 $avail_to = $data_vehicle['avail_to'];
-$with_ac = $data_vehicle['with_ac'];
-$without_ac = $data_vehicle['without_ac'];
-$rent = ($ac_type === "AC" || $ac_type === "ac" || $ac_type === "Ac" || $ac_type === "aC") ? $rent = $with_ac : $rent = $without_ac;
+$booked = $data_vehicle['booked'];
+$rent = $data_vehicle['rent'];
 
 $description = $data_vehicle_details['description'];
 $mileage = $data_vehicle_details['mileage'];
@@ -132,10 +130,16 @@ $rating = $data_vehicle_details['rating'];
                     echo $model; ?>
                 </h3>
                 <div class="d-flex justify-content-between">
-                    <p><i class="fa-solid fa-star theme-color"></i><i class="fa-solid fa-star theme-color"></i><i
-                            class="fa-solid fa-star theme-color"></i><i
-                            class="fa-solid fa-star-half-stroke theme-color"></i><i
-                            class="fa-sharp fa-regular fa-star theme-color"></i></p>
+                    <p>
+                        <!-- ratings -->
+                        <?php
+                        $stars = ['fa-sharp fa-regular fa-star', 'fa-solid fa-star'];
+                        for ($i = 1; $i <= 5; $i++) {
+                            $starType = $i <= $rating ? $stars[1] : $stars[0];
+                            echo "<i class=\"$starType theme-color\"></i>";
+                        }
+                        ?>
+                    </p>
                     <p class="fw-bolder text-secondary">Rent/Day:
                         <?php echo $rent; ?>
                     </p>
@@ -152,25 +156,98 @@ $rating = $data_vehicle_details['rating'];
                 </div>
                 <!--If Book Now Click START-->
                 <div class="collapse my-5" id="collapseExample">
-                    <form action="">
+                    <form action="" method="post">
                         <label for="city"><strong>Location</strong></label>
-                        <select class="form-select col-12 mb-3" name="city" id="city" aria-label="Select city">
+                        <select class="form-select col-12 mb-3" name="pickup_location" id="city"
+                            aria-label="Select city" required>
                             <option disabled selected>Select city</option>
-                            <option value="Surat">Surat</option>
-                            <option value="Umargam">Umargam</option>
-                            <option value="Daman">Daman</option>
+                            <option value="<?php echo $avail_from; ?>">
+                                <?php echo $avail_from; ?>
+                            </option>
+                            <option value="<?php echo $avail_to; ?>">
+                                <?php echo $avail_to; ?>
+                            </option>
                         </select>
 
                         <label for="pickup_date"><strong>Pick Up Date</strong></label>
-                        <input type="date" name="pickup_date" id="pickup_date" class="col-6 form-control mb-3" />
+                        <input type="date" name="pickup_date" id="pickup_date" class="col-6 form-control mb-3"
+                            required />
                         <label for="return_date"><strong>Return Date</strong></label>
-                        <input type="date" name="return_date" id="return_date" class="col-6 form-control mb-3" />
+                        <input type="date" name="return_date" id="return_date" class="col-6 form-control mb-3"
+                            required />
 
-                        <button type="button" class="col-12 btn  btn-theme mt-2">
+                        <button type="submit" class="col-12 btn  btn-theme mt-2" name="availability">
                             <i class="fa-solid fa-magnifying-glass"></i>&nbsp;Check Availability
                         </button>
+
+                        <?php
+
+                        if (isset($_POST['availability'])) {
+
+                            if ($booked == 0) {
+                                echo '
+                                        <button type="submit" class="col-12 btn btn-theme mt-2" name="pay">
+                                            <i class="fa-solid fa-book"></i> Pay Now
+                                        </button>
+                                ';
+                            } else {
+                                echo '
+                                    <p class="text-danger">Not Available. Add it to your wishlist so that you can book it later.</p>
+                                ';
+                            }
+                        }
+
+                        ?>
                     </form>
+
                 </div>
+                <?php
+
+                if (isset($_POST['pickup_location']) && isset($_POST['pickup_date']) && isset($_POST['return_date'])) {
+                    $pickup_location = $_POST['pickup_location'];
+                    $pickup_date = $_POST['pickup_date'];
+                    $return_date = $_POST['return_date'];
+
+                    $date1 = new DateTime($pickup_date);
+                    $date2 = new DateTime($return_date);
+
+                    $interval = $date1->diff($date2);
+                    $days = $interval->days; // get the number of days
+                
+                    $e = floatval($rent);
+                    $price = $days * $e; // calculate the price
+                
+                    echo "It will cost you: ₹ " . $price;
+                }
+
+                if (isset($_POST['pay'])) {
+
+                    $user_id = $_SESSION['user_id'];
+                    echo $user_id;
+                    $pickup_location = $_POST['pickup_location'];
+                    $pickup_date = $_POST['pickup_date'];
+                    $return_date = $_POST['return_date'];
+
+                    $date1 = new DateTime($pickup_date);
+                    $date2 = new DateTime($return_date);
+
+                    $interval = $date1->diff($date2);
+                    $days = $interval->days; // get the number of days
+                
+                    $e = floatval($rent);
+                    $price = $days * $e; // calculate the price
+                
+
+                    $sql = "INSERT INTO booking (`user_id`,`vehicle_id`,`pickup_date`,`return_date`,`price`,`pickup_location`) VALUES('$user_id','$vehicle_id','$pickup_date','$return_date','$price','$pickup_location')";
+                    $result1 = mysqli_query($con, $sql);
+
+                    $sql = "UPDATE `vehicle` SET `booked`=1 WHERE `id`='$vehicle_id'";
+                    $result2 = mysqli_query($con, $sql);
+                }
+                // print_r($result2);
+                ?>
+
+
                 <!--If Book Now Click END-->
                 <!-- Vehicle Overview START-->
                 <div class="row mb-5">
@@ -179,12 +256,6 @@ $rating = $data_vehicle_details['rating'];
                         <div class="col-6">
                             <p class="fw-bolder text-secondary bg-white w-100 p-3 text-center">Class:
                                 <?php echo $wheeler; ?>
-                            </p>
-                        </div>
-                        <div class="col-6">
-                            <p class="fw-bolder text-secondary bg-white w-100 p-3 text-center">Price from:
-                                <?php echo $without_ac; ?> INR /
-                                day
                             </p>
                         </div>
                         <div class="col-6">
@@ -247,6 +318,7 @@ $rating = $data_vehicle_details['rating'];
             </div>
             <!-- Vehicle Info END -->
         </div>
+
         <!--  Trying out-->
         <!-- Review START -->
         <!-- <div class="position-absolute row mt-5" style="bottom:-303px;"> 

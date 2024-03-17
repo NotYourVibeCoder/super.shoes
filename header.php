@@ -175,7 +175,7 @@
                                         </li>
                                         <!--  -->
                                         <!-- Contact Us -->
-                                        <li class="menu-item">
+                                        <li class="menu-item me-md-4">
                                             <a href="contact-us.php">Contact Us</a>
                                         </li>
                                         <!--  -->
@@ -185,7 +185,7 @@
 
                             <!-- mobile-ui change -->
 
-                            <div class="pq-menu-search-block me-md-4">
+                            <!-- <div class="pq-menu-search-block me-md-4">
                                 <a href="javascript:void(0)" id="pq-seacrh-btn"><i class="fa fa-search"></i></a>
                                 <div class="pq-search-form">
                                     <form role="search" method="get" class="search-form" action="#">
@@ -199,7 +199,7 @@
                                         </button>
                                     </form>
                                 </div>
-                            </div>
+                            </div> -->
                             <?php
 
                             if (isset($_POST['logout'])) {

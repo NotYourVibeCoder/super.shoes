@@ -119,10 +119,8 @@ include 'header.php';
                             $luggage_capacity = $data_vehicle['luggage_capacity'];
                             $avail_from = $data_vehicle['avail_from'];
                             $avail_to = $data_vehicle['avail_to'];
-                            $with_ac = $data_vehicle['with_ac'];
-                            $without_ac = $data_vehicle['without_ac'];
 
-                            $rent = ($ac_type === "AC" || $ac_type === "ac" || $ac_type === "Ac" || $ac_type === "aC") ? $rent = $with_ac : $rent = $without_ac;
+                            $rent = $data_vehicle['rent'];
                             ?>
                             <!-- SELECT Query END -->
 

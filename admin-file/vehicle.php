@@ -52,8 +52,7 @@ $result_2 = mysqli_query($con, $sql_2);
                             <th>Luggage Capacity</th>
                             <th>Avail From</th>
                             <th>Avail Till</th>
-                            <th>With AC (&#x20B9;)</th>
-                            <th>Without AC (&#x20B9;)</th>
+                            <th>Rent(INR &#x20B9;)</th>
                             <th>Operations</th>
                         </tr>
                     </thead>
@@ -71,8 +70,7 @@ $result_2 = mysqli_query($con, $sql_2);
                             <th>Luggage Capacity</th>
                             <th>Avail From</th>
                             <th>Avail Till</th>
-                            <th>With AC (&#x20B9;)</th>
-                            <th>Without AC (&#x20B9;)</th>
+                            <th>Rent(INR &#x20B9;)</th>
                             <th>Operations</th>
                         </tr>
                     </tfoot> -->
@@ -121,10 +119,7 @@ $result_2 = mysqli_query($con, $sql_2);
                                     <?php echo $data['avail_to']; ?>
                                 </td>
                                 <td>
-                                    <?php echo $data['with_ac']; ?>
-                                </td>
-                                <td>
-                                    <?php echo $data['without_ac']; ?>
+                                    <?php echo $data['rent']; ?>
                                 </td>
                                 <td>
                                     <div class="row justify-content-center align-items-center">

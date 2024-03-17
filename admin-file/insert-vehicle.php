@@ -26,7 +26,7 @@ while ($row = mysqli_fetch_assoc($result)) {
 // echo $vehicle_id;
 // die();
 
-if (isset($_POST['submit'])) {
+if (isset ($_POST['submit'])) {
 
     $company_name = $_POST['company_name'];
     $vehicle_name = $_POST['vehicle_name'];
@@ -39,8 +39,7 @@ if (isset($_POST['submit'])) {
     $luggage_capacity = $_POST['luggage_capacity'];
     $avail_from = $_POST['avail_from'];
     $avail_to = $_POST['avail_to'];
-    $with_ac = $_POST['with_ac'];
-    $without_ac = $_POST['without_ac'];
+    $rent = $_POST['rent'];
 
     /*++++++++++++++++++++++++++++++++++ 
     Multiple Image START
@@ -58,8 +57,8 @@ if (isset($_POST['submit'])) {
     $image_names = rtrim($image_names, ',');
 
     // Insert vehicle information and image names into vehicle table
-    $sql = "insert into `vehicle`(id,company,name,model,wheeler,ac_type,seater,gear_type,luggage_capacity,avail_from,avail_to,with_ac,without_ac,image) 
-       values('$vehicle_id','$company_name','$vehicle_name','$model_name','$wheeler','$ac_type','$seater','$gear_type','$luggage_capacity','$avail_from','$avail_to','$with_ac','$without_ac', '$image_names')";
+    $sql = "insert into `vehicle`(id,company,name,model,wheeler,ac_type,seater,gear_type,luggage_capacity,avail_from,avail_to,rent,image) 
+       values('$vehicle_id','$company_name','$vehicle_name','$model_name','$wheeler','$ac_type','$seater','$gear_type','$luggage_capacity','$avail_from','$avail_to','$rent', '$image_names')";
     $result = mysqli_query($con, $sql);
 
     /*++++++++++++++++++++++++++++++++++ 
@@ -105,23 +104,23 @@ if (isset($_POST['submit'])) {
             <div class="mb-3 col-6">
                 <label for="" class="form-label">Company Name</label>
                 <input type="text" class="form-control" name="company_name" id="" placeholder="Company Name"
-                    autocomplete="off">
+                    autocomplete="off" required>
             </div>
             <div class="mb-3 col-6">
                 <label for="" class="form-label">Vehicle Name</label>
                 <input type="text" class="form-control" name="vehicle_name" id="" placeholder="Vehicle Name"
-                    autocomplete="off">
+                    autocomplete="off" required>
             </div>
 
 
             <div class="mb-3 col-6">
                 <label for="" class="form-label">Model Name</label>
                 <input type="text" class="form-control" name="model_name" id="" placeholder="Model Name"
-                    autocomplete="off">
+                    autocomplete="off" required>
             </div>
             <div class="mb-3 col-6">
                 <label for="" class="form-label">AC Type</label>
-                <select class="form-select" name="ac_type" id="">
+                <select class="form-select" name="ac_type" id="" required>
                     <option selected disabled>Ac Type?</option>
                     <option value="AC">AC</option>
                     <option value="NON-AC">NON-AC</option>
@@ -130,22 +129,22 @@ if (isset($_POST['submit'])) {
 
             <div class="mb-3 col-6">
                 <label for="" class="form-label">Wheeler</label>
-                <select class="form-select" name="wheeler" id="">
+                <select class="form-select" name="wheeler" id="" required>
                     <option selected disabled>How many wheeler Vehicles?</option>
                     <option value="Four Wheeler">Four Wheeler</option>
-                    <option value="Two Wheeler">Two Wheeler</option>
                     <option value="Luxury">Luxury</option>
+                    <option value="Two Wheeler">Two Wheeler</option>
                 </select>
             </div>
 
             <div class="mb-3 col-6">
                 <label for="" class="form-label">Seats</label>
                 <input type="text" class="form-control" name="seater" id="" placeholder="How Many Seaters"
-                    autocomplete="off">
+                    autocomplete="off" required>
             </div>
             <div class="mb-3 col-6">
                 <label for="" class="form-label">Gear</label>
-                <select class="form-select" name="gear_type" id="">
+                <select class="form-select" name="gear_type" id="" required>
                     <option selected disabled>Gear Type</option>
                     <option value="Auto">Auto</option>
                     <option value="Manual">Manual</option>
@@ -160,13 +159,14 @@ if (isset($_POST['submit'])) {
             </div>
             <div class="mb-3 col-6">
                 <label for="" class="form-label">Image</label>
-                <input type="file" class="form-control" name="vehicle_image[]" id="" autocomplete="off" multiple />
+                <input type="file" class="form-control" name="vehicle_image[]" id="" autocomplete="off" multiple
+                    required />
             </div>
 
 
             <div class="mb-3 col-6">
                 <label for="" class="form-label">Avail From</label>
-                <select class="form-select" name="avail_from" id="">
+                <select class="form-select" name="avail_from" id="" required>
                     <option selected disabled>Available From</option>
                     <option value="Bhilad">Bhilad</option>
                     <option value="Umargam">Umargam</option>
@@ -175,7 +175,7 @@ if (isset($_POST['submit'])) {
             </div>
             <div class="mb-3 col-6">
                 <label for="" class="form-label">Avail To</label>
-                <select class="form-select" name="avail_to" id="">
+                <select class="form-select" name="avail_to" id="" required>
                     <option selected disabled>Available Till</option>
                     <option value="Daman">Daman</option>
                     <option value="Surat">Surat</option>
@@ -184,18 +184,9 @@ if (isset($_POST['submit'])) {
             </div>
 
             <div class="mb-3 col-6">
-                <div class="row">
-                    <div class="col-6">
-                        <label for="" class="form-label">With AC</label>
-                        <input type="text" class="form-control" name="with_ac" id="" placeholder="With AC Rent"
-                            autocomplete="off">
-                    </div>
-                    <div class="col-6">
-                        <label for="" class="form-label">Without AC</label>
-                        <input type="text" class="form-control" name="without_ac" id="" placeholder="Without AC Rent"
-                            autocomplete="off">
-                    </div>
-                </div>
+                <label for="" class="form-label">Rent (Per day in INR)</label>
+                <input type="text" class="form-control" name="rent" id="" placeholder="Ex. 2000" autocomplete="off"
+                    required>
             </div>
             <!--+++++++++++++++++++++++++++++
             Vehicle Overview END
@@ -222,6 +213,8 @@ if (isset($_POST['submit'])) {
                     <option disabled selected>Select one</option>
                     <option value="Petrol">Petrol</option>
                     <option value="Diesel">Diesel</option>
+                    <option value="CNG">CNG</option>
+                    <option value="EV">EV</option>
                 </select>
             </div>
 

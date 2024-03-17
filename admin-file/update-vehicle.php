@@ -4,10 +4,6 @@ include '../connect.php';
 $title = "Update Vehicle";
 include 'header.php';
 $updateId = $_GET['updateId'];
-// Vehicle Table 
-// $sql = "SELECT vehicle.*,vehicle_details.* FROM vehicle,vehicle_details WHERE vehicle.id=$updateId=vehicle_details.vehicle_id=$updateId";
-// $result = mysqli_query($con, $sql);
-// $data = mysqli_fetch_assoc($result);
 
 $sql = "SELECT * FROM vehicle WHERE id = $updateId";
 $result = mysqli_query($con, $sql);
@@ -22,7 +18,6 @@ Vehicle Overview START
 +++++++++++++++++++++++++++++++*/
 if (isset($_POST['update'])) {
     
-    
     $company_name = $_POST['company_name'];
     $vehicle_name = $_POST['vehicle_name'];
     $model_name = $_POST['model_name'];
@@ -34,15 +29,14 @@ if (isset($_POST['update'])) {
     $luggage_capacity = $_POST['luggage_capacity'];
     $avail_from = $_POST['avail_from'];
     $avail_to = $_POST['avail_to'];
-    $with_ac = $_POST['with_ac'];
-    $without_ac = $_POST['without_ac'];
+    $rent = $_POST['rent'];
     
     
     $image = $_FILES['vehicle_image']['name'][0];
     // print_r($_FILES['vehicle_image']['name'][0] != '');
     
     if ($image == "") {
-        $sql = "UPDATE `vehicle` SET `company`='$company_name',`name`='$vehicle_name',`model`='$model_name',`wheeler`='$wheeler',`ac_type`='$ac_type',`seater`='$seater',`gear_type`='$gear_type',`luggage_capacity`='$luggage_capacity',`avail_from`='$avail_from',`avail_to`='$avail_to',`with_ac`='$with_ac',`without_ac`='$without_ac' WHERE `id`=$updateId";
+        $sql = "UPDATE `vehicle` SET `company`='$company_name',`name`='$vehicle_name',`model`='$model_name',`wheeler`='$wheeler',`ac_type`='$ac_type',`seater`='$seater',`gear_type`='$gear_type',`luggage_capacity`='$luggage_capacity',`avail_from`='$avail_from',`avail_to`='$avail_to',`rent`='$rent' WHERE `id`=$updateId";
     }else {
         /*++++++++++++++++++++++++++++++++++ 
         Multiple Image START
@@ -62,7 +56,7 @@ if (isset($_POST['update'])) {
         /*++++++++++++++++++++++++++++++++++ 
         Multiple Image END
         ++++++++++++++++++++++++++++++++++++*/
-        $sql = "UPDATE `vehicle` SET `company`='$company_name',`name`='$vehicle_name',`model`='$model_name',`wheeler`='$wheeler',`ac_type`='$ac_type',`seater`='$seater',`gear_type`='$gear_type',`luggage_capacity`='$luggage_capacity',`avail_from`='$avail_from',`avail_to`='$avail_to',`with_ac`='$with_ac',`without_ac`='$without_ac',`image`='$image_names' WHERE `id`=$updateId";
+        $sql = "UPDATE `vehicle` SET `company`='$company_name',`name`='$vehicle_name',`model`='$model_name',`wheeler`='$wheeler',`ac_type`='$ac_type',`seater`='$seater',`gear_type`='$gear_type',`luggage_capacity`='$luggage_capacity',`avail_from`='$avail_from',`avail_to`='$avail_to',`rent`='$rent',`image`='$image_names' WHERE `id`=$updateId";
     }
     
     
@@ -200,18 +194,9 @@ Vehicle Details END
             </div>
 
             <div class="mb-3 col-6">
-                <div class="row">
-                    <div class="col-6">
-                        <label for="" class="form-label">With AC</label>
-                        <input type="text" class="form-control" name="with_ac" id="" placeholder="With AC Rent"
-                            value="<?php echo $data['with_ac']; ?>" autocomplete="off">
-                    </div>
-                    <div class="col-6">
-                        <label for="" class="form-label">Without AC</label>
-                        <input type="text" class="form-control" name="without_ac" id="" placeholder="Without AC Rent"
-                            value="<?php echo $data['without_ac']; ?>" autocomplete="off">
-                    </div>
-                </div>
+                <label for="" class="form-label">Rent (Per day in INR)</label>
+                    <input type="text" class="form-control" name="rent" id="" placeholder="Ex. 2000"
+                        value="<?php echo $data['rent']; ?>" autocomplete="off">
             </div>
 
 
