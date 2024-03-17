@@ -182,7 +182,7 @@ $rating = $data_vehicle_details['rating'];
 
                         <?php
 
-                        if (isset($_POST['availability'])) {
+                        if (isset ($_POST['availability'])) {
 
                             if ($booked == 0) {
                                 echo '
@@ -203,7 +203,7 @@ $rating = $data_vehicle_details['rating'];
                 </div>
                 <?php
 
-                if (isset($_POST['pickup_location']) && isset($_POST['pickup_date']) && isset($_POST['return_date'])) {
+                if (isset ($_POST['pickup_location']) && isset ($_POST['pickup_date']) && isset ($_POST['return_date'])) {
                     $pickup_location = $_POST['pickup_location'];
                     $pickup_date = $_POST['pickup_date'];
                     $return_date = $_POST['return_date'];
@@ -220,7 +220,7 @@ $rating = $data_vehicle_details['rating'];
                     echo "It will cost you: ₹ " . $price;
                 }
 
-                if (isset($_POST['pay'])) {
+                if (isset ($_POST['pay'])) {
 
                     $user_id = $_SESSION['user_id'];
                     echo $user_id;
@@ -265,7 +265,10 @@ $rating = $data_vehicle_details['rating'];
                         </div>
                         <div class="col-6">
                             <p class="fw-bolder text-secondary bg-white w-100 p-3 text-center">Mileage:
-                                <?php echo $mileage; ?>km/ Litre
+                                <?php echo $mileage; ?> Km/ Per
+                                <?php
+                                echo $fuel == "Petrol" || $fuel == "Diesel" ? "Litre" : ($fuel == "CNG" ? "Kg" : ($fuel == "EV" ? "Hour" : "Not Specified"));
+                                ?>
                             </p>
                         </div>
                         <div class="col-6">

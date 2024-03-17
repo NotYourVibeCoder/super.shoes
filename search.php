@@ -81,7 +81,7 @@ include 'header.php';
                         <div class="card-slide swiper-slide shadow">
                             <div class="image-slide-content">
                                 <!-- <span class="overlay"></span> -->
-                                <img src="images/audi-vehicle.png" alt="ridera" class="overlay">
+                                <img src="images/luxury2.jpeg" alt="ridera" class="overlay">
                                 <!-- <div class="card-slide-image"><img src="images/ridera.jpg" alt="ridera"
                                             class="card-slide-img"></div> -->
                             </div>

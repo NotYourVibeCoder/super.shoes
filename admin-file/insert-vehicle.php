@@ -1,5 +1,17 @@
 <?php
 include '../connect.php';
+ob_start(); // Start output buffering
+session_start();
+$admin_id = $_SESSION['admin_id'];
+
+if (!isset ($admin_id)) {
+    header('location:login.php');
+}
+
+if (isset ($_POST['logout'])) {
+    session_destroy();
+    header('location:login.php');
+}
 
 $title = "Insert";
 include 'header.php';
@@ -84,6 +96,9 @@ if (isset ($_POST['submit'])) {
     values('$description','$mileage','$fuel','$internal_feature','$external_feature','$rating','$vehicle_id')";
     $result = mysqli_query($con, $sql);
 
+    header('location:vehicle.php');
+    ob_end_flush(); // Send the buffered output to the client
+
     /* +++++++++++++++++++++++++++++
     Vehicle Details END
     +++++++++++++++++++++++++++++++*/
@@ -158,9 +173,10 @@ if (isset ($_POST['submit'])) {
                     autocomplete="off">
             </div>
             <div class="mb-3 col-6">
-                <label for="" class="form-label">Image</label>
-                <input type="file" class="form-control" name="vehicle_image[]" id="" autocomplete="off" multiple
-                    required />
+                <label for="vehicle_image" class="form-label">Image</label>
+                <input type="file" class="form-control" name="vehicle_image[]" id="vehicle_image" autocomplete="off"
+                    multiple required onchange="checkFileCount(this)" />
+                <small id="fileHelp" class="form-text text-muted">You can select only 3 images.</small>
             </div>
 
 
@@ -304,6 +320,15 @@ if (isset ($_POST['submit'])) {
     </form>
 </div>
 <!-- /.container-fluid -->
+
+<script>
+function checkFileCount(input) {
+    if (input.files.length > 3) {
+        alert('You can only select up to 3 images.');
+        input.value = ''; // Clear the selected files
+    }
+}
+</script>
 
 <?php
 include 'footer.php';

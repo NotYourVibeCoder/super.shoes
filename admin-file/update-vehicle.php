@@ -1,9 +1,26 @@
 <?php
-
+ob_start(); // Start output buffering
 include '../connect.php';
+
+session_start();
+
+
+$admin_id = $_SESSION['admin_id'];
+
+if (!isset($admin_id)) {
+    header('location:login.php');
+}
+
+if (isset($_POST['logout'])) {
+    session_destroy();
+    header('location:login.php');
+}
+
 $title = "Update Vehicle";
 include 'header.php';
+
 $updateId = $_GET['updateId'];
+
 
 $sql = "SELECT * FROM vehicle WHERE id = $updateId";
 $result = mysqli_query($con, $sql);
@@ -12,81 +29,6 @@ $data = mysqli_fetch_assoc($result);
 $sql = "SELECT * FROM vehicle_details WHERE vehicle_id = $updateId";
 $result = mysqli_query($con, $sql);
 $data_details = mysqli_fetch_assoc($result);
-
-/* +++++++++++++++++++++++++++++
-Vehicle Overview START
-+++++++++++++++++++++++++++++++*/
-if (isset($_POST['update'])) {
-    
-    $company_name = $_POST['company_name'];
-    $vehicle_name = $_POST['vehicle_name'];
-    $model_name = $_POST['model_name'];
-    $wheeler = $_POST['wheeler'];
-    // print_r($class);
-    $ac_type = $_POST['ac_type'];
-    $seater = $_POST['seater'];
-    $gear_type = $_POST['gear_type'];
-    $luggage_capacity = $_POST['luggage_capacity'];
-    $avail_from = $_POST['avail_from'];
-    $avail_to = $_POST['avail_to'];
-    $rent = $_POST['rent'];
-    
-    
-    $image = $_FILES['vehicle_image']['name'][0];
-    // print_r($_FILES['vehicle_image']['name'][0] != '');
-    
-    if ($image == "") {
-        $sql = "UPDATE `vehicle` SET `company`='$company_name',`name`='$vehicle_name',`model`='$model_name',`wheeler`='$wheeler',`ac_type`='$ac_type',`seater`='$seater',`gear_type`='$gear_type',`luggage_capacity`='$luggage_capacity',`avail_from`='$avail_from',`avail_to`='$avail_to',`rent`='$rent' WHERE `id`=$updateId";
-    }else {
-        /*++++++++++++++++++++++++++++++++++ 
-        Multiple Image START
-        ++++++++++++++++++++++++++++++++++++*/
-        $image_names = '';
-        foreach ($_FILES['vehicle_image']['name'] as $key => $value) {
-            if ($_FILES['vehicle_image']['type'][$key] === 'image/pdf') {
-                break;
-            }
-            move_uploaded_file($_FILES['vehicle_image']['tmp_name'][$key], "../upload-file/" . $value);
-            $image_names .= $value . ',';
-        }
-        
-        // Remove the last comma from the image names list
-        $image_names = rtrim($image_names, ',');
-        
-        /*++++++++++++++++++++++++++++++++++ 
-        Multiple Image END
-        ++++++++++++++++++++++++++++++++++++*/
-        $sql = "UPDATE `vehicle` SET `company`='$company_name',`name`='$vehicle_name',`model`='$model_name',`wheeler`='$wheeler',`ac_type`='$ac_type',`seater`='$seater',`gear_type`='$gear_type',`luggage_capacity`='$luggage_capacity',`avail_from`='$avail_from',`avail_to`='$avail_to',`rent`='$rent',`image`='$image_names' WHERE `id`=$updateId";
-    }
-    
-    
-    // Insert vehicle information and image names into vehicle table
-    // $result = mysqli_query($con, $sql);
-    // die();
-    
-    /* +++++++++++++++++++++++++++++
-Vehicle Overview END
-+++++++++++++++++++++++++++++++*/
-
-/* +++++++++++++++++++++++++++++
-Vehicle Details START
-+++++++++++++++++++++++++++++++*/
-$description = $_POST['description'];
-$mileage = $_POST['mileage'];
-$fuel = $_POST['fuel'];
-$internal_feature = implode(',', $_POST['internal_feature']);
-$external_feature = implode(',', $_POST['external_feature']);
-$rating = $_POST['rating'];
-
-
-$sql = "UPDATE `vehicle_details` SET `description`='$description',`mileage`='$mileage',`fuel`='$fuel',`internal_feature`='$internal_feature',`external_feature`='$external_feature',`rating`='$rating' WHERE `id`=$updateId";
-// $result = mysqli_query($con, $sql);
-
-/* +++++++++++++++++++++++++++++
-Vehicle Details END
-+++++++++++++++++++++++++++++++*/
-// header('location:vehicle.php');
-}
 
 ?>
 
@@ -187,11 +129,15 @@ Vehicle Details END
                     value="<?php echo $data['luggage_capacity']; ?>" id="" placeholder="How much can carry"
                     autocomplete="off">
             </div>
+
+
             <div class="mb-3 col-6">
-                <label for="" class="form-label">Image</label>
-                <input type="file" class="form-control" name="vehicle_image[]" id="" autocomplete="off"
-                    value="<?php echo $data['image']; ?>" multiple />
+                <label for="vehicle_image" class="form-label">Image</label>
+                <input type="file" class="form-control" name="vehicle_image[]" id="vehicle_image" autocomplete="off" value="<?php echo $data['image']; ?>"
+                    multiple onchange="checkFileCount(this)" />
+                <small id="fileHelp" class="form-text text-muted">You can select only 3 images.</small>
             </div>
+
 
             <div class="mb-3 col-6">
                 <label for="" class="form-label">Rent (Per day in INR)</label>
@@ -280,6 +226,14 @@ Vehicle Details END
                         echo "selected";
                     }?>
                     value="Diesel">Diesel</option>
+                    <option <?php
+                    if ($data_details['fuel'] == 'CNG') {
+                        echo "selected";
+                    }?> value="CNG">CNG</option>
+                    <option <?php
+                    if ($data_details['fuel'] == 'EV') {
+                        echo "selected";
+                    }?> value="EV">EV</option>
                 </select>
             </div>
 
@@ -486,7 +440,106 @@ Vehicle Details END
 
 </div>
 <!-- /.container-fluid -->
+<script>
+function checkFileCount(input) {
+    if (input.files.length > 3) {
+        alert('You can only select up to 3 images.');
+        input.value = ''; // Clear the selected files
+    }
+}
+</script>
 
 <?php
-include 'footer.php'
-    ?>
+include 'footer.php';
+
+if (isset($_POST['update'])) {
+    $company_name = $_POST['company_name'];
+    $vehicle_name = $_POST['vehicle_name'];
+    $model_name = $_POST['model_name'];
+    $wheeler = $_POST['wheeler'];
+    $ac_type = $_POST['ac_type'];
+    $seater = $_POST['seater'];
+    $gear_type = $_POST['gear_type'];
+    $luggage_capacity = $_POST['luggage_capacity'];
+    $avail_from = $_POST['avail_from'];
+    $avail_to = $_POST['avail_to'];
+    $rent = $_POST['rent'];
+    $description = $_POST['description'];
+    $mileage = $_POST['mileage'];
+    $fuel = $_POST['fuel'];
+    $internal_feature = implode(',', $_POST['internal_feature']);
+    $external_feature = implode(',', $_POST['external_feature']);
+    $rating = $_POST['rating'];
+
+    // Initialize a variable to determine if new images were uploaded
+    $new_images_uploaded = false;
+
+    // Handle the image upload
+    $image_names = [];
+    foreach ($_FILES['vehicle_image']['name'] as $key => $value) {
+        if ($_FILES['vehicle_image']['error'][$key] == 0) {
+            $new_images_uploaded = true; // New images have been uploaded
+            // Skip file if it's not an image
+            if (!in_array($_FILES['vehicle_image']['type'][$key], ['image/jpeg', 'image/png', 'image/gif', 'image/webp'])) {
+                continue;
+            }
+            move_uploaded_file($_FILES['vehicle_image']['tmp_name'][$key], "../upload-file/" . $value);
+            $image_names[] = $value;
+        }
+    }
+
+    // If new images were uploaded, prepare the image list for the database
+    if ($new_images_uploaded) {
+        $image_list = implode(',', $image_names);
+    } else {
+        // If no new images were uploaded, retain the existing image list
+        $sql_existing_images = "SELECT `image` FROM `vehicle` WHERE `id` = $updateId";
+        $result_existing_images = mysqli_query($con, $sql_existing_images);
+        if ($result_existing_images) {
+            $existing_images_row = mysqli_fetch_assoc($result_existing_images);
+            $image_list = $existing_images_row['image'];
+        } else {
+            die('SQL Error: ' . mysqli_error($con));
+        }
+    }
+
+    // Update vehicle information
+    $sql_vehicle = "UPDATE `vehicle` SET 
+                    `company`='$company_name',
+                    `name`='$vehicle_name',
+                    `model`='$model_name',
+                    `wheeler`='$wheeler',
+                    `ac_type`='$ac_type',
+                    `seater`='$seater',
+                    `gear_type`='$gear_type',
+                    `luggage_capacity`='$luggage_capacity',
+                    `avail_from`='$avail_from',
+                    `avail_to`='$avail_to',
+                    `rent`='$rent',
+                    `image`='$image_list' 
+                    WHERE `id`=$updateId";
+
+    // Update vehicle details
+    $sql_details = "UPDATE `vehicle_details` SET 
+                    `description`='$description',
+                    `mileage`='$mileage',
+                    `fuel`='$fuel',
+                    `internal_feature`='$internal_feature',
+                    `external_feature`='$external_feature',
+                    `rating`='$rating' 
+                    WHERE `vehicle_id`=$updateId";
+
+    // Execute the queries
+    $result_vehicle = mysqli_query($con, $sql_vehicle);
+    $result_details = mysqli_query($con, $sql_details);
+
+    // Check for errors
+    if (!$result_vehicle || !$result_details) {
+        die('SQL Error: ' . mysqli_error($con));
+    }
+
+    // Redirect after update
+    header('location:vehicle.php');
+    ob_end_flush(); // Send the buffered output to the client
+}
+?>
