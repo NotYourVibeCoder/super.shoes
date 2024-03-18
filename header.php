@@ -3,7 +3,16 @@
 
 <head>
     <title>
-        <?php echo $title; ?>
+        <?php
+        echo $title;
+        ob_start(); // Start output buffering
+        
+        if (isset ($_POST['logout'])) {
+            session_destroy();
+            header('location:index.php');
+            ob_end_flush(); // Send the buffered output to the client
+        }
+        ?>
     </title>
     <!-- Favicon -->
     <link rel="shortcut icon" href="images/ghumi.png" type="image/x-icon">
@@ -17,20 +26,20 @@
     <!-- fontawesome -->
     <script src="https://kit.fontawesome.com/33b91abd2b.js" crossorigin="anonymous"></script>
     <style>
-        /* index page carousel custom css START */
-        @media(min-width: 0px) {
-            .relative {
-                position: relative !important;
-            }
+    /* index page carousel custom css START */
+    @media(min-width: 0px) {
+        .relative {
+            position: relative !important;
         }
+    }
 
-        @media(min-width: 992px) {
-            .position-lg-absolute {
-                position: absolute !important;
-            }
+    @media(min-width: 992px) {
+        .position-lg-absolute {
+            position: absolute !important;
         }
+    }
 
-        /* index page carousel custom css END */
+    /* index page carousel custom css END */
     </style>
 </head>
 
@@ -106,6 +115,7 @@
                             <a class="navbar-brand" href="index.php">
                                 <img class="img-fluid logo" src="images/ghumi2.png" alt="GHUMI-GHUMI" />
                             </a>
+
                             <div class="collapse navbar-collapse" id="navbarSupportedContent">
                                 <div id="pq-menu-contain" class="pq-menu-contain">
                                     <ul id="pq-main-menu" class="navbar-nav ms-auto">
@@ -124,27 +134,9 @@
                                             <ul class="sub-menu">
                                                 <li class="menu-item menu-item-has-children">
                                                     <a href="four-wheeler.php">Four Wheeler</a>
-                                                    <!-- <i class="fa fa-chevron-down pq-submenu-icon"></i>
-                                                    <ul class="sub-menu">
-                                                        <li class="menu-item">
-                                                            <a href="four-classic.php">Classic</a>
-                                                        </li>
-                                                        <li class="menu-item">
-                                                            <a href="four-traveller.php">Traveller</a>
-                                                        </li>
-                                                    </ul> -->
                                                 </li>
                                                 <li class="menu-item menu-item-has-children">
                                                     <a href="two-wheeler.php">Two Wheeler</a>
-                                                    <!-- <i class="fa fa-chevron-down pq-submenu-icon"></i>
-                                                    <ul class="sub-menu">
-                                                        <li class="menu-item">
-                                                            <a href="two-classic.php">Classic</a>
-                                                        </li>
-                                                        <li class="menu-item">
-                                                            <a href="two-sportz.php">Sportz</a>
-                                                        </li>
-                                                    </ul> -->
                                                 </li>
                                                 <li class="menu-item">
                                                     <a href="luxuries.php">Luxuries</a>
@@ -202,15 +194,10 @@
                             </div> -->
                             <?php
 
-                            if (isset($_POST['logout'])) {
-                                session_destroy();
-
-                            }
-
-                            if (!isset($_SESSION['user_id'])) {
+                            if (!isset ($_SESSION['user_id'])) {
                                 echo '
                                 <a data-bs-toggle="modal" href="#exampleModalToggle" role="button"
-                                class="pq-button d-md-block d-none">
+                                class="pq-button d-md-block">
                                     <div class="pq-button-block">
                                         <span class="pq-button-line-left"></span>
                                         <span class="pq-button-text">Sign In</span>
@@ -239,13 +226,15 @@
                                         <!--User profile End  -->    
                                         </ul>';
                             }
-
                             ?>
+
+                            <!-- Hamburger s -->
                             <button class="navbar-toggler ms-3 border-0" type="button" data-bs-toggle="collapse"
                                 data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
                                 aria-expanded="false" aria-label="Toggle navigation">
                                 <i class="fas fa-bars"></i>
                             </button>
+                            <!-- Hamburger e -->
 
                             <!-- mobile-ui change -->
                         </nav>
@@ -254,65 +243,74 @@
             </div>
         </div>
         <!-- navbar END -->
+    </header>
 
-        <?php
-        // Login code
-        if (isset($_POST['login'])) {
+    <?php
+    // Login code
+    if (isset ($_POST['login'])) {
 
-            $filter_email = filter_var($_POST['login-email'], FILTER_SANITIZE_STRING);
-            $email = mysqli_real_escape_string($con, $filter_email);
+        $filter_email = filter_var($_POST['login-email'], FILTER_SANITIZE_STRING);
+        $email = mysqli_real_escape_string($con, $filter_email);
 
-            $filter_password = filter_var($_POST['login-pwd'], FILTER_SANITIZE_STRING);
-            $password = mysqli_real_escape_string($con, $filter_password);
+        $filter_password = filter_var($_POST['login-pwd'], FILTER_SANITIZE_STRING);
+        $password = mysqli_real_escape_string($con, $filter_password);
 
-            $select_user = mysqli_query($con, "SELECT * FROM `user` WHERE `email`='$email'") or die("query failed");
+        $select_user = mysqli_query($con, "SELECT * FROM `user` WHERE `email`='$email'") or die ("query failed");
 
-            if (mysqli_num_rows($select_user) > 0) {
-                $row = mysqli_fetch_assoc($select_user);
-                if ($row['account'] == 'user' && $password === $row['password']) {
-                    $_SESSION['user_id'] = $row['id'];
-                    $_SESSION['user-fname'] = $row['full_name'];
-                    $_SESSION['user-name'] = $row['user_name'];
-                    $_SESSION['user_email'] = $row['email'];
-                    // header('location:four-wheeler.php');
-                } else {
-                    $message[] = "incorrect email or password";
-                }
-            } else {
-                $message[] = "Please go and register yourself!";
-            }
-
-        }
-
-        // Register code
-        if (isset($_POST['register'])) {
-            $filter_fname = filter_var($_POST['register-fname'], FILTER_SANITIZE_STRING);
-            $fname = mysqli_real_escape_string($con, $filter_fname);
-
-            $filter_uname = filter_var($_POST['register-uname'], FILTER_SANITIZE_STRING);
-            $uname = mysqli_real_escape_string($con, $filter_uname);
-
-            $filter_email = filter_var($_POST['register-email'], FILTER_SANITIZE_STRING);
-            $email = mysqli_real_escape_string($con, $filter_email);
-
-            $filter_password = filter_var($_POST['register-pwd'], FILTER_SANITIZE_STRING);
-            $password = mysqli_real_escape_string($con, $filter_password);
-
-
-            $select_user = mysqli_query($con, "SELECT * FROM `user` WHERE `email`='$email'") or die("query failed");
-
-            if (mysqli_num_rows($select_user) > 0) {
-                $message[] = 'user already exist';
-            } else {
-                mysqli_query($con, "INSERT INTO `user`(`full_name`,`user_name`,`email`,`password`) VALUES('$fname','$uname','$email','$password')") or die('query failed');
-                $message[] = "registered successfully";
+        if (mysqli_num_rows($select_user) > 0) {
+            $row = mysqli_fetch_assoc($select_user);
+            if ($row['account'] == 'user' && $password === $row['password']) {
                 $_SESSION['user_id'] = $row['id'];
                 $_SESSION['user-fname'] = $row['full_name'];
                 $_SESSION['user-name'] = $row['user_name'];
                 $_SESSION['user_email'] = $row['email'];
-                // header('location:four-wheeler.php');
+                header('location:four-wheeler.php');
+                ob_end_flush(); // Send the buffered output to the client
+            } else {
+                echo "<script>alert('Incorrect email or password');</script>";
+                // $message[] = "incorrect email or password";
             }
+        } else {
+            echo "<script>alert('No such user found. Please register.');</script>";
+            // $message[] = "Please go and register yourself!";
         }
+    }
 
-        ?>
-    </header>
+    // Register code
+    if (isset ($_POST['register'])) {
+        $filter_fname = filter_var($_POST['register-fname'], FILTER_SANITIZE_STRING);
+        $fname = mysqli_real_escape_string($con, $filter_fname);
+
+        $filter_uname = filter_var($_POST['register-uname'], FILTER_SANITIZE_STRING);
+        $uname = mysqli_real_escape_string($con, $filter_uname);
+
+        $filter_email = filter_var($_POST['register-email'], FILTER_SANITIZE_STRING);
+        $email = mysqli_real_escape_string($con, $filter_email);
+
+        $filter_password = filter_var($_POST['register-pwd'], FILTER_SANITIZE_STRING);
+        $password = mysqli_real_escape_string($con, $filter_password);
+
+
+        $select_user = mysqli_query($con, "SELECT * FROM `user` WHERE `email`='$email'") or die ("query failed");
+
+        if (mysqli_num_rows($select_user) > 0) {
+            echo "<script>alert('User already exists');</script>";
+            // $message[] = 'user already exist';
+        } else {
+            mysqli_query($con, "INSERT INTO `user`(`full_name`,`user_name`,`email`,`password`) VALUES('$fname','$uname','$email','$password')") or die ('query failed');
+            
+            // After inserting the new user into the database, fetch the last inserted ID
+            $user_id = mysqli_insert_id($con);
+
+            // Set session variables with the new user's information
+            $_SESSION['user_id'] = $user_id;
+            $_SESSION['user-fname'] = $fname;
+            $_SESSION['user-name'] = $uname;
+            $_SESSION['user_email'] = $email;
+
+            header('location:index.php');
+            ob_end_flush(); // Send the buffered output to the client
+        }
+    }
+
+    ?>
