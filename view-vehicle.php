@@ -4,8 +4,6 @@ session_start();
 
 $vehicle_id = $_GET['vehicle_id'];
 
-$user_id = $_SESSION['user_id'];
-
 $sql = "SELECT * FROM vehicle WHERE id = $vehicle_id";
 $result = mysqli_query($con, $sql);
 $data_vehicle = mysqli_fetch_assoc($result);
@@ -237,29 +235,32 @@ $rating = $data_vehicle_details['rating'];
                     $price = $days * $e; // calculate the price
                     echo "It will cost you: ₹ " . $price;
                 }
-
                 if (isset ($_POST['pay'])) {
+                    if (isset ($_SESSION['user_id'])) {
+                        $user_id = $_SESSION['user_id'];
+                        $pickup_location = $_POST['pickup_location'];
+                        $pickup_date = $_POST['pickup_date'];
+                        $return_date = $_POST['return_date'];
 
-                    $pickup_location = $_POST['pickup_location'];
-                    $pickup_date = $_POST['pickup_date'];
-                    $return_date = $_POST['return_date'];
+                        $date1 = new DateTime($pickup_date);
+                        $date2 = new DateTime($return_date);
 
-                    $date1 = new DateTime($pickup_date);
-                    $date2 = new DateTime($return_date);
-
-                    $interval = $date1->diff($date2);
-                    $days = $interval->days; // get the number of days
+                        $interval = $date1->diff($date2);
+                        $days = $interval->days; // get the number of days
                 
-                    $e = floatval($rent);
-                    $price = $days * $e; // calculate the price
+                        $e = floatval($rent);
+                        $price = $days * $e; // calculate the price
                 
 
-                    $sql = "INSERT INTO booking (`user_id`,`vehicle_id`,`pickup_date`,`return_date`,`price`,`pickup_location`) VALUES('$user_id','$vehicle_id','$pickup_date','$return_date','$price','$pickup_location')";
-                    $result1 = mysqli_query($con, $sql);
+                        $sql = "INSERT INTO booking (`user_id`,`vehicle_id`,`pickup_date`,`return_date`,`price`,`pickup_location`) VALUES('$user_id','$vehicle_id','$pickup_date','$return_date','$price','$pickup_location')";
+                        $result1 = mysqli_query($con, $sql);
 
-                    $sql = "UPDATE `vehicle` SET `booked`=1 WHERE `id`='$vehicle_id'";
-                    $result2 = mysqli_query($con, $sql);
-                    header("location:bookings.php");
+                        $sql = "UPDATE `vehicle` SET `booked`=1 WHERE `id`='$vehicle_id'";
+                        $result2 = mysqli_query($con, $sql);
+                        header("location:bookings.php");
+                    } else {
+                        echo '<script>alert("First create your account");</script>';
+                    }
                 }
                 ?>
 
@@ -361,21 +362,26 @@ $rating = $data_vehicle_details['rating'];
 <?php
 // Check if the wishlist button was clicked
 if (isset ($_POST["wishlist"])) {
+    $user_id = $_SESSION['user_id'];
     // Check if the vehicle is already in the wishlist
     $sql_check = "SELECT * FROM wishlist WHERE user_id='$user_id' AND vehicle_id='$vehicle_id'";
     $result_check = mysqli_query($con, $sql_check);
 
     // If the vehicle is not in the wishlist, add it
-    if (mysqli_num_rows($result_check) == 0) {
-        $sql_wishlist = "INSERT INTO wishlist (`user_id`,`vehicle_id`) VALUES('$user_id','$vehicle_id')";
-        $result_wishlist = mysqli_query($con, $sql_wishlist);
-        if ($result_wishlist) {
-            echo '<script>alert("Added to your wishlist");</script>';
+    if (isset ($_SESSION['user_id'])) {
+        if (mysqli_num_rows($result_check) == 0) {
+            $sql_wishlist = "INSERT INTO wishlist (`user_id`,`vehicle_id`) VALUES('$user_id','$vehicle_id')";
+            $result_wishlist = mysqli_query($con, $sql_wishlist);
+            if ($result_wishlist) {
+                echo '<script>alert("Added to your wishlist");</script>';
+            } else {
+                echo '<script>alert("Error adding to wishlist");</script>';
+            }
         } else {
-            echo '<script>alert("Error adding to wishlist");</script>';
+            echo '<script>alert("Already in your wishlist");</script>';
         }
     } else {
-        echo '<script>alert("Already in your wishlist");</script>';
+        echo '<script>alert("First create your account");</script>';
     }
 }
 ?>

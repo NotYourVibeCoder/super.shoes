@@ -121,7 +121,8 @@ if (isset ($_POST['logout'])) {
                             <div class="collapse navbar-collapse" id="navbarSupportedContent">
                                 <div id="pq-menu-contain" class="pq-menu-contain">
                                     <ul id="pq-main-menu" class="navbar-nav ms-auto">
-                                        <li class="menu-item current-menu-item menu-item-has-children">
+                                    <!--class Active = current-menu-item -->
+                                        <li class="menu-item menu-item-has-children">
                                             <a href="index.php" aria-current="page">Home</a>
                                         </li>
                                         <!-- Search -->
