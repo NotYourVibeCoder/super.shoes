@@ -12,8 +12,9 @@
     <script src="https://kit.fontawesome.com/33b91abd2b.js" crossorigin="anonymous"></script>
 
     <link rel="stylesheet" href="admin-file/vendor/fontawesome-free/css/all.min.css">
-    
+
 </head>
+
 <body>
     <footer id="pq-footer">
         <!-- ghumi pavilionz start -->
@@ -48,16 +49,16 @@
                                         <div class="pq-footer-items">
                                             <i class="fa fa-phone-alt"></i>
                                             <div class="pq-footer-items-info">
-                                                <a href="tel:+91-000000000000">
-                                                    <span>+91000-000-0000</span>
+                                                <a href="tel:+91-9510549799">
+                                                    <span>+91 95105 49799</span>
                                                 </a>
                                             </div>
                                         </div>
                                         <div class="pq-footer-items">
                                             <i class="fa fa-envelope"></i>
                                             <div class="pq-footer-items-info">
-                                                <a href="ohyeah@yahoo.com">
-                                                    <span>ohyeah@yahoo.com</span>
+                                                <a href="mailto:ghumi@ghumi.com">
+                                                    <span>ghumi@ghumi.com</span>
                                                 </a>
                                             </div>
                                         </div>
@@ -134,7 +135,7 @@
                         <div class="col-md-12 align-self-center">
                             <div class="col-md-12 align-self-center">
                                 <span class="pq-copyright">
-                                    Copyright &copy; GHUMI-GHUMI 2023
+                                    Copyright &copy; GHUMI-GHUMI 2024
                                 </span>
                             </div>
                         </div>
@@ -158,4 +159,5 @@
 <!-- custom js -->
 <script src="custom/every-pg-custom.js"></script>
 <!-- crazyboi_14dz -->
+
 </html>

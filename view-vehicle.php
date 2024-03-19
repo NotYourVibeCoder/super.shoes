@@ -147,12 +147,40 @@ $rating = $data_vehicle_details['rating'];
                 <p class="text-secondary">
                     <?php echo $description; ?>
                 </p>
-
+                <?php
+                if ($booked == 1) {
+                    echo '
+                    <p class="text-danger">Not Available. Add it to your wishlist so that you can book it later.</p>
+                    ';
+                }
+                ?>
                 <div class="d-flex gap-2">
                     <button class=" btn btn-outline-theme"><i class="fa-regular fa-heart"></i> Wish List</button>
-                    <button class=" btn btn-theme" data-bs-toggle="collapse" data-bs-target="#collapseExample"
-                        aria-expanded="false" aria-controls="collapseExample"><i class="fa-solid fa-car"></i> Book
-                        Now</button>
+                    <?php
+                    if ($booked == 0) {
+                        echo '
+                                            <button class=" btn btn-theme" data-bs-toggle="collapse" data-bs-target="#collapseExample"
+                                            aria-expanded="false" aria-controls="collapseExample"><i class="fa-solid fa-car"></i> Book
+                                            Now</button>
+                                            ';
+                    }
+
+                    // if (isset ($_POST['availability'])) {
+                    
+                    //     if ($booked == 0) {
+                    //         echo '
+                    //                     <button type="submit" class="col-12 btn btn-theme mt-2" name="pay">
+                    //                         <i class="fa-solid fa-book"></i> Pay Now
+                    //                     </button>
+                    //             ';
+                    //     } else {
+                    //         echo '
+                    //                 <p class="text-danger">Not Available. Add it to your wishlist so that you can book it later.</p>
+                    //             ';
+                    //     }
+                    // }
+                    
+                    ?>
                 </div>
                 <!--If Book Now Click START-->
                 <div class="collapse my-5" id="collapseExample">
@@ -176,34 +204,21 @@ $rating = $data_vehicle_details['rating'];
                         <input type="date" name="return_date" id="return_date" class="col-6 form-control mb-3"
                             required />
 
-                        <button type="submit" class="col-12 btn  btn-theme mt-2" name="availability">
+                        <!-- <button type="submit" class="col-12 btn  btn-theme mt-2" name="availability">
                             <i class="fa-solid fa-magnifying-glass"></i>&nbsp;Check Availability
+                        </button> -->
+                        <button type="submit" class="col-12 btn btn-theme mt-2" name="calculate">
+                            <i class="fa-solid fa-book"></i> Click to know the Cost
                         </button>
-
-                        <?php
-
-                        if (isset ($_POST['availability'])) {
-
-                            if ($booked == 0) {
-                                echo '
-                                        <button type="submit" class="col-12 btn btn-theme mt-2" name="pay">
-                                            <i class="fa-solid fa-book"></i> Pay Now
-                                        </button>
-                                ';
-                            } else {
-                                echo '
-                                    <p class="text-danger">Not Available. Add it to your wishlist so that you can book it later.</p>
-                                ';
-                            }
-                        }
-
-                        ?>
+                        <button type="submit" class="col-12 btn btn-theme mt-2" name="pay">
+                            <i class="fa-solid fa-book"></i> Pay Now
+                        </button>
                     </form>
 
                 </div>
                 <?php
 
-                if (isset ($_POST['pickup_location']) && isset ($_POST['pickup_date']) && isset ($_POST['return_date'])) {
+                if (isset ($_POST['calculate'])) {
                     $pickup_location = $_POST['pickup_location'];
                     $pickup_date = $_POST['pickup_date'];
                     $return_date = $_POST['return_date'];
@@ -216,14 +231,13 @@ $rating = $data_vehicle_details['rating'];
                 
                     $e = floatval($rent);
                     $price = $days * $e; // calculate the price
-                
                     echo "It will cost you: ₹ " . $price;
                 }
 
                 if (isset ($_POST['pay'])) {
 
                     $user_id = $_SESSION['user_id'];
-                    echo $user_id;
+                    // echo $user_id;
                     $pickup_location = $_POST['pickup_location'];
                     $pickup_date = $_POST['pickup_date'];
                     $return_date = $_POST['return_date'];
@@ -244,7 +258,6 @@ $rating = $data_vehicle_details['rating'];
                     $sql = "UPDATE `vehicle` SET `booked`=1 WHERE `id`='$vehicle_id'";
                     $result2 = mysqli_query($con, $sql);
                 }
-                // print_r($result2);
                 ?>
 
 
