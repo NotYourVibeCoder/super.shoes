@@ -153,7 +153,7 @@ $total_wishlist = $data_wishlist['total_wishlist'];
                                 </div>
                             </div>
                             <div class="col-auto">
-                                <i class="c fa-book fa-2x text-gray-300"></i>
+                                <i class="fas fa-book fa-2x text-gray-300"></i>
                             </div>
                         </div>
                     </div>
