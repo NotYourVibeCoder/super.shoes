@@ -17,7 +17,7 @@ $user_id = $_SESSION['user_id'];
 
 // SQL query to fetch user's current bookings
 $sql_current_bookings = "SELECT b.id, b.pickup_date, b.return_date, b.price, b.pickup_location,
-               v.company, v.name, v.model, v.wheeler, v.ac_type, v.seater, v.gear_type, v.luggage_capacity, v.avail_from, v.avail_to, v.rent, v.image
+               v.company, v.name, v.model, v.wheeler, v.ac_type, v.seater, v.gear_type, v.luggage_capacity, v.avail_from, v.avail_to, v.rent, v.image, v.booked
         FROM booking b
         JOIN vehicle v ON b.vehicle_id = v.id
         WHERE b.user_id = '$user_id' AND DATE(b.return_date) >= CURDATE()";
@@ -26,7 +26,7 @@ $result_current_bookings = mysqli_query($con, $sql_current_bookings);
 
 // SQL query to fetch user's old bookings
 $sql_old_bookings = "SELECT b.id, b.pickup_date, b.return_date, b.price, b.pickup_location,
-               v.company, v.name, v.model, v.wheeler, v.ac_type, v.seater, v.gear_type, v.luggage_capacity, v.avail_from, v.avail_to, v.rent, v.image
+               v.company, v.name, v.model, v.wheeler, v.ac_type, v.seater, v.gear_type, v.luggage_capacity, v.avail_from, v.avail_to, v.rent, v.image, v.booked
         FROM booking b
         JOIN vehicle v ON b.vehicle_id = v.id
         WHERE b.user_id = '$user_id' AND DATE(b.return_date) < CURDATE()";
