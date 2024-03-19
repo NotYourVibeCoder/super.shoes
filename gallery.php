@@ -2,7 +2,7 @@
 include 'connect.php';
 
 session_start();
-
+$title = "Gallery";
 include 'header.php';
 
 ?>

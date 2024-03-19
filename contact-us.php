@@ -1,11 +1,11 @@
 <?php
 include 'connect.php';
 session_start();
-
+$title = "Contact Us";
 include 'header.php';
 
 
-if (isset($_POST['submit'])) {
+if (isset ($_POST['submit'])) {
     $first_name = $_POST['first-name-contact'];
     $last_name = $_POST['last-name-contact'];
     $pin_code = $_POST['pincode-contact'];
@@ -92,7 +92,7 @@ if (isset($_POST['submit'])) {
                 <div class="col-12 col-lg-6 my-5">
                     <div class="d-flex justify-content-center align-items-center w-100 h-100    ">
                         <iframe
-                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d235014.257920238!2d72.43965638232845!3d23.020181763437073!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x395e848aba5bd449%3A0x4fcedd11614f6516!2sAhmedabad%2C%20Gujarat!5e0!3m2!1sen!2sin!4v1678345309868!5m2!1sen!2sin"
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d29918.29092487073!2d72.8438616!3d20.39169645!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be0da75935e4811%3A0x6339b54f4106b826!2sDaman%2C%20Dadra%20and%20Nagar%20Haveli%20and%20Daman%20and%20Diu!5e0!3m2!1sen!2sin!4v1710847462315!5m2!1sen!2sin"
                             width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
                             referrerpolicy="no-referrer-when-downgrade"></iframe>
                     </div>

@@ -16,6 +16,36 @@ if (isset ($_POST['logout'])) {
     header('location:login.php');
 }
 
+$sql_user = "SELECT COUNT(*) as total_user FROM user WHERE `account`='user'";
+$result_user = mysqli_query($con, $sql_user);
+$data_user = mysqli_fetch_assoc($result_user);
+// Get the total number of users from the 'total_user' column
+$total_user = $data_user['total_user'];
+
+$sql_vehicle = "SELECT COUNT(*) as total_vehicle FROM vehicle";
+$result_vehicle = mysqli_query($con, $sql_vehicle);
+$data_vehicle = mysqli_fetch_assoc($result_vehicle);
+// Get the total number of vehicles from the 'total_vehicle' column
+$total_vehicle = $data_vehicle['total_vehicle'];
+
+$sql_booking = "SELECT COUNT(*) as total_booking FROM booking";
+$result_booking = mysqli_query($con, $sql_booking);
+$data_booking = mysqli_fetch_assoc($result_booking);
+// Get the total number of booking from the 'total_booking' column
+$total_booking = $data_booking['total_booking'];
+
+$sql_contact = "SELECT COUNT(*) as total_contact FROM contact";
+$result_contact = mysqli_query($con, $sql_contact);
+$data_contact = mysqli_fetch_assoc($result_contact);
+// Get the total number of contact from the 'total_contact' column
+$total_contact = $data_contact['total_contact'];
+
+$sql_wishlist = "SELECT COUNT(*) as total_wishlist FROM wishlist";
+$result_wishlist = mysqli_query($con, $sql_wishlist);
+$data_wishlist = mysqli_fetch_assoc($result_wishlist);
+// Get the total number of wishlist from the 'total_wishlist' column
+$total_wishlist = $data_wishlist['total_wishlist'];
+
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -60,6 +90,28 @@ if (isset ($_POST['logout'])) {
     <!-- Content Row -->
     <div class="row">
 
+        <!-- User Card  -->
+        <div class="col-xl-4 col-md-12 mb-4">
+            <a href="vehicle.php" class="text-decoration-none">
+                <div class="card border-left-primary shadow h-100 py-2">
+                    <div class="card-body">
+                        <div class="row no-gutters align-items-center">
+                            <div class="col mr-2">
+                                <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                                    Users</div>
+                                <div class="h5 mb-0 font-weight-bold text-gray-800">
+                                    <?php echo $total_user; ?>+
+                                </div>
+                            </div>
+                            <div class="col-auto">
+                                <i class="fas fa-user fa-2x text-gray-300"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+
         <!-- Vehicle Card  -->
         <div class="col-xl-4 col-md-12 mb-4">
             <a href="vehicle.php" class="text-decoration-none">
@@ -68,8 +120,10 @@ if (isset ($_POST['logout'])) {
                         <div class="row no-gutters align-items-center">
                             <div class="col mr-2">
                                 <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
-                                    Total Vehicles</div>
-                                <div class="h5 mb-0 font-weight-bold text-gray-800">400+</div>
+                                    Vehicles</div>
+                                <div class="h5 mb-0 font-weight-bold text-gray-800">
+                                    <?php echo $total_vehicle; ?>
+                                </div>
                             </div>
                             <div class="col-auto">
                                 <i class="fas fa-car fa-2x text-gray-300"></i>
@@ -89,10 +143,34 @@ if (isset ($_POST['logout'])) {
                             <div class="col mr-2">
                                 <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
                                     Bookings</div>
-                                <div class="h5 mb-0 font-weight-bold text-gray-800">215</div>
+                                <div class="h5 mb-0 font-weight-bold text-gray-800">
+                                    <?php echo $total_booking; ?>
+                                </div>
                             </div>
                             <div class="col-auto">
                                 <i class="fas fa-book fa-2x text-gray-300"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <!-- Wishlist Card  -->
+        <div class="col-xl-4 col-md-12 mb-4">
+            <a href="booking.php" class="text-decoration-none">
+                <div class="card border-left-success shadow h-100 py-2">
+                    <div class="card-body">
+                        <div class="row no-gutters align-items-center">
+                            <div class="col mr-2">
+                                <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
+                                    Wishlists</div>
+                                <div class="h5 mb-0 font-weight-bold text-gray-800">
+                                    <?php echo $total_wishlist; ?>
+                                </div>
+                            </div>
+                            <div class="col-auto">
+                                <i class="fas fa-heart fa-2x text-gray-300"></i>
                             </div>
                         </div>
                     </div>
@@ -111,7 +189,9 @@ if (isset ($_POST['logout'])) {
                             <div class="col mr-2">
                                 <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">
                                     Contact</div>
-                                <div class="h5 mb-0 font-weight-bold text-gray-800">18</div>
+                                <div class="h5 mb-0 font-weight-bold text-gray-800">
+                                    <?php echo $total_contact; ?>
+                                </div>
                             </div>
                             <div class="col-auto">
                                 <i class="fas fa-comments fa-2x text-gray-300"></i>

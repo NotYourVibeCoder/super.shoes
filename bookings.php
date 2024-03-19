@@ -6,6 +6,20 @@ session_start();
 $title = "Bookings";
 include 'header.php';
 
+$user_id = $_SESSION['user_id'];
+
+// SQL query to fetch user's bookings
+$sql = "SELECT b.id, b.pickup_date, b.return_date, b.price, b.pickup_location,
+               v.company, v.name, v.model, v.wheeler, v.ac_type, v.seater, v.gear_type, v.luggage_capacity, v.avail_from, v.avail_to, v.rent, v.image
+        FROM booking b
+        JOIN vehicle v ON b.vehicle_id = v.id
+        WHERE b.user_id = '$user_id'";
+
+
+
+$result = mysqli_query($con, $sql);
+
+
 ?>
 
 <!DOCTYPE html>
@@ -47,67 +61,121 @@ include 'header.php';
             <div class="row justify-content-center">
 
                 <!--booking first side START-->
-                <div class="col-lg-8 col-md-8 col-12 ps-lg-5 ps-2">
+                <div class="col-md-8 col-12 ps-lg-5 ps-2">
                     <div class="row mt-3">
-
                         <!-- booking data-1 START -->
-                        <div class="col-lg-12 ">
-
-                            <div class="card border-0 mb-4 shadow">
-                                <div class="row">
-                                    <img src="images/fourw4.png" class="col-lg-5 col-12" style="" alt="">
-                                    <div class="card-body col-lg-7 col-12 p-4">
-                                        <p class="h3 text-secondary">Swift X3</p>
-                                        <div class="d-flex justify-content-between">
-                                            <p class="text-secondary">CLASS: ECONOMY</p>
-                                            <p class="text-secondary fw-bolder">INR 1000</p>
-                                        </div>
-
+                        <?php
+                        if ($result) {
+                            while ($booking = mysqli_fetch_assoc($result)) {
+                                $image = explode(',', $booking['image']);
+                                ?>
+                                <div class="col-lg-12 ">
+                                    <div class="card border-0 mb-4 shadow">
                                         <div class="row">
-                                            <p class="col-6 text-secondary fs-5"><i
-                                                    class="fa-solid fa-car-side theme-color"></i> 4 Seats</p>
-                                            <p class="col-6 text-secondary fs-5"><i
-                                                    class="fa-solid fa-fan theme-color"></i> AC</p>
-                                            <p class="col-6 text-secondary fs-5"><i
-                                                    class="fa-solid fa-gear theme-color"></i> Auto</p>
-                                            <p class="col-6 text-secondary fs-5"><i
-                                                    class="fa-solid fa-suitcase-rolling theme-color"></i> 1 Baggage</p>
+                                            <img src="upload-file/<?php echo $image[0]; ?>" class="col-lg-5 col-12">
+                                            <div class="card-body col-lg-7 col-12 p-4">
+                                                <p class="h3 text-secondary">
+                                                    <?php echo $booking['name'] . ' ' . $booking['model']; ?>
+                                                </p>
+                                                <div class="d-flex justify-content-between">
+                                                    <p class="text-secondary">
+                                                        <?php echo $booking['company']; ?>
+                                                    </p>
+                                                    <p class="text-secondary fw-bolder">INR
+                                                        <?php echo $booking['price']; ?>
+                                                    </p>
+                                                </div>
+
+                                                <div class="row">
+                                                    <p class="col-6 text-secondary fs-5"><i
+                                                            class="fa-solid fa-car-side theme-color"></i>&nbsp&nbsp
+                                                        <?php echo $booking['seater']; ?> Seats
+                                                    </p>
+                                                    <p class="col-6 text-secondary fs-5"><i
+                                                            class="fa-solid fa-fan theme-color"></i>&nbsp&nbsp
+                                                        <?php echo $booking['ac_type']; ?>
+                                                    </p>
+                                                    <p class="col-6 text-secondary fs-5"><i
+                                                            class="fa-solid fa-gear theme-color"></i>&nbsp&nbsp
+                                                        <?php echo $booking['gear_type']; ?>
+                                                    </p>
+                                                    <p class="col-6 text-secondary fs-5"><i
+                                                            class="fa-solid fa-suitcase-rolling theme-color"></i>&nbsp&nbsp
+                                                        <?php echo $booking['luggage_capacity']; ?> Luggage
+                                                    </p>
+                                                </div>
+                                                <a href="cancel_booking.php?booking_id=<?php echo $booking['id']; ?>"
+                                                    class="btn btn-danger col-12"><i class="fas fa-book"></i> Cancel</a>
+                                            </div>
                                         </div>
-                                        <a href="" class="btn btn-danger col-12">Cancel</a>
                                     </div>
+
                                 </div>
-                            </div>
+                                <?php
+                            }
+                            ?>
 
+                            <!-- booking data-1 END -->
                         </div>
-                        <!-- booking data-1 END -->
                     </div>
-                </div>
-                <!--booking first side START-->
+                    <!--booking first side START-->
 
-                <!--booking second side START-->
-                <div class="col-lg-4 col-md-4 col-12 px-2 ps-lg-5 pe-lg-5 sticky-lg-top"
-                    style="top:3px;height: 100vh; overflow:auto;">
+                    <!--booking second side START-->
+                    <div class="col-lg-4 col-md-4 col-12 px-2 ps-lg-5 pe-lg-5 sticky-lg-top"
+                        style="top:3px;height: 100vh; overflow:auto;">
 
-                    <div class="card border-0 w-100 mt-3">
-                        <div class="card-body">
-                            <p class="text-secondary fw-bolder">Vehicle Pricing</p>
-                            <hr>
-                            <div class="d-flex justify-content-between">
-                                <p>BMW MTB</p>
-                                <p class="text-secondary">$111 &times; 2 &equals; $222 </p>
-                            </div>
-                            <div class="d-flex justify-content-between">
-                                <p>Audi S3</p>
-                                <p class="text-secondary">$95 &times; 1 &equals; $99</p>
-                            </div>
-                            <div class="d-flex justify-content-between">
-                                <p>GST</p>
-                                <p class="text-secondary">$15 &times; 2 &equals; $30</p>
-                            </div>
+                        <div class="card border-0 w-100 mt-3">
+                            <div class="card-body">
+                                <p class="text-secondary fw-bolder">Total Price</p>
+                                <hr>
+                                <?php
+
+                                // Reset the pointer to the beginning of the result set
+                                mysqli_data_seek($result, 0);
+
+                                $total_price = 0;
+                                while ($booking = mysqli_fetch_assoc($result)) { ?>
+                                    <div class="d-flex justify-content-between">
+                                        <p>
+                                            <?php
+                                            echo $booking['name'] . ' ' . $booking['model'];
+
+                                            $rent = $booking['rent'];
+                                            $pickup_date = $booking['pickup_date'];
+                                            $return_date = $booking['return_date'];
+
+                                            $date1 = new DateTime($pickup_date);
+                                            $date2 = new DateTime($return_date);
+
+                                            $interval = $date1->diff($date2);
+                                            $days = $interval->days; // get the number of days
+                                    
+                                            $e = floatval($rent);
+                                            $price = $days * $e; // calculate the price for the current booking
+                                    
+                                            // Add the price of the current booking to the total price
+                                            $total_price += $price;
+                                            ?>
+                                        </p>
+                                        <p class="text-secondary">
+                                            <?php echo $rent . ' &times; ' . $days . ' &equals; ' . $price; ?>
+
+                                        </p>
+
+                                    </div>
+                                    <?php
+                                }
+                        } else {
+                            // Handle the error if the query fails
+                            echo "Error: " . mysqli_error($con);
+                        }
+                        ?>
                             <hr>
                             <div class="d-flex justify-content-between">
                                 <p class="fw-bolder">Total</p>
-                                <p class="text-secondary">$347</p>
+                                <p class="text-secondary">INR
+                                    <?php echo number_format($total_price, 2); ?>
+                                </p>
                             </div>
                         </div>
 

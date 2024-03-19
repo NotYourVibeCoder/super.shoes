@@ -259,7 +259,7 @@ $rating = $data_vehicle_details['rating'];
 
                     $sql = "UPDATE `vehicle` SET `booked`=1 WHERE `id`='$vehicle_id'";
                     $result2 = mysqli_query($con, $sql);
-                    header("location:booking.php");
+                    header("location:bookings.php");
                 }
                 ?>
 

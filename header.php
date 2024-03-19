@@ -1,3 +1,12 @@
+<?php
+ob_start(); // Start output buffering
+
+if (isset ($_POST['logout'])) {
+    session_destroy();
+    header('location:index.php');
+    ob_end_flush(); // Send the buffered output to the client
+}
+?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -5,13 +14,6 @@
     <title>
         <?php
         echo $title;
-        ob_start(); // Start output buffering
-        
-        if (isset ($_POST['logout'])) {
-            session_destroy();
-            header('location:index.php');
-            ob_end_flush(); // Send the buffered output to the client
-        }
         ?>
     </title>
     <!-- Favicon -->
@@ -145,9 +147,13 @@
                                         </li>
                                         <!-- Services -->
                                         <!-- Booking  -->
-                                        <li class="menu-item">
-                                            <a href="bookings.php">Bookings</a>
-                                        </li>
+                                        <?php
+                                        if (isset($_SESSION['user_id'])) {
+                                            echo '<li class="menu-item">
+                                                <a href="bookings.php">Bookings</a>
+                                            </li>';
+                                        }
+                                        ?>
                                         <!-- Booking  -->
                                         <!--Blog  -->
                                         <li class="menu-item">

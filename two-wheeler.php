@@ -2,7 +2,7 @@
 include 'connect.php';
 
 session_start();
-
+$title = "Two Wheeler";
 include 'header.php';
 
 ?>
