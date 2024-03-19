@@ -1,6 +1,19 @@
 <?php
-$title = "Tables";
+include '../connect.php';
+
+session_start();
+
+ob_start(); // Start output buffering
+
 include 'header.php';
+$title = "Tables";
+
+$admin_id = $_SESSION['admin_id'];
+
+if (!isset ($admin_id)) {
+    header('location:login.php');
+    ob_end_flush(); // Send the buffered output to the client
+} 
 ?>
 
 

@@ -1,19 +1,24 @@
 <?php
 include '../connect.php';
 session_start();
+$admin_id = $_SESSION['admin_id'];
+
+ob_start(); // Start output buffering
 // include 'header.php';
 
 include 'header.php';
 
-$admin_id = $_SESSION['admin_id'];
 
 if (!isset ($admin_id)) {
     header('location:login.php');
+    ob_end_flush(); // Send the buffered output to the client
 }
+
 
 if (isset ($_POST['logout'])) {
     session_destroy();
     header('location:login.php');
+    ob_end_flush(); // Send the buffered output to the client
 }
 
 $sql_user = "SELECT COUNT(*) as total_user FROM user WHERE `account`='user'";
@@ -148,7 +153,7 @@ $total_wishlist = $data_wishlist['total_wishlist'];
                                 </div>
                             </div>
                             <div class="col-auto">
-                                <i class="fas fa-book fa-2x text-gray-300"></i>
+                                <i class="c fa-book fa-2x text-gray-300"></i>
                             </div>
                         </div>
                     </div>
@@ -228,6 +233,7 @@ $total_wishlist = $data_wishlist['total_wishlist'];
 
 </div>
 <!-- /.container-fluid -->
+
 
 <?php
 include 'footer.php';
