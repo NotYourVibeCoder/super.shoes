@@ -26,20 +26,20 @@
     <!-- fontawesome -->
     <script src="https://kit.fontawesome.com/33b91abd2b.js" crossorigin="anonymous"></script>
     <style>
-    /* index page carousel custom css START */
-    @media(min-width: 0px) {
-        .relative {
-            position: relative !important;
+        /* index page carousel custom css START */
+        @media(min-width: 0px) {
+            .relative {
+                position: relative !important;
+            }
         }
-    }
 
-    @media(min-width: 992px) {
-        .position-lg-absolute {
-            position: absolute !important;
+        @media(min-width: 992px) {
+            .position-lg-absolute {
+                position: absolute !important;
+            }
         }
-    }
 
-    /* index page carousel custom css END */
+        /* index page carousel custom css END */
     </style>
 </head>
 
@@ -207,6 +207,10 @@
                                 </a>';
                             } else {
                                 echo '<ul id="pq-main-menu" class="navbar-nav ms-auto">
+                                        <!--Wishlist --->
+                                        <li class="menu-item">
+                                            <a href="wishlist.php"><i style="font-size:18.5px;" class="fa-regular fa-heart"></i></a>
+                                        </li>
                                         <!--User profile Start  -->
                                         <li class="menu-item">
                                             <a href="#">' . 'Welcome, ' . $_SESSION['user-name'] . '</a><i class="fa fa-chevron-down pq-submenu-icon"></i>
@@ -298,7 +302,7 @@
             // $message[] = 'user already exist';
         } else {
             mysqli_query($con, "INSERT INTO `user`(`full_name`,`user_name`,`email`,`password`) VALUES('$fname','$uname','$email','$password')") or die ('query failed');
-            
+
             // After inserting the new user into the database, fetch the last inserted ID
             $user_id = mysqli_insert_id($con);
 

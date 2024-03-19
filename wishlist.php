@@ -3,6 +3,8 @@ include 'connect.php';
 
 session_start();
 
+$user_id = $_SESSION['user_id'];
+
 $title = "Wishlist";
 include 'header.php';
 
@@ -35,89 +37,71 @@ include 'header.php';
 
         <div class="container my-5">
 
+            <!-- $sql = "SELECT * FROM `wishlist` WHERE `user_id`='$user_id'"; -->
             <div class="row g-4">
+                <!-- SELECT Query START -->
+                <?php
+                $sql = "SELECT v.*, w.id as wishlist_id, w.user_id FROM `vehicle` v
+                        JOIN `wishlist` w ON v.id = w.vehicle_id
+                        WHERE w.user_id='$user_id'";
 
-                <div class="col-3">
-                    <div class="card">
-                        <img class="card-img-top" src="images/cycle.png" alt="Title">
-                        <div class="card-body">
-                            <h4 class="card-title">Title</h4>
-                            <p class="card-text">Text</p>
+                $result = mysqli_query($con, $sql);
+                if ($result) {
+                    while ($data = mysqli_fetch_assoc($result)) {
+                        $company = $data['company'];
+                        $vehicle_id = $data['id']; // Assuming 'id' is the correct column name for vehicle_id
+                        $name = $data['name'];
+                        $model = $data['model'];
+                        $wheeler = $data['wheeler'];
+                        $rent = $data['rent'];
+
+                        $image = explode(',', $data['image'])[0]; // Get the first image
+                
+                        $wishlist_id = $data['wishlist_id'];
+
+                        ?>
+                        <!-- SELECT Query END -->
+
+                        <div class="col-md-3 col-6">
+                            <div class="card">
+                                <img class="card-img-top" src="upload-file/<?php echo $image; ?>"
+                                    alt="<?php echo $company . ' ' . $name; ?>">
+                                <div class="card-body">
+                                    <h4 class="card-title">
+                                        <?php echo $company . " " . $name . " " . $model; ?>
+                                    </h4>
+                                    <p class="card-text text-grey">
+                                        <?php echo $wheeler; ?>
+                                    </p>
+                                    <form method="post">
+                                        <div class="d-flex gap-2">
+                                            <a href="view-vehicle.php?vehicle_id=<?php echo $vehicle_id; ?>"
+                                                class="btn btn-theme w-50"><i class="fa-regular fa-eye"></i> View</a>
+                                            <!-- Hidden input to pass the ID of the wishlist item -->
+                                            <!-- <input type="hidden" name="wishlist_id" value="<?php echo $wishlist_id; ?>">
+                                            <button type="submit" class="btn btn-outline-danger w-50" name="remove_wishlist"><i
+                                                    class="fa-regular fa-heart"></i> Remove</button> -->
+                                            <a class="btn btn-outline-danger w-50"
+                                                href="delete-from-wishlist.php?wishlistId=<?php echo $wishlist_id; ?>"
+                                                role="button"><i class="fa-regular fa-heart"></i> Remove</a>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
                         </div>
-                    </div>
-                </div>
 
-                <div class="col-3">
-                    <div class="card">
-                        <img class="card-img-top" src="images/cycle.png" alt="Title">
-                        <div class="card-body">
-                            <h4 class="card-title">Title</h4>
-                            <p class="card-text">Text</p>
-                        </div>
-                    </div>
-                </div>
+                        <?php
+                    }
+                } else {
+                    // Handle the error if the query fails
+                    echo "Error: " . mysqli_error($con);
+                }
 
-                <div class="col-3">
-                    <div class="card">
-                        <img class="card-img-top" src="images/cycle.png" alt="Title">
-                        <div class="card-body">
-                            <h4 class="card-title">Title</h4>
-                            <p class="card-text">Text</p>
-                        </div>
-                    </div>
-                </div>
 
-                <div class="col-3">
-                    <div class="card">
-                        <img class="card-img-top" src="images/cycle.png" alt="Title">
-                        <div class="card-body">
-                            <h4 class="card-title">Title</h4>
-                            <p class="card-text">Text</p>
-                        </div>
-                    </div>
-                </div>
 
-                <div class="col-3">
-                    <div class="card">
-                        <img class="card-img-top" src="images/cycle.png" alt="Title">
-                        <div class="card-body">
-                            <h4 class="card-title">Title</h4>
-                            <p class="card-text">Text</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-3">
-                    <div class="card">
-                        <img class="card-img-top" src="images/cycle.png" alt="Title">
-                        <div class="card-body">
-                            <h4 class="card-title">Title</h4>
-                            <p class="card-text">Text</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-3">
-                    <div class="card">
-                        <img class="card-img-top" src="images/cycle.png" alt="Title">
-                        <div class="card-body">
-                            <h4 class="card-title">Title</h4>
-                            <p class="card-text">Text</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-3">
-                    <div class="card">
-                        <img class="card-img-top" src="images/cycle.png" alt="Title">
-                        <div class="card-body">
-                            <h4 class="card-title">Title</h4>
-                            <p class="card-text">Text</p>
-                        </div>
-                    </div>
-                </div>
-
+                ?>
             </div>
+
 
         </div>
 

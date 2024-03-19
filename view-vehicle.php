@@ -3,8 +3,9 @@ include 'connect.php';
 session_start();
 
 $vehicle_id = $_GET['vehicle_id'];
-// $sql = "SELECT vehicle.*,vehicle_details.* FROM vehicle, vehicle_details 
-//         WHERE vehicle.id=$vehicle_id=vehicle_details.vehicle_id=$vehicle_id";
+
+$user_id = $_SESSION['user_id'];
+
 $sql = "SELECT * FROM vehicle WHERE id = $vehicle_id";
 $result = mysqli_query($con, $sql);
 $data_vehicle = mysqli_fetch_assoc($result);
@@ -155,7 +156,10 @@ $rating = $data_vehicle_details['rating'];
                 }
                 ?>
                 <div class="d-flex gap-2">
-                    <button class=" btn btn-outline-theme"><i class="fa-regular fa-heart"></i> Wish List</button>
+                    <form method="post">
+                        <button type="submit" class="btn btn-outline-theme" name="wishlist"><i
+                                class="fa-regular fa-heart"></i> Wish List</button>
+                    </form>
                     <?php
                     if ($booked == 0) {
                         echo '
@@ -236,8 +240,6 @@ $rating = $data_vehicle_details['rating'];
 
                 if (isset ($_POST['pay'])) {
 
-                    $user_id = $_SESSION['user_id'];
-                    // echo $user_id;
                     $pickup_location = $_POST['pickup_location'];
                     $pickup_date = $_POST['pickup_date'];
                     $return_date = $_POST['return_date'];
@@ -257,6 +259,7 @@ $rating = $data_vehicle_details['rating'];
 
                     $sql = "UPDATE `vehicle` SET `booked`=1 WHERE `id`='$vehicle_id'";
                     $result2 = mysqli_query($con, $sql);
+                    header("location:booking.php");
                 }
                 ?>
 
@@ -355,6 +358,28 @@ $rating = $data_vehicle_details['rating'];
     ?>
     <!-- footer END -->
 </body>
+<?php
+// Check if the wishlist button was clicked
+if (isset ($_POST["wishlist"])) {
+    // Check if the vehicle is already in the wishlist
+    $sql_check = "SELECT * FROM wishlist WHERE user_id='$user_id' AND vehicle_id='$vehicle_id'";
+    $result_check = mysqli_query($con, $sql_check);
+
+    // If the vehicle is not in the wishlist, add it
+    if (mysqli_num_rows($result_check) == 0) {
+        $sql_wishlist = "INSERT INTO wishlist (`user_id`,`vehicle_id`) VALUES('$user_id','$vehicle_id')";
+        $result_wishlist = mysqli_query($con, $sql_wishlist);
+        if ($result_wishlist) {
+            echo '<script>alert("Added to your wishlist");</script>';
+        } else {
+            echo '<script>alert("Error adding to wishlist");</script>';
+        }
+    } else {
+        echo '<script>alert("Already in your wishlist");</script>';
+    }
+}
+?>
+
 <script src="jquery/jquery-3.6.3.min.js"></script>
 <script src="custom/every-pg-custom.js"></script>
 
@@ -382,6 +407,7 @@ $rating = $data_vehicle_details['rating'];
             // $(this).addClass('d-block')
         })
     })
+
 </script>
 
 </html>
