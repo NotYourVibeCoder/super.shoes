@@ -9,15 +9,29 @@ include 'header.php';
 $user_id = $_SESSION['user_id'];
 
 // SQL query to fetch user's bookings
-$sql = "SELECT b.id, b.pickup_date, b.return_date, b.price, b.pickup_location,
+// $sql = "SELECT b.id, b.pickup_date, b.return_date, b.price, b.pickup_location,
+//                v.company, v.name, v.model, v.wheeler, v.ac_type, v.seater, v.gear_type, v.luggage_capacity, v.avail_from, v.avail_to, v.rent, v.image
+//         FROM booking b
+//         JOIN vehicle v ON b.vehicle_id = v.id
+//         WHERE b.user_id = '$user_id'";
+
+// SQL query to fetch user's current bookings
+$sql_current_bookings = "SELECT b.id, b.pickup_date, b.return_date, b.price, b.pickup_location,
                v.company, v.name, v.model, v.wheeler, v.ac_type, v.seater, v.gear_type, v.luggage_capacity, v.avail_from, v.avail_to, v.rent, v.image
         FROM booking b
         JOIN vehicle v ON b.vehicle_id = v.id
-        WHERE b.user_id = '$user_id'";
+        WHERE b.user_id = '$user_id' AND DATE(b.return_date) >= CURDATE()";
 
+$result_current_bookings = mysqli_query($con, $sql_current_bookings);
 
+// SQL query to fetch user's old bookings
+$sql_old_bookings = "SELECT b.id, b.pickup_date, b.return_date, b.price, b.pickup_location,
+               v.company, v.name, v.model, v.wheeler, v.ac_type, v.seater, v.gear_type, v.luggage_capacity, v.avail_from, v.avail_to, v.rent, v.image
+        FROM booking b
+        JOIN vehicle v ON b.vehicle_id = v.id
+        WHERE b.user_id = '$user_id' AND DATE(b.return_date) < CURDATE()";
 
-$result = mysqli_query($con, $sql);
+$result_old_bookings = mysqli_query($con, $sql_old_bookings);
 
 
 ?>
@@ -57,138 +71,190 @@ $result = mysqli_query($con, $sql);
             <h3 class="section-title my-5">Bookings</h3>
             <!-- Booking Heading END-->
 
-            <!-- Booking data START -->
+            <!-- Current Booking data START -->
             <div class="row justify-content-center">
+                <h5 class="text-dark fw-bold text-uppercase mt-3">Current Bookings</h5>
+                <!--Current booking first side START-->
+                <?php
+                if ($result_current_bookings && mysqli_num_rows($result_current_bookings) > 0) {
 
-                <!--booking first side START-->
-                <div class="col-md-8 col-12 ps-lg-5 ps-2">
-                    <div class="row mt-3">
-                        <!-- booking data-1 START -->
-                        <?php
-                        if ($result) {
-                            while ($booking = mysqli_fetch_assoc($result)) {
-                                $image = explode(',', $booking['image']);
-                                ?>
-                                <div class="col-lg-12 ">
-                                    <div class="card border-0 mb-4 shadow">
-                                        <div class="row">
-                                            <img src="upload-file/<?php echo $image[0]; ?>" class="col-lg-5 col-12">
-                                            <div class="card-body col-lg-7 col-12 p-4">
-                                                <p class="h3 text-secondary">
-                                                    <?php echo $booking['name'] . ' ' . $booking['model']; ?>
-                                                </p>
-                                                <div class="d-flex justify-content-between">
-                                                    <p class="text-secondary">
-                                                        <?php echo $booking['company']; ?>
-                                                    </p>
-                                                    <p class="text-secondary fw-bolder">INR
-                                                        <?php echo $booking['price']; ?>
-                                                    </p>
-                                                </div>
+                    // Current booking first side START
+                    echo '<div class="col-md-8 col-12 ps-2">';
+                    // echo '';
+                    echo '<div class="row mt-3">';
+                    while ($current_bookings = mysqli_fetch_assoc($result_current_bookings)) {
+                        $image = explode(',', $current_bookings['image']);
+                        echo '<div class="col-lg-12 ">';
+                        echo '<div class="card border-0 mb-4 shadow">';
+                        echo '<div class="row">';
+                        echo '<img src="upload-file/' . $image[0] . '" class="col-lg-5 col-12">';
+                        echo '<div class="card-body col-lg-7 col-12 p-4">';
+                        echo '<p class="h3 text-secondary">';
+                        echo $current_bookings['name'] . ' ' . $current_bookings['model'];
+                        echo '</p>';
+                        echo '<div class="d-flex justify-content-between">';
+                        echo '<p class="text-secondary">';
+                        echo $current_bookings['company'];
+                        echo '</p>';
+                        echo '<p class="text-secondary fw-bolder">INR ';
+                        echo $current_bookings['price'];
+                        echo '</p>';
+                        echo '</div>';
+                        echo '<div class="row">';
+                        echo '<p class="col-6 text-secondary fs-5"><i class="fa-solid fa-car-side theme-color"></i>&nbsp&nbsp';
+                        echo $current_bookings['seater'] . ' Seats';
+                        echo '</p>';
+                        echo '<p class="col-6 text-secondary fs-5"><i class="fa-solid fa-fan theme-color"></i>&nbsp&nbsp';
+                        echo $current_bookings['ac_type'];
+                        echo '</p>';
+                        echo '<p class="col-6 text-secondary fs-5"><i class="fa-solid fa-gear theme-color"></i>&nbsp&nbsp';
+                        echo $current_bookings['gear_type'];
+                        echo '</p>';
+                        echo '<p class="col-6 text-secondary fs-5"><i class="fa-solid fa-suitcase-rolling theme-color"></i>&nbsp&nbsp';
+                        echo $current_bookings['luggage_capacity'] . ' Luggage';
+                        echo '</p>';
+                        echo '<p class="col-6 text-secondary fs-5"><i class="fa fa-calendar theme-color" aria-hidden="true"></i>&nbsp;&nbsp;';
+                        echo date('d M Y', strtotime($current_bookings['pickup_date'])) . ' - ' . date('d M Y', strtotime($current_bookings['return_date']));
+                        echo '</p>';
+                        echo '<p class="col-6 text-secondary fs-5"><i class="fa fa-location theme-color" aria-hidden="true"></i>&nbsp;&nbsp;';
+                        echo $current_bookings['pickup_location'];
+                        echo '</p>';
+                        echo '</div>';
+                        echo '<a href="cancel_booking.php?booking_id=' . $current_bookings['id'] . '" class="btn btn-danger col-12"><i class="fas fa-book"></i> Cancel</a>';
+                        echo '</div>';
+                        echo '</div>';
+                        echo '</div>';
+                        echo '</div>';
+                    }
+                    echo '</div>';
+                    echo '</div>';
+                    // Current booking first side End
+                
+                    // Current booking second side START
+                    echo '<div class="col-lg-4 col-md-4 col-12 px-2 ps-lg-5 pe-lg-5 sticky-lg-top" style="top:3px; overflow:auto;">';
+                    echo '<div class="card border-0 w-100 mt-3">';
+                    echo '<div class="card-body">';
+                    echo '<p class="text-secondary fw-bolder">Total Price</p>';
+                    echo '<hr>';
 
-                                                <div class="row">
-                                                    <p class="col-6 text-secondary fs-5"><i
-                                                            class="fa-solid fa-car-side theme-color"></i>&nbsp&nbsp
-                                                        <?php echo $booking['seater']; ?> Seats
-                                                    </p>
-                                                    <p class="col-6 text-secondary fs-5"><i
-                                                            class="fa-solid fa-fan theme-color"></i>&nbsp&nbsp
-                                                        <?php echo $booking['ac_type']; ?>
-                                                    </p>
-                                                    <p class="col-6 text-secondary fs-5"><i
-                                                            class="fa-solid fa-gear theme-color"></i>&nbsp&nbsp
-                                                        <?php echo $booking['gear_type']; ?>
-                                                    </p>
-                                                    <p class="col-6 text-secondary fs-5"><i
-                                                            class="fa-solid fa-suitcase-rolling theme-color"></i>&nbsp&nbsp
-                                                        <?php echo $booking['luggage_capacity']; ?> Luggage
-                                                    </p>
-                                                </div>
-                                                <a href="cancel_booking.php?booking_id=<?php echo $booking['id']; ?>"
-                                                    class="btn btn-danger col-12"><i class="fas fa-book"></i> Cancel</a>
-                                            </div>
-                                        </div>
-                                    </div>
+                    // Reset the pointer to the beginning of the result_current_bookings set
+                    mysqli_data_seek($result_current_bookings, 0);
 
-                                </div>
-                                <?php
-                            }
-                            ?>
+                    $total_price = 0;
+                    while ($current_bookings = mysqli_fetch_assoc($result_current_bookings)) {
+                        echo '<div class="d-flex justify-content-between">';
+                        echo '<p>';
+                        $name_model = $current_bookings['name'] . ' ' . $current_bookings['model'];
+                        echo $name_model;
 
-                            <!-- booking data-1 END -->
-                        </div>
-                    </div>
-                    <!--booking first side START-->
+                        $rent = $current_bookings['rent'];
+                        $pickup_date = $current_bookings['pickup_date'];
+                        $return_date = $current_bookings['return_date'];
 
-                    <!--booking second side START-->
-                    <div class="col-lg-4 col-md-4 col-12 px-2 ps-lg-5 pe-lg-5 sticky-lg-top"
-                        style="top:3px;height: 100vh; overflow:auto;">
+                        $date1 = new DateTime($pickup_date);
+                        $date2 = new DateTime($return_date);
 
-                        <div class="card border-0 w-100 mt-3">
-                            <div class="card-body">
-                                <p class="text-secondary fw-bolder">Total Price</p>
-                                <hr>
-                                <?php
+                        $interval = $date1->diff($date2);
+                        $days = $interval->days; // get the number of days
+                
+                        $e = floatval($rent);
+                        $price = $days * $e; // calculate the price for the current booking
+                
+                        // Add the price of the current booking to the total price
+                        $total_price += $price;
 
-                                // Reset the pointer to the beginning of the result set
-                                mysqli_data_seek($result, 0);
+                        echo '</p>';
+                        echo '<p class="text-secondary">';
+                        echo $rent . ' × ' . $days . ' = ' . $price;
+                        echo '</p>';
+                        echo '</div>';
+                    }
 
-                                $total_price = 0;
-                                while ($booking = mysqli_fetch_assoc($result)) { ?>
-                                    <div class="d-flex justify-content-between">
-                                        <p>
-                                            <?php
-                                            echo $booking['name'] . ' ' . $booking['model'];
-
-                                            $rent = $booking['rent'];
-                                            $pickup_date = $booking['pickup_date'];
-                                            $return_date = $booking['return_date'];
-
-                                            $date1 = new DateTime($pickup_date);
-                                            $date2 = new DateTime($return_date);
-
-                                            $interval = $date1->diff($date2);
-                                            $days = $interval->days; // get the number of days
-                                    
-                                            $e = floatval($rent);
-                                            $price = $days * $e; // calculate the price for the current booking
-                                    
-                                            // Add the price of the current booking to the total price
-                                            $total_price += $price;
-                                            ?>
-                                        </p>
-                                        <p class="text-secondary">
-                                            <?php echo $rent . ' &times; ' . $days . ' &equals; ' . $price; ?>
-
-                                        </p>
-
-                                    </div>
-                                    <?php
-                                }
-                        } else {
-                            // Handle the error if the query fails
-                            echo "Error: " . mysqli_error($con);
-                        }
-                        ?>
-                            <hr>
-                            <div class="d-flex justify-content-between">
-                                <p class="fw-bolder">Total</p>
-                                <p class="text-secondary">INR
-                                    <?php echo number_format($total_price, 2); ?>
-                                </p>
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-                <!--booking second side END-->
-
+                    echo '<hr>';
+                    echo '<div class="d-flex justify-content-between">';
+                    echo '<p class="fw-bolder">Total</p>';
+                    echo '<p class="text-secondary">INR ';
+                    echo number_format($total_price, 2);
+                    echo '</p>';
+                    echo '</div>';
+                    echo '</div>';
+                    echo '</div>';
+                    echo '</div>';
+                    // Current booking second side END
+                } else {
+                    echo '<p class="text-secondary mb-5">No current bookings available.</p>';
+                    // Handle the error if the query fails
+                    // echo "Error: " . mysqli_error($con);
+                }
+                ?>
             </div>
-            <!-- Booking data END -->
+            <!-- Current Booking data END -->
 
+            <!-- Old bookings data Start-->
+            <?php
+            if ($result_old_bookings && mysqli_num_rows($result_old_bookings) > 0) {
+                echo '<div class="row justify-content-center my-5">';
+                echo '<div class="col-12 ps-2">';
+                echo '<h4 class="text-dark fw-bold text-uppercase">Old Bookings</h4>';
+                echo '<div class="row mt-3">';
+                while ($old_bookings = mysqli_fetch_assoc($result_old_bookings)) {
+                    $image = explode(',', $old_bookings['image']);
+                    echo '<div class="col-md-6 col-12">';
+                    echo '<div class="card border-0 mb-4 shadow">';
+                    echo '<div class="row">';
+                    echo '<img src="upload-file/' . $image[0] . '" class="col-lg-5 col-12">';
+                    echo '<div class="card-body col-lg-7 col-12 p-4">';
+                    echo '<p class="h3 text-secondary">';
+                    echo $old_bookings['name'] . ' ' . $old_bookings['model'];
+                    echo '</p>';
+                    echo '<div class="d-flex justify-content-between">';
+                    echo '<p class="text-secondary">';
+                    echo $old_bookings['company'];
+                    echo '</p>';
+                    echo '<p class="text-secondary fw-bolder">INR ';
+                    echo $old_bookings['price'];
+                    echo '</p>';
+                    echo '</div>';
+                    echo '<div class="row">';
+                    echo '<p class="col-6 text-secondary fs-5"><i class="fa-solid fa-car-side theme-color"></i>&nbsp;&nbsp;';
+                    echo $old_bookings['seater'] . ' Seats';
+                    echo '</p>';
+                    echo '<p class="col-6 text-secondary fs-5"><i class="fa-solid fa-fan theme-color"></i>&nbsp;&nbsp;';
+                    echo $old_bookings['ac_type'];
+                    echo '</p>';
+                    echo '<p class="col-6 text-secondary fs-5"><i class="fa-solid fa-gear theme-color"></i>&nbsp;&nbsp;';
+                    echo $old_bookings['gear_type'];
+                    echo '</p>';
+                    echo '<p class="col-6 text-secondary fs-5"><i class="fa-solid fa-suitcase-rolling theme-color"></i>&nbsp;&nbsp;';
+                    echo $old_bookings['luggage_capacity'] . ' Luggage';
+                    echo '</p>';
+                    echo '<p class="col-12 text-secondary fs-5"><i class="fa fa-calendar theme-color" aria-hidden="true"></i>&nbsp;&nbsp;';
+                    echo date('d M Y', strtotime($old_bookings['pickup_date'])) . ' - ' . date('d M Y', strtotime($old_bookings['return_date']));
+                    echo '</p>';
+                    echo '<p class="col-6 text-secondary fs-5"><i class="fa fa-location theme-color" aria-hidden="true"></i>&nbsp;&nbsp;';
+                    echo $old_bookings['pickup_location'];
+                    echo '</p>';
+                    echo '</div>';
+                    echo '</div>';
+                    echo '</div>';
+                    echo '</div>';
+                    echo '</div>';
+                }
+                echo '</div>';
+                echo '</div>';
+                echo '</div>';
+            } else {
+                echo '<div class="row justify-content-center my-5">';
+                echo '<div class="col-12 ps-2">';
+                echo '<h4 class="text-dark fw-bold text-uppercase">Old Bookings</h4>';
+                echo '<p class="text-secondary mb-5">No old bookings available.</p>';
+                echo '</div>';
+                echo '</div>';
+            }
+            ?>
 
+            <!--Old booking data End-->
         </div>
-
     </main>
     <!-- footer START -->
     <?php
