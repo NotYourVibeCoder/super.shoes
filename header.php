@@ -121,7 +121,7 @@ if (isset ($_POST['logout'])) {
                             <div class="collapse navbar-collapse" id="navbarSupportedContent">
                                 <div id="pq-menu-contain" class="pq-menu-contain">
                                     <ul id="pq-main-menu" class="navbar-nav ms-auto">
-                                    <!--class Active = current-menu-item -->
+                                        <!--class Active = current-menu-item -->
                                         <li class="menu-item menu-item-has-children">
                                             <a href="index.php" aria-current="page">Home</a>
                                         </li>
@@ -149,7 +149,7 @@ if (isset ($_POST['logout'])) {
                                         <!-- Services -->
                                         <!-- Booking  -->
                                         <?php
-                                        if (isset($_SESSION['user_id'])) {
+                                        if (isset ($_SESSION['user_id'])) {
                                             echo '<li class="menu-item">
                                                 <a href="bookings.php">Bookings</a>
                                             </li>';

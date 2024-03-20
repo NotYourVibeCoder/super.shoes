@@ -3,10 +3,18 @@ include 'connect.php';
 
 session_start();
 
+ob_start(); // Start output buffering
+
 $title = "Bookings";
 include 'header.php';
 
+
 $user_id = $_SESSION['user_id'];
+
+if (!isset ($_SESSION['user_id'])) {
+    header('location:index.php');
+    ob_end_flush(); // Send the buffered output to the client
+}
 
 // SQL query to fetch user's bookings
 // $sql = "SELECT b.id, b.pickup_date, b.return_date, b.price, b.pickup_location,

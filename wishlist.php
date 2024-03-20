@@ -5,8 +5,15 @@ session_start();
 
 $user_id = $_SESSION['user_id'];
 
+ob_start(); // Start output buffering
+
 $title = "Wishlist";
 include 'header.php';
+
+if (!isset ($_SESSION['user_id'])) {
+    header('location:index.php');
+    ob_end_flush(); // Send the buffered output to the client
+}
 
 ?>
 
