@@ -1,6 +1,7 @@
 <?php
 include 'connect.php';
 session_start();
+ob_start(); // Start output buffering
 $title = "Contact Us";
 include 'header.php';
 
@@ -8,11 +9,17 @@ include 'header.php';
 if (isset ($_POST['submit'])) {
     $first_name = $_POST['first-name-contact'];
     $last_name = $_POST['last-name-contact'];
+    $city_contact = $_POST['city-contact'];
+    $state_contact = $_POST['state-contact'];
+    $country_contact = $_POST['country-contact'];
     $pin_code = $_POST['pincode-contact'];
     $mail_address = $_POST['mail-contact'];
     $feedback = $_POST['feedback-contact'];
-    $sql = "insert into `contact`(first_name,last_name,pin_code,mail_address,feedback) values('$first_name','$last_name','$pin_code','$mail_address','$feedback')";
+    $sql = "insert into `contact`(first_name,last_name,city,state,country,pin_code,mail_address,feedback) values('$first_name','$last_name','$city_contact','$state_contact','$country_contact','$pin_code','$mail_address','$feedback')";
     $result = mysqli_query($con, $sql);
+    echo '<script>alert("Thank you for feedback. If there something to consider we will reach you out for resolve it as soon as possible.")</script>';
+    // header('location:contact-us.php');
+    ob_end_flush(); // Send the buffered output to the client
 }
 ?>
 <!DOCTYPE html>
@@ -50,7 +57,7 @@ if (isset ($_POST['submit'])) {
 
             <div class="row">
                 <!-- Contact Us form START -->
-                <div class="col-12 col-lg-6 my-5">
+                <div class="col-12 col-lg-6 mb-5">
                     <div class="card shadow">
                         <div class="card-body">
                             <form method="post">
@@ -67,6 +74,23 @@ if (isset ($_POST['submit'])) {
                                             name="last-name-contact" placeholder="Enter Your Last Name">
                                     </div>
                                 </div>
+                                <div class="row">
+                                    <div class="mb-3 col-4">
+                                        <label for="city-contact" class="form-label">City</label>
+                                        <input type="text" class="form-control" id="city-contact"
+                                            placeholder="Enter Your City" name="city-contact">
+                                    </div>
+                                    <div class="mb-3 col-4">
+                                        <label for="state-contact" class="form-label">State</label>
+                                        <input type="text" class="form-control" id="state-contact"
+                                            placeholder="Enter Your State" name="state-contact">
+                                    </div>
+                                    <div class="mb-3 col-4">
+                                        <label for="country-contact" class="form-label">Country</label>
+                                        <input type="text" class="form-control" id="country-contact"
+                                            placeholder="Enter Your Country" name="country-contact">
+                                    </div>
+                                </div>
                                 <div class="mb-3">
                                     <label for="pincode-contact" class="form-label">Pin Code</label>
                                     <input type="tel" class="form-control" id="pincode-contact" placeholder="Pin Code"
@@ -80,7 +104,7 @@ if (isset ($_POST['submit'])) {
                                 <div class="mb-3">
                                     <label for="feedback-contact" class="form-label">Feedback</label>
                                     <textarea class="form-control" id="feedback-contact" name="feedback-contact"
-                                        rows="3"></textarea>
+                                        placeholder="Write your feedback..." rows="3"></textarea>
                                 </div>
                                 <button class="btn btn-theme w-100" name="submit" type="submit">Send Message</button>
                             </form>
@@ -89,7 +113,7 @@ if (isset ($_POST['submit'])) {
                 </div>
                 <!-- Contact Us form END -->
                 <!-- Map START -->
-                <div class="col-12 col-lg-6 my-5">
+                <div class="col-12 col-lg-6 mb-5">
                     <div class="d-flex justify-content-center align-items-center w-100 h-100    ">
                         <iframe
                             src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d29918.29092487073!2d72.8438616!3d20.39169645!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be0da75935e4811%3A0x6339b54f4106b826!2sDaman%2C%20Dadra%20and%20Nagar%20Haveli%20and%20Daman%20and%20Diu!5e0!3m2!1sen!2sin!4v1710847462315!5m2!1sen!2sin"

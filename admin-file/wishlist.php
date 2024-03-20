@@ -47,24 +47,6 @@ ORDER BY wl.id;
 $result = mysqli_query($con, $sql);
 ?>
 
-
-<!-- Begin Page Content -->
-<!-- <div class="container-fluid"> -->
-
-<!-- Page Heading -->
-<!-- <h1 class="h3 mb-4 text-gray-800">Wishlist Page</h1> -->
-
-<!-- <div class="d-flex justify-content-end"> -->
-<!-- Button - Insert a New Vehicle-->
-<!-- <div class="">
-            <a href="insert-vehicle.php" class="btn btn-primary ">
-                <span class="text-gray-300 fw-bolder"><i class="fas fa-car"></i> Insert</span>
-            </a>
-        </div>
-    </div> -->
-<!-- </div> -->
-<!-- End Page Content -->
-
 <!-- Begin Data Content -->
 <div class="container-fluid mt-2">
     <!-- Page Heading -->
@@ -91,7 +73,7 @@ $result = mysqli_query($con, $sql);
                                 <th>Vehicle Name</th>
                                 <th>Model</th>
                                 <th>Wheeler</th>
-                                <th>Actions</th>
+                                <!-- <th>Actions</th> -->
                             </tr>
                         </thead>
                         <tbody>
@@ -124,7 +106,7 @@ $result = mysqli_query($con, $sql);
                                     <td>
                                         <?php echo $data['wheeler']; ?>
                                     </td>
-                                    <td>
+                                    <!-- <td>
                                         <div class="row justify-content-center align-items-center">
                                             <div class="py-2">
                                                 <a class="btn btn-primary w-100"
@@ -137,7 +119,7 @@ $result = mysqli_query($con, $sql);
                                                     role="button">Delete</a>
                                             </div>
                                         </div>
-                                    </td>
+                                    </td> -->
                                 </tr>
                                 <?php
                             }
