@@ -564,7 +564,7 @@ include 'header.php';
                     <div class="col-md-12 align-self-center">
                         <div class="col-md-12 align-self-center">
                             <span class="pq-copyright">
-                                COPYRIGHT 2022 GHUMI-GHUMI&#174;CRAZYBOI_14DZ
+                                COPYRIGHT&#174;2024 GHUMI-GHUMI
                             </span>
                         </div>
                     </div>

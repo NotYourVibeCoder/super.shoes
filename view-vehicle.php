@@ -210,7 +210,7 @@ $rating = $data_vehicle_details['rating'];
                             <i class="fa-solid fa-magnifying-glass"></i>&nbsp;Check Availability
                         </button> -->
                         <button type="submit" class="col-12 btn btn-theme mt-2" name="calculate">
-                            <i class="fa-solid fa-book"></i> Click to know the Cost
+                            <i class="fa fa-money"></i> Click to know the Cost
                         </button>
                         <button type="submit" class="col-12 btn btn-theme mt-2" name="pay">
                             <i class="fa-solid fa-book"></i> Pay Now

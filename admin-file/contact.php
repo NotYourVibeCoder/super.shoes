@@ -109,13 +109,6 @@ $result = mysqli_query($con, $sql);
 </div>
 <!-- End Data Content -->
 
-
-
-
-
-
-
-
 <?php
 include 'footer.php';
 ?>

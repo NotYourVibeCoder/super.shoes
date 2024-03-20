@@ -10,7 +10,7 @@
     <meta name="author" content="">
 
     <title>
-        Admin Panel
+        <?php echo $title; ?>
     </title>
 
     <link rel="shortcut icon" href="../images/ghumi.png" type="image/x-icon">
@@ -67,16 +67,23 @@
 
             <!-- Nav Item - Vehicle -->
             <li class="nav-item">
+                <a class="nav-link" href="user.php">
+                    <i class="fas fa-fw fa-user"></i>
+                    <span>Users</span></a>
+            </li>
+
+            <!-- Nav Item - Vehicle -->
+            <li class="nav-item">
                 <a class="nav-link" href="vehicle.php">
                     <i class="fas fa-fw fa-car-side"></i>
-                    <span>Vehicle</span></a>
+                    <span>Vehicles</span></a>
             </li>
 
             <!-- Nav Item - Booking -->
             <li class="nav-item">
                 <a class="nav-link" href="booking.php">
                     <i class="fas fa-fw fa-book"></i>
-                    <span>Booking</span></a>
+                    <span>Bookings</span></a>
             </li>
 
             <!-- Nav Item - Wishlist -->
@@ -86,12 +93,36 @@
                     <span>Wishlist</span></a>
             </li>
 
+            <!-- Nav Item -  Gallery -->
+
+            <li class="nav-item">
+                <a class="nav-link" href="gallery.php">
+                    <i class="fa fa-fw fa-image"></i>
+                    <span>Gallery</span></a>
+            </li>
+
+            <!-- Nav Item - About -->
+
+            <li class="nav-item">
+                <a class="nav-link" href="about.php">
+                    <i class="fas fa-fw fa-building"></i>
+                    <span>About Us</span></a>
+            </li>
+
+            <!-- Nav Item - FAQs -->
+
+            <li class="nav-item">
+                <a class="nav-link" href="faqs.php">
+                    <i class="fas fa-fw fa-question"></i>
+                    <span>FAQs</span></a>
+            </li>
+
             <!-- Nav Item - Contact -->
 
             <li class="nav-item">
                 <a class="nav-link" href="contact.php">
                     <i class="fas fa-fw fa-comments"></i>
-                    <span>Contact</span></a>
+                    <span>Contacts</span></a>
             </li>
 
             <!-- Divider -->
@@ -164,5 +195,5 @@
 
                 </nav>
                 <!-- End of Topbar -->
-            </div>
-            <!-- End of Main Content -->
+                <!-- </div> -->
+                <!-- End of Main Content -->

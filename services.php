@@ -2,9 +2,8 @@
 include 'connect.php';
 
 session_start();
-
+$title = "Services";
 include 'header.php';
-
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -13,7 +12,6 @@ include 'header.php';
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Services</title>
     <!-- Bootstrap v5.3 -->
     <link rel="shortcut icon" href="images/ghumi.png" type="image/x-icon">
     <link href="bootstrap/css/bootstrap.min.css" rel="stylesheet" />
@@ -86,7 +84,7 @@ include 'header.php';
                     <div class="card-slide swiper-slide shadow">
                         <div class="image-slide-content">
                             <!-- <span class="overlay"></span> -->
-                            <img src="images/audi-vehicle.png" alt="ridera" class="overlay">
+                            <img src="images/fortuner-vehicle.png" alt="ridera" class="overlay">
                             <!-- <div class="card-slide-image"><img src="images/ridera.jpg" alt="ridera"
                                         class="card-slide-img"></div> -->
                         </div>
@@ -165,7 +163,7 @@ include 'header.php';
                     <div class="card-slide swiper-slide shadow">
                         <div class="image-slide-content">
                             <!-- <span class="overlay"></span> -->
-                            <img src="images/audi-vehicle.png" alt="ridera" class="overlay">
+                            <img src="images/fortuner-vehicle.png" alt="ridera" class="overlay">
                             <!-- <div class="card-slide-image"><img src="images/ridera.jpg" alt="ridera" -->
                             <!-- class="card-slide-img"></div> -->
                         </div>
@@ -184,7 +182,7 @@ include 'header.php';
                     <div class="card-slide swiper-slide shadow">
                         <div class="image-slide-content">
                             <!-- <span class="overlay"></span> -->
-                            <img src="images/audi-vehicle.png" alt="ridera" class="overlay">
+                            <img src="images/fortuner-vehicle.png" alt="ridera" class="overlay">
                             <!-- <div class="card-slide-image"><img src="images/ridera.jpg" alt="ridera" -->
                             <!-- class="card-slide-img"></div> -->
                         </div>
@@ -206,86 +204,6 @@ include 'header.php';
             <div class="swiper-button-prev swiper-navBtn "></div>
             <div class="swiper-pagination"></div>
         </section>
-
-        <!-- Plans Start-->
-        <h1 class="section-title my-5">Our Plans</h1>
-        <section class="cards">
-            <article class="information card-plan">
-                <span class="tag">Feature</span>
-                <h2 class="title">Never miss your important meetings</h2>
-                <p class="info">GHUMI-GHUMI tracks you for the day as you scheduled and you will never have
-                    to worry.</p>
-                <button class="button">
-                    <span>Learn more</span>
-                    <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 0 24 24" width="24px" fill="none">
-                        <path d="M0 0h24v24H0V0z" fill="none" />
-                        <path d="M16.01 11H4v2h12.01v3L20 12l-3.99-4v3z" fill="currentColor" />
-                    </svg>
-                </button>
-            </article>
-            <article class="plan card-plan ">
-                <div class="inner">
-
-                    <span class="pricing">
-                        <span>
-                            $56 <small>/ m</small>
-                        </span>
-                    </span>
-                    <h2 class="title">Rent-for-long</h2>
-                    <p class="info">This plan is for those who have a trip plan and running on road.</p>
-                    <ul class="features">
-                        <li>
-                            <span class="icon">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
-                                    <path fill="none" d="M0 0h24v24H0z" />
-                                    <path d="M10 15.172l9.192-9.193 1.415 1.414L10 18l-6.364-6.364 1.414-1.414z"
-                                        fill="currentColor" />
-                                </svg>
-                            </span>
-                            <span><strong>15%</strong> offer members</span>
-                        </li>
-                        <li>
-                            <span class="icon">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
-                                    <path fill="none" d="M0 0h24v24H0z" />
-                                    <path d="M10 15.172l9.192-9.193 1.415 1.414L10 18l-6.364-6.364 1.414-1.414z"
-                                        fill="currentColor" />
-                                </svg>
-                            </span>
-                            <span><strong>Free </strong>driver for your drive</span>
-                        </li>
-                        <li>
-                            <span class="icon">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
-                                    <path fill="none" d="M0 0h24v24H0z" />
-                                    <path d="M10 15.172l9.192-9.193 1.415 1.414L10 18l-6.364-6.364 1.414-1.414z"
-                                        fill="currentColor" />
-                                </svg>
-                            </span>
-                            <span>Post Pay!!!</span>
-                        </li>
-                    </ul>
-                    <button class="button">
-                        Book Your Trip
-                    </button>
-                </div>
-            </article>
-            <article class="information card-plan">
-                <h2 class="title">The only tool you need to schedule your day</h2>
-                <p class="info">Always keep updated with this simple tool on the go, when and where ever you need.</p>
-                <dl class="details">
-                    <div>
-                        <dt>Satisfaction</dt>
-                        <dd>100%</dd>
-                    </div>
-                    <div>
-                        <dt>Customers</dt>
-                        <dd>4.5K</dd>
-                    </div>
-                </dl>
-            </article>
-        </section>
-        <!-- Plans End -->
 
 
     </main>

@@ -1,10 +1,12 @@
 <?php
 include '../connect.php';
+
 session_start();
-$admin_id = $_SESSION['admin_id'];
 
 ob_start(); // Start output buffering
-// include 'header.php';
+
+$admin_id = $_SESSION['admin_id'];
+$title = "Dashboard";
 
 include 'header.php';
 
@@ -63,10 +65,6 @@ $total_wishlist = $data_wishlist['total_wishlist'];
     <meta name="description" content="">
     <meta name="author" content="">
 
-    <title>
-        Admin Panel
-    </title>
-
     <link rel="shortcut icon" href="../images/ghumi.png" type="image/x-icon">
     <!-- Custom fonts for this template-->
     <link href="vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
@@ -97,7 +95,7 @@ $total_wishlist = $data_wishlist['total_wishlist'];
 
         <!-- User Card  -->
         <div class="col-xl-4 col-md-12 mb-4">
-            <a href="vehicle.php" class="text-decoration-none">
+            <a href="user.php" class="text-decoration-none">
                 <div class="card border-left-primary shadow h-100 py-2">
                     <div class="card-body">
                         <div class="row no-gutters align-items-center">
@@ -183,6 +181,73 @@ $total_wishlist = $data_wishlist['total_wishlist'];
             </a>
         </div>
 
+        <!-- Gallery Card  -->
+        <div class="col-xl-4 col-md-12 mb-4">
+            <a href="booking.php" class="text-decoration-none">
+                <div class="card border-left-success shadow h-100 py-2">
+                    <div class="card-body">
+                        <div class="row no-gutters align-items-center">
+                            <div class="col mr-2">
+                                <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
+                                    Gallery</div>
+                                <div class="h5 mb-0 font-weight-bold text-gray-800">
+                                    <?php echo $total_wishlist; ?>
+                                </div>
+                            </div>
+                            <div class="col-auto">
+                                <i class="fas fa-image fa-2x text-gray-300"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+
+        <!-- Aboutus Card  -->
+        <div class="col-xl-4 col-md-12 mb-4">
+            <a href="booking.php" class="text-decoration-none">
+                <div class="card border-left-success shadow h-100 py-2">
+                    <div class="card-body">
+                        <div class="row no-gutters align-items-center">
+                            <div class="col mr-2">
+                                <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
+                                    About Us</div>
+                                <div class="h5 mb-0 font-weight-bold text-gray-800">
+                                    <?php echo $total_wishlist; ?>
+                                </div>
+                            </div>
+                            <div class="col-auto">
+                                <i class="fas fa-building fa-2x text-gray-300"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <!-- FAQs Card  -->
+        <div class="col-xl-4 col-md-12 mb-4">
+            <a href="booking.php" class="text-decoration-none">
+                <div class="card border-left-success shadow h-100 py-2">
+                    <div class="card-body">
+                        <div class="row no-gutters align-items-center">
+                            <div class="col mr-2">
+                                <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
+                                    FAQs</div>
+                                <div class="h5 mb-0 font-weight-bold text-gray-800">
+                                    <?php echo $total_wishlist; ?>
+                                </div>
+                            </div>
+                            <div class="col-auto">
+                                <i class="fas fa-question fa-2x text-gray-300"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+
 
 
         <!-- Contact Card  -->
@@ -208,28 +273,28 @@ $total_wishlist = $data_wishlist['total_wishlist'];
         </div>
 
     </div>
-
     <!-- Content Row -->
 
-    <div class="row">
 
-        <!-- Area Chart -->
-        <div class="col-12">
-            <div class="card shadow mb-4">
-                <!-- Card Header - Dropdown -->
-                <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
-                    <h6 class="m-0 font-weight-bold text-primary">Earnings Overview</h6>
-                </div>
-                <!-- Card Body -->
-                <div class="card-body">
-                    <div class="chart-area">
-                        <canvas id="myAreaChart"></canvas>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-    </div>
+    <!-- <div class="row"> -->
+    <!--  -->
+    <!-- Area Chart -->
+    <!-- <div class="col-12"> -->
+    <!-- <div class="card shadow mb-4"> -->
+    <!-- Card Header - Dropdown -->
+    <!-- <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between"> -->
+    <!-- <h6 class="m-0 font-weight-bold text-primary">Earnings Overview</h6> -->
+    <!-- </div> -->
+    <!-- Card Body -->
+    <!-- <div class="card-body"> -->
+    <!-- <div class="chart-area"> -->
+    <!-- <canvas id="myAreaChart"></canvas> -->
+    <!-- </div> -->
+    <!-- </div> -->
+    <!-- </div> -->
+    <!-- </div> -->
+    <!--  -->
+    <!-- </div> -->
 
 </div>
 <!-- /.container-fluid -->
