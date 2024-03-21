@@ -223,9 +223,6 @@ if (isset ($_POST['logout'])) {
                                             <a href="#">' . 'Welcome, ' . $_SESSION['user-name'] . '</a><i class="fa fa-chevron-down pq-submenu-icon"></i>
                                             <ul class="sub-menu">
                                                 <li class="menu-item">
-                                                    <a href="#Profile">Edit Profile</a>
-                                                </li>
-                                                <li class="menu-item">
                                                 <form method="post">
                                                     <button type="submit" class="dropdown-item text-danger" name="logout"><i
                                                     class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400" style="color:red;"></i>
@@ -236,6 +233,9 @@ if (isset ($_POST['logout'])) {
                                         </li>
                                         <!--User profile End  -->    
                                         </ul>';
+                                //     <li class="menu-item">
+                                //     <a href="#Profile">Edit Profile</a>
+                                // </li>
                             }
                             ?>
 

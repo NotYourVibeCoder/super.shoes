@@ -161,7 +161,7 @@ $total_wishlist = $data_wishlist['total_wishlist'];
 
         <!-- Wishlist Card  -->
         <div class="col-xl-4 col-md-12 mb-4">
-            <a href="booking.php" class="text-decoration-none">
+            <a href="wishlist.php" class="text-decoration-none">
                 <div class="card border-left-success shadow h-100 py-2">
                     <div class="card-body">
                         <div class="row no-gutters align-items-center">
@@ -183,7 +183,7 @@ $total_wishlist = $data_wishlist['total_wishlist'];
 
         <!-- Gallery Card  -->
         <div class="col-xl-4 col-md-12 mb-4">
-            <a href="booking.php" class="text-decoration-none">
+            <a href="gallery.php" class="text-decoration-none">
                 <div class="card border-left-success shadow h-100 py-2">
                     <div class="card-body">
                         <div class="row no-gutters align-items-center">
@@ -206,7 +206,7 @@ $total_wishlist = $data_wishlist['total_wishlist'];
 
         <!-- Aboutus Card  -->
         <div class="col-xl-4 col-md-12 mb-4">
-            <a href="booking.php" class="text-decoration-none">
+            <a href="about.php" class="text-decoration-none">
                 <div class="card border-left-success shadow h-100 py-2">
                     <div class="card-body">
                         <div class="row no-gutters align-items-center">
@@ -228,7 +228,7 @@ $total_wishlist = $data_wishlist['total_wishlist'];
 
         <!-- FAQs Card  -->
         <div class="col-xl-4 col-md-12 mb-4">
-            <a href="booking.php" class="text-decoration-none">
+            <a href="faqs.php" class="text-decoration-none">
                 <div class="card border-left-success shadow h-100 py-2">
                     <div class="card-body">
                         <div class="row no-gutters align-items-center">
@@ -247,8 +247,6 @@ $total_wishlist = $data_wishlist['total_wishlist'];
                 </div>
             </a>
         </div>
-
-
 
         <!-- Contact Card  -->
         <div class="col-xl-4 col-md-12 mb-4">

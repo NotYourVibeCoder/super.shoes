@@ -21,15 +21,19 @@
 </head>
 
 <body>
-<!-- modal and navbar START -->
-<?php
-include 'connect.php';
+    <!-- modal and navbar START -->
+    <?php
+    include 'connect.php';
 
-session_start();
-$title = "Faqs";
-include 'header.php';
+    session_start();
+    $title = "Faqs";
+    include 'header.php';
 
-?>
+    $sql = "SELECT * FROM `faq`";
+
+    $result = mysqli_query($con, $sql);
+
+    ?>
 
     <!-- modal and navbar END -->
     <!-- crazyboi_14dz -->
@@ -40,9 +44,11 @@ include 'header.php';
                     <div class="col-12 col-sm-8 col-lg-6">
                         <!-- Section Heading-->
                         <div class="text-center">
-                            <h3><span>Frequently </span> Asked Questions</h3>
-                            <p>Appland is completely creative, lightweight, clean &amp; super responsive app landing
-                                page.</p>
+                            <h3 class="fw-bold"><span>Frequently </span> Asked <span class="theme-color">Questions
+                                </span></h3>
+                            <p>We answer your questions in a blink of eye if you have some questions then send a
+                                feedback on our <a href="contact-us.php" class="text-decoration-none theme-color">
+                                    Contact us</a> page.</p>
                         </div>
                     </div>
                 </div>
@@ -50,70 +56,43 @@ include 'header.php';
                     <!-- FAQ Area-->
                     <div class="col-12 col-sm-10 col-lg-8">
                         <div class="accordion" id="accordionExample">
-                            <!-- first Question START -->
-                            <div class="accordion-item  border-0 rounded-0 mb-3">
-                                <h2 class="accordion-header" id="headingOne">
-                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
-                                        data-bs-target="#collapseOne" aria-expanded="false" aria-controls="collapseOne">
-                                        How can I Get Membership of GHUMI-GHUMI in Low price
-                                    </button>
-                                </h2>
-                                <div id="collapseOne" class="accordion-collapse collapse rounded-0"
-                                    aria-labelledby="headingOne" data-bs-parent="#accordionExample">
-                                    <div class="accordion-body">
-                                        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Architecto quidem
-                                            facere deserunt sint animi sapiente vitae suscipit.</p>
-                                        <p>Appland is completely creative, lightweight, clean &amp; super responsive app
-                                            landing page.</p>
+                            <?php
+                            if ($result) {
+                                while ($data = mysqli_fetch_assoc($result)) {
+                                    // Unique IDs for each accordion item
+                                    $headingId = "heading" . $data['id'];
+                                    $collapseId = "collapse" . $data['id'];
+                                    ?>
+                                    <!-- Question START -->
+                                    <div class="accordion-item border-0 rounded-0 mb-3">
+                                        <h2 class="accordion-header" id="<?php echo $headingId; ?>">
+                                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                                data-bs-target="#<?php echo $collapseId; ?>" aria-expanded="false"
+                                                aria-controls="<?php echo $collapseId; ?>">
+                                                <?php echo $data['question']; ?>
+                                            </button>
+                                        </h2>
+                                        <div id="<?php echo $collapseId; ?>" class="accordion-collapse collapse rounded-0"
+                                            aria-labelledby="<?php echo $headingId; ?>" data-bs-parent="#accordionExample">
+                                            <div class="accordion-body">
+                                                <p>
+                                                    <?php echo $data['answer']; ?>
+                                                </p>
+                                            </div>
+                                        </div>
                                     </div>
-                                </div>
-                            </div>
-                            <!-- first Question END -->
-                            <!-- Second Question START -->
-                            <div class="accordion-item border-0 rounded-0 mb-3">
-                                <h2 class="accordion-header" id="headingTwo">
-                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
-                                        data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
-                                        How can I Get Membership of GHUMI-GHUMI in Low price
-                                    </button>
-                                </h2>
-                                <div id="collapseTwo" class="accordion-collapse collapse rounded-0"
-                                    aria-labelledby="headingTwo" data-bs-parent="#accordionExample">
-                                    <div class="accordion-body">
-                                        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Architecto quidem
-                                            facere deserunt sint animi sapiente vitae suscipit.</p>
-                                        <p>Appland is completely creative, lightweight, clean &amp; super responsive app
-                                            landing page.</p>
-                                    </div>
-                                </div>
-                            </div>
-                            <!-- Second Question END -->
-                            <!-- Third Question START -->
-                            <div class="accordion-item border-0 rounded-0 mb-3">
-                                <h2 class="accordion-header" id="headingThree">
-                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
-                                        data-bs-target="#collapseThree" aria-expanded="false"
-                                        aria-controls="collapseThree">
-                                        How can I Get Membership of GHUMI-GHUMI in Low price
-                                    </button>
-                                </h2>
-                                <div id="collapseThree" class="accordion-collapse collapse rounded-0"
-                                    aria-labelledby="headingThree" data-bs-parent="#accordionExample">
-                                    <div class="accordion-body">
-                                        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Architecto quidem
-                                            facere deserunt sint animi sapiente vitae suscipit.</p>
-                                        <p>Appland is completely creative, lightweight, clean &amp; super responsive app
-                                            landing page.</p>
-                                    </div>
-                                </div>
-                            </div>
-                            <!-- Third Question END -->
-
+                                    <!-- Question END -->
+                                    <?php
+                                }
+                            } else {
+                                // Handle the error if the query fails
+                                echo "Error: " . mysqli_error($con);
+                            }
+                            ?>
                         </div>
-
-
+                        
                         <div class="text-center d-flex align-items-center my-3 justify-content-center">
-                            <p class="mb-0  px-2">Can't find your answers?</p>
+                            <p class="mb-0 text-secondary px-2">Can't find your answers?</p>
                             <a href="contact-us.php" class="text-decoration-none theme-color"> Contact us</a>
                         </div>
                     </div>
@@ -130,7 +109,7 @@ include 'header.php';
 </body>
 <script src="jquery/jquery-3.6.3.min.js"></script>
 <script src="custom/every-pg-custom.js"></script>
- 
+
 
 </html>
 

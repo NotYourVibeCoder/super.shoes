@@ -32,9 +32,9 @@ $result = mysqli_query($con, $sql);
 
 
     <!-- Page Heading -->
-    <h1 class="h3 mb-4 text-gray-800">Vehicle Page</h1>
+    <h1 class="h3 text-gray-800">Gallery Page</h1>
 
-    <div class="d-flex justify-content-end mb-4">
+    <div class="d-flex justify-content-end mb-3">
         <!-- Button - Insert a New Image-->
         <div class="">
             <a href="insert-image.php" class="btn btn-primary ">

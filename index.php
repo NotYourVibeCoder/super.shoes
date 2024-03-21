@@ -6,6 +6,10 @@ session_start();
 $title = "Home";
 include 'header.php';
 
+$sql_faqs = "SELECT * FROM `faq`";
+
+$result_faqs = mysqli_query($con, $sql_faqs);
+
 ?>
 
 
@@ -116,7 +120,7 @@ include 'header.php';
 <main>
 
     <!-- Featured START -->
-    <div class="container-lg">
+    <div class="container-lg mb-5">
         <h3 class="mt-5 section-title">Featured</h3>
         <section class="slide-container swiper">
             <div class="slide-content   slide-content-md">
@@ -324,87 +328,54 @@ include 'header.php';
 
         <!-- faqs START -->
         <h3 class="my-5 section-title">FAQs</h3>
-        <div class="accordion pb-5" id="accordionExample">
-            <div class="accordion-item mb-1">
-                <h2 class="accordion-header" id="headingOne">
-                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
-                        data-bs-target="#collapseOne" aria-expanded="false" aria-controls="collapseOne">
-                        1. Do you rent us to our Living place?
-                    </button>
-                </h2>
-                <div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="headingOne"
-                    data-bs-parent="#accordionExample">
-                    <div class="accordion-body">
-                        <strong>Yes</strong>, We do rent you to your Living place It is shown by default, until the
-                        collapse plugin adds the appropriate classes that we use to style each element. These
-                        classes control the overall appearance, as well as the showing and hiding via CSS
-                        transitions. You can modify any of this with custom CSS or overriding our default variables.
-                        It's also worth noting that just about any HTML can go within the
-                        <code>.accordion-body</code>, though the transition does limit overflow.
+        <div class="accordion mb-4" id="accordionExample">
+            <?php
+            if ($result_faqs) {
+                $counter = 0; // Initialize counter
+                $limit = 5; // Set the limit to the number of FAQs you want to display
+                while ($data = mysqli_fetch_assoc($result_faqs)) {
+                    if ($counter >= $limit) {
+                        break; // Break the loop if the limit is reached
+                    }
+                    // Unique IDs for each accordion item
+                    $headingId = "heading" . $data['id'];
+                    $collapseId = "collapse" . $data['id'];
+                    ?>
+                    <!-- Question START -->
+                    <div class="accordion-item border-0 rounded-0 mb-1">
+                        <h2 class="accordion-header" id="<?php echo $headingId; ?>">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                data-bs-target="#<?php echo $collapseId; ?>" aria-expanded="false"
+                                aria-controls="<?php echo $collapseId; ?>">
+                                <?php echo $data['question']; ?>
+                            </button>
+                        </h2>
+                        <div id="<?php echo $collapseId; ?>" class="accordion-collapse collapse rounded-0"
+                            aria-labelledby="<?php echo $headingId; ?>" data-bs-parent="#accordionExample">
+                            <div class="accordion-body">
+                                <p>
+                                    <?php echo $data['answer']; ?>
+                                </p>
+                            </div>
+                        </div>
                     </div>
-                </div>
-            </div>
-            <div class="accordion-item mb-1">
-                <h2 class="accordion-header" id="headingTwo">
-                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
-                        data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
-                        2. Do you love your clients?
-                    </button>
-                </h2>
-                <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo"
-                    data-bs-parent="#accordionExample">
-                    <div class="accordion-body">
-                        <strong>No,</strong>We Love your Money we can't have to waste it on unworthy rental services
-                        the collapse plugin adds the appropriate classes that we use to style each element. These
-                        classes control the overall appearance, as well as the showing and hiding via CSS
-                        transitions. You can modify any of this with custom CSS or overriding our default variables.
-                        It's also worth noting that just about any HTML can go within the
-                        <code>.accordion-body</code>, though the transition does limit overflow.
-                    </div>
-                </div>
-            </div>
-            <div class="accordion-item mb-1">
-                <h2 class="accordion-header" id="headingThree">
-                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
-                        data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
-                        3. What are your thoughts on your car are they better than other rental services cars?
-                    </button>
-                </h2>
-                <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree"
-                    data-bs-parent="#accordionExample">
-                    <div class="accordion-body">
-                        <strong>Yes,</strong> It is hidden by default, until the
-                        collapse plugin adds the appropriate classes that we use to style each element. These
-                        classes control the overall appearance, as well as the showing and hiding via CSS
-                        transitions. You can modify any of this with custom CSS or overriding our default variables.
-                        It's also worth noting that just about any HTML can go within the
-                        <code>.accordion-body</code>, though the transition does limit overflow.
-                    </div>
-                </div>
-            </div>
-            <div class="accordion-item mb-1">
-                <h2 class="accordion-header" id="headingFour">
-                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
-                        data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
-                        4. Do you wash your cars?
-                    </button>
-                </h2>
-                <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingFour"
-                    data-bs-parent="#accordionExample">
-                    <div class="accordion-body">
-                        <strong>Yes,</strong> We do and read the featured part for more information It is hidden by
-                        default, until the
-                        collapse plugin adds the appropriate classes that we use to style each element. These
-                        classes control the overall appearance, as well as the showing and hiding via CSS
-                        transitions. You can modify any of this with custom CSS or overriding our default variables.
-                        It's also worth noting that just about any HTML can go within the
-                        <code>.accordion-body</code>, though the transition does limit overflow.
-                    </div>
-                </div>
-            </div>
+                    <!-- Question END -->
+                    <?php
+                    $counter++; // Increment counter
+                }
+            } else {
+                // Handle the error if the query fails
+                echo "Error: " . mysqli_error($con);
+            }
+            ?>
         </div>
         <!-- faqs END -->
 
+        <div class="text-center d-flex align-items-center mb-5 justify-content-center">
+            <p class="text-secondary px-2">Can't find your answers? <a href="faqs.php"
+                    class="text-decoration-none theme-color"> Checkout Our FAQs</a> page.</p>
+
+        </div>
     </div>
 
 </main>

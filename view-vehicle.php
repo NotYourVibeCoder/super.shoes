@@ -2,17 +2,25 @@
 include 'connect.php';
 session_start();
 
+ob_start(); // Start output buffering
+
+$user_id = $_SESSION['user_id'];
+
+if (!isset ($_SESSION['user_id'])) {
+    header('location:index.php');
+    ob_end_flush(); // Send the buffered output to the client
+}
+
+
 $vehicle_id = $_GET['vehicle_id'];
 
 $sql = "SELECT * FROM vehicle WHERE id = $vehicle_id";
 $result = mysqli_query($con, $sql);
 $data_vehicle = mysqli_fetch_assoc($result);
 
-
-
 $title = $data_vehicle['company'] . " " . $data_vehicle['name'] . " " . $data_vehicle['model'];
-include 'header.php';
 
+include 'header.php';
 
 $sql = "SELECT * FROM vehicle_details WHERE vehicle_id = $vehicle_id";
 $result = mysqli_query($con, $sql);
@@ -55,9 +63,6 @@ $rating = $data_vehicle_details['rating'];
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>
-        <?php echo $title; ?>
-    </title>
     <!-- Bootstrap v5.3 -->
     <link rel="shortcut icon" href="images/ghumi.png" type="image/x-icon" width="100">
     <link rel="shortcut icon" href="images/ghumi.png" type="image/x-icon">
