@@ -18,7 +18,7 @@ if (isset($_POST['logout'])) {
     ob_end_flush(); // Send the buffered output to the client
 }
 
-$title = "Update Vehicle";
+$title = "Update Vehicle - Admin Panel";
 include 'header.php';
 
 $updateId = $_GET['updateId'];

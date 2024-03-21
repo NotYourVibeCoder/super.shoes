@@ -6,7 +6,7 @@ session_start();
 ob_start(); // Start output buffering
 
 $admin_id = $_SESSION['admin_id'];
-$title = "Dashboard";
+$title = "Admin Dashboard";
 
 include 'header.php';
 

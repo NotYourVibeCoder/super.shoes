@@ -78,107 +78,19 @@ include 'header.php';
                     <button class="px-5 py-3 filter-button" data-filter="luxuries">Luxuries</button>
                 </div>
                 <div class="row">
-
-                    <!-- <div class="my-3 col-4 flip-box center two">
-                        <div class="flip-box-inner">
-                            <div class="flip-box-front">
-                                <img src="images/sports1.png" class="w-100 zoom-image rounded" alt="two">
+                    <!-- SELECT Query START -->
+                    <?php
+                    $sql = "SELECT * FROM `gallery`";
+                    $result = mysqli_query($con, $sql);
+                    if ($result) {
+                        while ($data = mysqli_fetch_assoc($result)) { ?>
+                            <div class="my-3 col-4 filter center <?php echo $data['wheeler']; ?>">
+                                <img src="images/<?php echo $data['image']; ?>" class="w-100 zoom-image rounded"
+                                    alt="<?php echo $data['image']; ?>">
                             </div>
-                            <div class="flip-box-back">
-                                <img src="images/sports1.png" style="filter: brightness(50%);"
-                                    class="w-100 zoom-image rounded" alt="two">
-                                <div class="position-absolute fs-5 top-0 text-center" style="left:5%">
-                                    <p class="text-light fw-bolder fs-3 mt-3">BMW G 310 R</p>
-                                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Saepe alias optio unde, </p>
-                                    <div class="d-flex gap-2 justify-content-center">
-                                        <button class="btn btn-light">View More</button>
-                                        <button class="btn btn-theme">View More</button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>  -->
-
-
-                    <!-- <div class="my-3 col-4 flip-box center two"> 
-                        <div class="flip-box-inner">
-                            <div class="flip-box-front">
-                                <img src="images/sosty2.png" class="w-100 zoom-image rounded" alt="two">
-                            </div>
-                            <div class="flip-box-back">
-                                <img src="images/sosty2.png" style="filter: brightness(50%);"
-                                    class="w-100 zoom-image rounded" alt="two">
-                                <div class="position-absolute fs-5 top-0 text-center" style="left:5%">
-                                    <p class="text-light">
-                                        Model:~ BMW G 310 R
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-                    </div> -->
-
-
-                    <div class="my-3 col-4 filter center two">
-                        <img src="images/sports1.png" class="w-100 zoom-image rounded" alt="two">
-                    </div>
-                    <div class="my-3 col-4 filter center two">
-                        <img src="images/sosty2.png" class="w-100 zoom-image rounded" alt="two">
-                    </div>
-                    <div class="my-3 col-4 filter center four">
-                        <img src="images/fourw1.png" class="w-100 zoom-image rounded" alt="four">
-                    </div>
-                    <div class="my-3 col-4 filter center luxuries">
-                        <img src="images/lux1.png" class="w-100 zoom-image rounded" alt="luxuries">
-                    </div>
-                    <div class="my-3 col-4 filter center four">
-                        <img src="images/traveller3.png" class="w-100 zoom-image rounded" alt="traveller">
-                    </div>
-                    <div class="my-3 col-4 filter center two">
-                        <img src="images/sosty1.png" class="w-100 zoom-image rounded" alt="two">
-                    </div>
-                    <div class="my-3 col-4 filter center two">
-                        <img src="images/sports2.png" class="w-100 zoom-image rounded" alt="two">
-                    </div>
-                    <div class="my-3 col-4 filter center four">
-                        <img src="images/fourw2.png" class="w-100 zoom-image rounded" alt="four">
-                    </div>
-                    <div class="my-3 col-4 filter center luxuries">
-                        <img src="images/lux2.png" class="w-100 zoom-image rounded" alt="luxuries">
-                    </div>
-                    <div class="my-3 col-4 filter center four">
-                        <img src="images/traveller4.png" class="w-100 zoom-image rounded" alt="traveller">
-                    </div>
-                    <div class="my-3 col-4 filter center two">
-                        <img src="images/sports3.png" class="w-100 zoom-image rounded" alt="two">
-                    </div>
-                    <div class="my-3 col-4 filter center four">
-                        <img src="images/fourw3.png" class="w-100 zoom-image rounded" alt="four">
-                    </div>
-                    <div class="my-3 col-4 filter center luxuries">
-                        <img src="images/lux3.png" class="w-100 zoom-image rounded" alt="luxuries">
-                    </div>
-                    <div class="my-3 col-4 filter center two">
-                        <img src="images/cycle1.png" class="w-100 zoom-image rounded" alt="cycle">
-                    </div>
-                    <div class="my-3 col-4 filter center luxuries">
-                        <img src="images/lux4.png" class="w-100 zoom-image rounded" alt="luxuries">
-                    </div>
-                    <div class="my-3 col-4 filter center four">
-                        <img src="images/fourw4.png" class="w-100 zoom-image rounded" alt="four">
-                    </div>
-                    <div class="my-3 col-4 filter center four">
-                        <img src="images/traveller1.png" class="w-100 zoom-image rounded" alt="traveller">
-                    </div>
-                    <div class="my-3 col-4 filter center two">
-                        <img src="images/cycle2.png" class="w-100 zoom-image rounded" alt="cycle">
-                    </div>
-                    <div class="my-3 col-4 filter center luxuries">
-                        <img src="images/lux5.png" class="w-100 zoom-image rounded" alt="luxuries">
-                    </div>
-                    <div class="my-3 col-4 filter center four">
-                        <img src="images/traveller2.png" class="w-100 zoom-image rounded" alt="traveller">
-                    </div>
-
+                            <?php
+                        }
+                    } ?>
                 </div>
             </div>
         </section>

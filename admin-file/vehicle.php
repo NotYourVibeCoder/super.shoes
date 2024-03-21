@@ -18,7 +18,7 @@ if (isset ($_POST['logout'])) {
 
 }
 
-$title = "Vehicle";
+$title = "Vehicle - Admin Panel";
 include 'header.php';
 
 $sql = "SELECT v.*, vd.* FROM vehicle v LEFT JOIN vehicle_details vd ON v.id = vd.vehicle_id";

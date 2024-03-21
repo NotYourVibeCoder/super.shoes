@@ -17,7 +17,7 @@ if (isset ($_POST['logout'])) {
     ob_end_flush(); // Send the buffered output to the client
 }
 
-$title = "Users";
+$title = "Users - Admin Panel";
 include 'header.php';
 
 $sql = "SELECT * FROM user WHERE `account`='user'";

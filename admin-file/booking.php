@@ -13,7 +13,7 @@ if (isset($_POST['logout'])) {
     header('location:login.php');
 }
 
-$title = "Booking";
+$title = "Booking - Admin Panel";
 include 'header.php';
 
 

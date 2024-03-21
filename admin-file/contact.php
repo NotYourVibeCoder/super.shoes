@@ -13,7 +13,7 @@ if (isset ($_POST['logout'])) {
     header('location:login.php');
 }
 
-$title = "Contact";
+$title = "Contact - Admin Panel";
 include 'header.php';
 
 $sql = "SELECT * FROM `contact`";

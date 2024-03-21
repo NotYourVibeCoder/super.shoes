@@ -16,7 +16,7 @@ if (isset ($_POST['logout'])) {
     ob_end_flush(); // Send the buffered output to the client
 }
 
-$title = "Insert";
+$title = "Insert Vehicle - Admin Panel";
 include 'header.php';
 
 /* +++++++++++++++++++++++++++++
@@ -325,12 +325,12 @@ if (isset ($_POST['submit'])) {
 <!-- /.container-fluid -->
 
 <script>
-function checkFileCount(input) {
-    if (input.files.length > 3) {
-        alert('You can only select up to 3 images.');
-        input.value = ''; // Clear the selected files
+    function checkFileCount(input) {
+        if (input.files.length > 3) {
+            alert('You can only select up to 3 images.');
+            input.value = ''; // Clear the selected files
+        }
     }
-}
 </script>
 
 <?php

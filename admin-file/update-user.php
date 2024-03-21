@@ -19,7 +19,7 @@ if (isset ($_POST['logout'])) {
     ob_end_flush(); // Send the buffered output to the client
 }
 
-$title = "Update User";
+$title = "Update User - Admin Panel";
 include 'header.php';
 
 $sql = "SELECT * FROM user WHERE id = '$updateId'";
@@ -48,12 +48,12 @@ $data = mysqli_fetch_assoc($result);
             <div class="mb-3 col-6">
                 <label for="" class="form-label">Email Address</label>
                 <input type="text" class="form-control" name="email" id="" value="<?php echo $data['email']; ?>"
-                    placeholder="Enter your Email..." autocomplete="off">
+                    placeholder="Enter your Email..." autocomplete="off" required>
             </div>
             <div class="mb-3 col-6">
                 <label for="" class="form-label">Password</label>
                 <input type="text" class="form-control" name="password" id="" value="<?php echo $data['password']; ?>"
-                    placeholder="Enter your Password..." autocomplete="off">
+                    placeholder="Enter your Password..." autocomplete="off" required>
             </div>
             <div class="mb-3">
                 <button type="submit" name="update" class="btn btn-primary w-100">Update</button>
