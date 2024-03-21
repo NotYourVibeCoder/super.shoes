@@ -61,23 +61,24 @@ if (isset ($_POST['logout'])) {
                         <button class="toggle-btn" type="button" onclick="register()">Sign Up</button>
                     </div>
                     <div class="social-icons">
-                        <i class="fa-brands fa-google   theme-bg text-light fs-4"></i>
+                        <img src="images/ghumi2.png" alt="GHUMI-GHUMI" width="180">
+                        <!-- <i class="fa-brands fa-google   theme-bg text-light fs-4"></i>
                         <i class="fa-brands fa-facebook theme-bg text-light fs-4"></i>
                         <i class="fa-brands fa-github   theme-bg text-light fs-4"></i>
                         <div class="d-flex justify-content-center align-items-center mt-2 text-secondary">
                             <hr class="w-25">
                             &nbsp;&nbsp;OR&nbsp;&nbsp;
                             <hr class="w-25">
-                        </div>
+                        </div> -->
                     </div>
                     <!-- Login Form -->
                     <form id="login" method="post" class="input-group">
                         <input type="text" class="input-field" name="login-email" placeholder="Enter Email Address...">
                         <input type="password" class="input-field" name="login-pwd" placeholder="Password">
                         <button type="submit" class="btn btn-theme w-100 rounded" name="login">Sign In</button>
-                        <a href="#" class="text-decoration-none">
+                        <!-- <a href="#" class="text-decoration-none">
                             Forget password?
-                        </a>
+                        </a> -->
                         <p class="mt-1">
                             Don&apos;t have an Account?&nbsp;<a class="text-decoration-none" style="cursor:pointer"
                                 onclick="register()">Register</a></p>
@@ -126,9 +127,9 @@ if (isset ($_POST['logout'])) {
                                             <a href="index.php" aria-current="page">Home</a>
                                         </li>
                                         <!-- Search -->
-                                        <li class="menu-item">
+                                        <!-- <li class="menu-item">
                                             <a href="search.php">Search</a>
-                                        </li>
+                                        </li> -->
                                         <!-- Search -->
                                         <!-- Services -->
                                         <li class="menu-item">

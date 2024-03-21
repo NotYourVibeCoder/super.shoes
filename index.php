@@ -15,106 +15,47 @@ $result_faqs = mysqli_query($con, $sql_faqs);
 
 <!-- modal and navbar END -->
 <subhead>
-    <!-- Form START-->
-    <form action=""
-        class="col-lg-4 position-lg-absolute relative z-1 py-3 px-2 bg-white ms-lg-5 mt-lg-5 mt-0 rounded shadow">
 
-        <div class="col-12 text-center py-2">
-            <img src="images/ghumi2.png" alt="GHUMI-GHUMI" width="150">
-            <p class="text-secondary">Vehicle Rental in India <img src="images/india.svg" width="20"
-                    class="position-relative" style="bottom: 2px;" alt="india-flag"> </p>
-        </div>
-        <div class="row">
-            <div class="col-6">
-                <label for="from-city"><strong>From</strong></label>
-                <select class="form-select col-12 mb-3" name="from-city" id="from-city" aria-label="Which City">
-                    <option selected>Which City</option>
-                    <option value="Vapi">Vapi</option>
-                    <option value="Silvassa">Silvassa</option>
-                    <option value="Bhilad">Bhilad</option>
-                </select>
-            </div>
-            <div class="col-6">
-                <label for="to-city"><strong>To</strong></label>
-                <select class="form-select col-12 mb-3" name="to-city" id="to-city" aria-label="You Want To Go">
-                    <option selected>You Want To Go</option>
-                    <option value="Surat">Surat</option>
-                    <option value="Umargam">Umargam</option>
-                    <option value="Daman">Daman</option>
-                </select>
-            </div>
-        </div>
-        <label for="pickup_date"><strong>Pick Up Date</strong></label>
-        <input type="date" name="pickup_date" id="pickup_date" class="col-6 form-control mb-3" />
-        <label for="return_date"><strong>Return Date</strong></label>
-        <input type="date" name="return_date" id="return_date" class="col-6 form-control mb-3" />
-
-        <button type="button" class="col-12 btn  btn-theme mt-2">
-            Search
-        </button>
-    </form>
-    <!-- Form END-->
-
-    <!-- carousel -->
-    <div id="carouselExampleRide" class="carousel slide d-none d-lg-block" data-bs-ride="carousel">
-
-        <!-- <div class="container"> -->
-        <div class="carousel-indicators mb-5 d-none d-lg-flex" style="margin-left: 45%">
-            <button type="button" data-bs-target="#carouselExampleRide" data-bs-slide-to="0" class="active"
+    <div id="carouselExampleCaptions" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="0" class="active"
                 aria-current="true" aria-label="Slide 1"></button>
-            <button type="button" data-bs-target="#carouselExampleRide" data-bs-slide-to="1"
+            <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="1"
                 aria-label="Slide 2"></button>
-            <button type="button" data-bs-target="#carouselExampleRide" data-bs-slide-to="2"
+            <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="2"
                 aria-label="Slide 3"></button>
         </div>
-
         <div class="carousel-inner">
-
-
-            <div class="col-4">
-
-            </div>
-            <div class="carousel-item active" data-bs-interval="1500">
+            <div class="carousel-item active">
                 <img src="images/ST_LT_BG_3_3.png" class="d-block w-100" />
-
-                <div class="col-12 carousel-caption mb-5 d-none d-lg-block">
-                    <img src="images/people-traveling.png" class="" style="width:35%;" />
-                    <!-- <div class="my-3">
-                            <button class="btn btn-outline-light fw-bolder text-uppercase px-5">View</button>
-                            <button class="btn btn-theme fw-bolder text-uppercase px-5">Book</button>
-                        </div> -->
+                <div class="carousel-caption d-md-block">
+                    <img src="images/people-traveling.png" class="" style="width:65%;" />
                 </div>
-
             </div>
-            <div class="carousel-item" data-bs-interval="2000">
+            <div class="carousel-item">
                 <img src="images/ST_LT_BG_1_1.png" class="d-block w-100" />
-                <div class="col-12 carousel-caption mb-5 d-none d-lg-block">
-                    <div>
-                        <img src="images/ST_Desktop_1_FG.png" class="" style="width:35%;" />
-                        <!-- <div class="my-3">
-                                <button class="btn btn-outline-light fw-bolder text-uppercase px-5">View</button>
-                                <button class="btn btn-theme fw-bolder text-uppercase px-5">Book</button>
-                            </div> -->
-                    </div>
+                <div class="carousel-caption d-md-block">
+                    <img src="images/ST_Desktop_1_FG.png" class="" style="width:65%;" />
                 </div>
             </div>
-            <div class="carousel-item" data-bs-interval="2000">
+            <div class="carousel-item">
                 <img src="images/ST_LT_BG_2_2.png" class="d-block w-100" />
-                <div class="col-12 carousel-caption mb-5 d-none d-lg-block">
-                    <div>
-                        <img src="images/cycle.png" class="" style="width:35%;" />
-                        <!-- <div class="my-3">
-                                <button class="btn btn-outline-light fw-bolder text-uppercase px-5">View</button>
-                                <button class="btn btn-theme fw-bolder text-uppercase px-5">Book</button>
-                            </div> -->
-                    </div>
+                <div class="carousel-caption d-md-block">
+                    <img src="images/cycle.png" class="" style="width:60%;" />
                 </div>
             </div>
         </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleCaptions"
+            data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleCaptions"
+            data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+        </button>
     </div>
-    <!--carousel  -->
-
-
 </subhead>
 
 <main>
@@ -195,8 +136,8 @@ $result_faqs = mysqli_query($con, $sql_faqs);
                     <!-- card-4 -->
                 </div>
             </div>
-            <div class="swiper-button-next swiper-navBtn"></div>
-            <div class="swiper-button-prev swiper-navBtn"></div>
+            <div class="swiper-button-next swiper-navBtn d-none d-lg-block"></div>
+            <div class="swiper-button-prev swiper-navBtn d-none d-lg-block"></div>
         </section>
         <!-- Featured END-->
 
@@ -267,8 +208,8 @@ $result_faqs = mysqli_query($con, $sql_faqs);
                     <!--card-4  -->
                 </div>
             </div>
-            <div class="swiper-button-next swiper-navBtn"></div>
-            <div class="swiper-button-prev swiper-navBtn"></div>
+            <div class="swiper-button-next swiper-navBtn d-none d-lg-block"></div>
+            <div class="swiper-button-prev swiper-navBtn d-none d-lg-block"></div>
         </section>
 
         <!--Offers END-->
@@ -400,7 +341,7 @@ $result_faqs = mysqli_query($con, $sql_faqs);
     <div class="pq-subscribe align-items-center">
         <div class="container">
             <div class="row">
-                <div class="col-xl-5 col-lg-4 col-md-4 col-sm-4">
+                <div class="col-lg-4 col-sm-12">
                     <div class="pq-subscribe-location align-items-center text-center">
                         <a href="contact-us.php">
                             <h4 class="pq-subscribe-title">Find Our near Branches</h4>
@@ -408,17 +349,17 @@ $result_faqs = mysqli_query($con, $sql_faqs);
                         <i class="fas fa-globe-americas"></i>
                     </div>
                 </div>
-                <div class="col-xl-2 col-lg-4 col-md-4 col-sm-4 center">
+                <div class="col-lg-4 col-sm-12 center">
                     <div class="pq-subscribe-contact">
                         <div>
                             <span>Call US On</span>
-                            <a href="tel:+91-0000000000">
-                                <span>+91000-000-0000</span>
+                            <a href="tel:+91-9510549799">
+                                <span>+91 95105 49799</span>
                             </a>
                         </div>
                     </div>
                 </div>
-                <div class="col-xl-5 col-lg-4 col-md-4 col-sm-4">
+                <div class="col-lg-4 col-sm-12">
                     <div class="pq-subscribe-time align-items-center">
                         <i class="far fa-clock"></i>
                         <a href="contact-us.php">
