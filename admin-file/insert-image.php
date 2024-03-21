@@ -90,15 +90,11 @@ if (isset ($_POST['add'])) {
     $vehicle_name = mysqli_real_escape_string($con, $_POST['vehicle_name']);
     $wheeler = mysqli_real_escape_string($con, $_POST['wheeler']);
 
-    // Check if a new image is uploaded
-    if (isset ($_FILES['vehicle_image']) && $_FILES['vehicle_image']['error'] === UPLOAD_ERR_OK) {
-        $img_loc = $_FILES['vehicle_image']['tmp_name'];
-        $img_name = mysqli_real_escape_string($con, $_FILES['vehicle_image']['name']);
-        move_uploaded_file($img_loc, '../images/' . $img_name);
-        $vehicle_image = $img_name;
-    } else {
-        $vehicle_image = $current_vehicle_image; // Use current image if no new image is uploaded
-    }
+    // Image Proces
+    $img_loc = $_FILES['vehicle_image']['tmp_name'];
+    $img_name = mysqli_real_escape_string($con, $_FILES['vehicle_image']['name']);
+    move_uploaded_file($img_loc, '../images/' . $img_name);
+    $vehicle_image = $img_name;
 
     // Add Image to gallery
     $sql_gallery = "INSERT INTO `gallery` (`name`, `image`, `wheeler`) VALUES ('$vehicle_name', '$vehicle_image', '$wheeler');";

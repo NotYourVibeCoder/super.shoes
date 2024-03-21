@@ -106,7 +106,7 @@
             <li class="nav-item">
                 <a class="nav-link" href="about.php">
                     <i class="fas fa-fw fa-building"></i>
-                    <span>About Us</span></a>
+                    <span>About</span></a>
             </li>
 
             <!-- Nav Item - FAQs -->

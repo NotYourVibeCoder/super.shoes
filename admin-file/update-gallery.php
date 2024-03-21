@@ -113,7 +113,7 @@ if (isset ($_POST['update'])) {
     $current_vehicle_image = '';
 
     // Retrieve current image from the database
-    $sql_current = "SELECT image FROM gallery WHERE id='$updateId'";
+    $sql_current = "SELECT `image` FROM `gallery` WHERE `id`='$updateId'";
     $result_current = mysqli_query($con, $sql_current);
     if ($result_current && mysqli_num_rows($result_current) > 0) {
         $row = mysqli_fetch_assoc($result_current);
