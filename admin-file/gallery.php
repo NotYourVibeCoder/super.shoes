@@ -25,14 +25,28 @@ $sql = "SELECT * FROM `gallery`";
 $result = mysqli_query($con, $sql);
 ?>
 
+
+
 <!-- Begin Data Content -->
 <div class="container-fluid mt-2">
+
+
     <!-- Page Heading -->
-    <h1 class="h3 mb-4 text-gray-800">Wishlist Page</h1>
+    <h1 class="h3 mb-4 text-gray-800">Vehicle Page</h1>
+
+    <div class="d-flex justify-content-end mb-4">
+        <!-- Button - Insert a New Image-->
+        <div class="">
+            <a href="insert-image.php" class="btn btn-primary ">
+                <span class="text-gray-300 fw-bolder"><i class="fas fa-image"></i> Add a Image</span>
+            </a>
+        </div>
+    </div>
+
     <!-- Data of Vehicle -->
     <div class="card shadow mb-4">
         <div class="card-header py-3">
-            <h6 class="m-0 font-weight-bold text-primary">Data of Wishlist</h6>
+            <h6 class="m-0 font-weight-bold text-primary">Gallery Images</h6>
         </div>
         <?php
         if ($result) {

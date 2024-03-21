@@ -36,7 +36,7 @@ $sr = 0;
         <!-- Button - Insert a New Vehicle-->
         <div class="">
             <a href="insert-vehicle.php" class="btn btn-primary ">
-                <span class="text-gray-300 fw-bolder"><i class="fas fa-car"></i> Insert</span>
+                <span class="text-gray-300 fw-bolder"><i class="fas fa-car"></i> Add a Vehicle</span>
             </a>
         </div>
     </div>

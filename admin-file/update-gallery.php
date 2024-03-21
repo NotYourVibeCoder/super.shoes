@@ -133,8 +133,8 @@ if (isset ($_POST['update'])) {
     }
 
     // Update gallery data
-    $sql_user = "UPDATE `gallery` SET `name`='$vehicle_name', `image`='$vehicle_image', `wheeler`='$wheeler' WHERE `id`='$updateId'";
-    $result_gallery = mysqli_query($con, $sql_user);
+    $sql_gallery = "UPDATE `gallery` SET `name`='$vehicle_name', `image`='$vehicle_image', `wheeler`='$wheeler' WHERE `id`='$updateId'";
+    $result_gallery = mysqli_query($con, $sql_gallery);
 
     if ($result_gallery) {
         header('location:gallery.php'); // Redirect on success
