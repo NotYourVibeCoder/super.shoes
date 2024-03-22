@@ -4,12 +4,12 @@ session_start();
 
 ob_start(); // Start output buffering
 
-$user_id = $_SESSION['user_id'];
+// $user_id = $_SESSION['user_id'];
 
-if (!isset ($_SESSION['user_id'])) {
-    header('location:index.php');
-    ob_end_flush(); // Send the buffered output to the client
-}
+// if (!isset ($_SESSION['user_id'])) {
+//     header('location:index.php');
+//     ob_end_flush(); // Send the buffered output to the client
+// }
 
 
 $vehicle_id = $_GET['vehicle_id'];

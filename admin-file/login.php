@@ -1,7 +1,7 @@
 <?php
 include '../connect.php';
 session_start();
-if (isset($_POST['login'])) {
+if (isset ($_POST['login'])) {
 
     $filter_email = filter_var($_POST['email'], FILTER_SANITIZE_STRING);
     $email = mysqli_real_escape_string($con, $filter_email);
@@ -9,7 +9,7 @@ if (isset($_POST['login'])) {
     $filter_password = filter_var($_POST['password'], FILTER_SANITIZE_STRING);
     $password = mysqli_real_escape_string($con, $filter_password);
 
-    $select_user = mysqli_query($con, "SELECT * FROM `user` WHERE `email`='$email'") or die("query failed");
+    $select_user = mysqli_query($con, "SELECT * FROM `user` WHERE `email`='$email'") or die ("query failed");
 
     if (mysqli_num_rows($select_user) > 0) {
         $row = mysqli_fetch_assoc($select_user);
@@ -57,55 +57,57 @@ if (isset($_POST['login'])) {
         <!-- Outer Row -->
         <div class="row justify-content-center">
 
-            <div class="col-xl-10 col-lg-12 col-md-9">
-                <div class="card o-hidden border-0 shadow-lg my-5">
-                    <div class="card-body p-0">
-                        <!-- Nested Row within Card Body -->
-                        <div class="row">
-                            <div class="col-lg-6 d-none d-lg-block bg-login-image"></div>
-                            <div class="col-lg-6">
-                                <div class="p-5">
-                                    <div class="text-center">
-                                        <h1 class="h4 text-gray-900 mb-4">Welcome Back!</h1>
-                                    </div>
-                                    <form class="user" method="post">
-                                        <?php
-                                        if (isset($message)) {
-                                            foreach ($message as $message) {
-                                                echo '
+            <!-- <div class="col-xl-10 col-lg-12 col-md-9"> -->
+            <!-- <div class="col-xl-10 col-lg-12 col-md-9"> -->
+            <div class="card w-50 o-hidden border-0 shadow-lg my-5">
+                <div class="card-body p-0">
+                    <!-- Nested Row within Card Body -->
+                    <div class="row">
+                        <!-- <div class="col-lg-6 d-none d-lg-block bg-login-image"></div> -->
+                        <div class="col-lg-12">
+                            <div class="p-5">
+                                <div class="text-center">
+                                    <h1 class="h4 text-gray-900">Welcome Back!</h1>
+                                    <p class="text-secondary mb-4">Login yourself to manage your site.</p>
+                                </div>
+                                <form class="user" method="post">
+                                    <?php
+                                    if (isset ($message)) {
+                                        foreach ($message as $message) {
+                                            echo '
                                                             <div class="message text-danger">
                                                                 <span>' . $message . '</span>
                                                                 <i class="bi bi-x-circle" onclick="this.parentElement.remove()"></i>
                                                             </div>
                                                             ';
-                                            }
                                         }
-                                        ?>
-                                        <div class="form-group">
-                                            <input type="email" class="form-control form-control-user" name="email"
-                                                placeholder="Enter Email Address...">
+                                    }
+                                    ?>
+                                    <div class="form-group">
+                                        <input type="email" class="form-control form-control-user" name="email"
+                                            placeholder="Enter Email Address...">
+                                    </div>
+                                    <div class="form-group">
+                                        <input type="password" name="password" class="form-control form-control-user"
+                                            placeholder="Password">
+                                    </div>
+                                    <!-- <div class="form-group">
+                                        <div class="custom-control custom-checkbox small">
+                                            <input type="checkbox" class="custom-control-input" id="customCheck">
+                                            <label class="custom-control-label" for="customCheck">Remember
+                                                Me</label>
                                         </div>
-                                        <div class="form-group">
-                                            <input type="password" name="password"
-                                                class="form-control form-control-user" placeholder="Password">
-                                        </div>
-                                        <div class="form-group">
-                                            <div class="custom-control custom-checkbox small">
-                                                <input type="checkbox" class="custom-control-input" id="customCheck">
-                                                <label class="custom-control-label" for="customCheck">Remember
-                                                    Me</label>
-                                            </div>
-                                        </div>
-                                        <input type="submit" name="login" class="btn btn-primary btn-user btn-block"
-                                            value="Login">
-                                    </form>
-                                </div>
+                                    </div> -->
+                                    <input type="submit" name="login" class="btn btn-primary btn-user btn-block"
+                                        value="Login">
+                                </form>
                             </div>
                         </div>
                     </div>
                 </div>
-
             </div>
+
+            <!-- </div> -->
 
         </div>
 
