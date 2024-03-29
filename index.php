@@ -29,7 +29,7 @@ $result_faqs = mysqli_query($con, $sql_faqs);
             <div class="carousel-item active">
                 <img src="images/ST_LT_BG_3_3.png" class="d-block w-100" />
                 <div class="carousel-caption d-md-block">
-                    <img src="images/people-traveling.png" class="" style="width:65%;" />
+                    <img src="images/people-traveling-quotes.png" class="" style="width:100%;" />
                 </div>
             </div>
             <div class="carousel-item">
@@ -41,7 +41,7 @@ $result_faqs = mysqli_query($con, $sql_faqs);
             <div class="carousel-item">
                 <img src="images/ST_LT_BG_2_2.png" class="d-block w-100" />
                 <div class="carousel-caption d-md-block">
-                    <img src="images/cycle.png" class="" style="width:60%;" />
+                    <img src="images/cycle-quotes.png" class="" style="width:100%;" />
                 </div>
             </div>
         </div>
@@ -64,81 +64,99 @@ $result_faqs = mysqli_query($con, $sql_faqs);
     <div class="container-lg mb-5">
         <h3 class="mt-5 section-title">Featured</h3>
         <section class="slide-container swiper">
-            <div class="slide-content   slide-content-md">
+            <div class="slide-content slide-content-md">
                 <div class="card-wrapper swiper-wrapper">
 
                     <!-- card-1 -->
-                    <!-- data-swiper-autoplay is given for specific card speed perform -->
                     <div class="card-slide swiper-slide shadow" data-swiper-autoplay="100" style="width:380px;">
                         <div class="row align-items-center">
                             <img class="col-6" src="images/car-rent-removebg-preview.png" />
                             <div class="col-6 pt-2">
-                                <p class="h4 fw-bolder text-uppercase">Rent From Anywhere</p>
+                                <p class="h4 fw-bolder text-uppercase">Easy Booking Process</p>
                                 <p class="text-secondary">
-                                    incidunt adipisci tempore maiores fuga nobis, impedit
-                                    quisquam repellat cumque culpa autem. Earum corporis in a
-                                    temporibus?
+                                    With our user-friendly platform, booking your dream vehicle is a breeze. Simply
+                                    choose your dates, select a car, and you're ready to go!
                                 </p>
                             </div>
                         </div>
                     </div>
 
-                    <!-- card-1 -->
                     <!-- card-2 -->
-
                     <div class="card-slide swiper-slide shadow" style="width:380px;">
                         <div class="row align-items-center">
                             <img class="col-6" src="images/car-wash-removebg-preview.png" />
                             <div class="col-6 pt-2">
-                                <p class="h4 fw-bolder text-uppercase">Rent From Anywhere</p>
+                                <p class="h4 fw-bolder text-uppercase">Washed Vehicles Only</p>
                                 <p class="text-secondary">
-                                    incidunt adipisci tempore maiores fuga nobis, impedit
-                                    quisquam repellat cumque culpa autem. Earum corporis in a
-                                    temporibus?
+                                    Say goodbye to dirty cars and hello to convenience! We give wash to every vehicle
+                                    after each service done by our customer.
                                 </p>
                             </div>
                         </div>
                     </div>
 
-                    <!-- card-2 -->
                     <!-- card-3 -->
-
-                    <div class="card-slide swiper-slide shadow " style="width:380px;">
+                    <div class="card-slide swiper-slide shadow" style="width:380px;">
                         <div class="row align-items-center">
-                            <img class="col-6" src="images/stand-boy-with-car-removebg-preview.png" />
+                            <img class="col-6" src="images/trusted-by-thousands.png" />
                             <div class="col-6 pt-2">
-                                <p class="h4 fw-bolder text-uppercase">Rent From Anywhere</p>
+                                <p class="h4 fw-bolder text-uppercase">Trusted by Thousands</p>
                                 <p class="text-secondary">
-                                    incidunt adipisci tempore maiores fuga nobis, impedit
-                                    quisquam repellat cumque culpa autem. Earum corporis in a
-                                    temporibus?
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- card-3 -->
-                    <!-- card-4 -->
-
-                    <div class="card-slide swiper-slide shadow " style="width:380px;">
-                        <div class="row align-items-center">
-                            <img class="col-6" src="images/stand-boy-with-car-removebg-preview.png" />
-                            <div class="col-6 pt-2">
-                                <p class="h4 fw-bolder text-uppercase">Rent From Anywhere</p>
-                                <p class="text-secondary">
-                                    incidunt adipisci tempore maiores fuga nobis, impedit
-                                    quisquam repellat cumque culpa autem. Earum corporis in a
-                                    temporibus?
+                                    Join the ranks of satisfied customers who trust us for their vehicle rental needs.
+                                    Our commitment to excellence ensures the experience everytime.
                                 </p>
                             </div>
                         </div>
                     </div>
 
                     <!-- card-4 -->
+                    <div class="card-slide swiper-slide shadow" style="width:380px;">
+                        <div class="row align-items-center">
+                            <img class="col-6" src="images/24_seven.png" />
+                            <div class="col-6 pt-2">
+                                <p class="h4 fw-bolder text-uppercase">24/7 Customer Support</p>
+                                <p class="text-secondary">
+                                    Our dedicated customer support team is available around the clock to assist you
+                                    with any inquiries or concerns.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- card-5 -->
+                    <div class="card-slide swiper-slide shadow" style="width:380px;">
+                        <div class="row align-items-center">
+                            <img class="col-6" src="images/convenient_locations.png" />
+                            <div class="col-6 pt-2">
+                                <p class="h4 fw-bolder text-uppercase">Convenient Locations</p>
+                                <p class="text-secondary">
+                                    With multiple pick-up and drop-off locations nationwide, renting a vehicle with
+                                    us is convenient no matter where your journey takes you.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- card-6 -->
+                    <div class="card-slide swiper-slide shadow" style="width:380px;">
+                        <div class="row align-items-center">
+                            <img class="col-6" src="images/safety_first.png" />
+                            <div class="col-6 pt-2">
+                                <p class="h4 fw-bolder text-uppercase">Safety First is Priority</p>
+                                <p class="text-secondary">
+                                    We prioritize your safety by regularly maintaining and inspecting our fleet to
+                                    ensure each vehicle meets the highest standards of reliability and security.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
                 </div>
             </div>
             <div class="swiper-button-next swiper-navBtn d-none d-lg-block"></div>
             <div class="swiper-button-prev swiper-navBtn d-none d-lg-block"></div>
         </section>
+
         <!-- Featured END-->
 
         <!-- Offers START-->
@@ -149,13 +167,12 @@ $result_faqs = mysqli_query($con, $sql_faqs);
                     <!--card-1  -->
                     <div class="card-slide swiper-slide shadow" style="width:380px;">
                         <div class="row align-items-center">
-                            <img class="col-6" src="images/50-percent-off-removebg-preview.png" />
+                            <img class="col-6" src="images/50_percent_offer.jpg" />
                             <div class="col-6 pt-2">
-                                <p class="h4 fw-bolder text-uppercase">Rent From Anywhere</p>
+                                <p class="h4 fw-bolder text-uppercase">50% Less to Pay</p>
                                 <p class="text-secondary">
-                                    incidunt adipisci tempore maiores fuga nobis, impedit
-                                    quisquam repellat cumque culpa autem. Earum corporis in a
-                                    temporibus?
+                                    Enjoy exclusive discounts with our special offer for only first time! Rent a vehicle
+                                    today and get 50% Off on your total rental cost.
                                 </p>
                             </div>
                         </div>
@@ -164,13 +181,12 @@ $result_faqs = mysqli_query($con, $sql_faqs);
                     <!--card-2  -->
                     <div class="card-slide swiper-slide shadow" style="width:380px;">
                         <div class="row align-items-center">
-                            <img class="col-6" src="images/50-percent-off-removebg-preview.png" />
+                            <img class="col-6" src="images/30_percent_offer_resize.png" />
                             <div class="col-6 pt-2">
-                                <p class="h4 fw-bolder text-uppercase">Rent From Anywhere</p>
+                                <p class="h4 fw-bolder text-uppercase">30% Off on Referral</p>
                                 <p class="text-secondary">
-                                    incidunt adipisci tempore maiores fuga nobis, impedit
-                                    quisquam repellat cumque culpa autem. Earum corporis in a
-                                    temporibus?
+                                    If you are referral person you will get upto 30% Off on luxury vehicles. And 30
+                                    percent four wheeler service for 3 times.
                                 </p>
                             </div>
                         </div>
@@ -179,13 +195,12 @@ $result_faqs = mysqli_query($con, $sql_faqs);
                     <!--card-3  -->
                     <div class="card-slide swiper-slide shadow" style="width:380px;">
                         <div class="row align-items-center">
-                            <img class="col-6" src="images/50-percent-off-removebg-preview.png" />
+                            <img class="col-6" src="images/20_percent_offer.png" />
                             <div class="col-6 pt-2">
-                                <p class="h4 fw-bolder text-uppercase">Rent From Anywhere</p>
+                                <p class="h4 fw-bolder text-uppercase">20% Off your liked ones</p>
                                 <p class="text-secondary">
-                                    incidunt adipisci tempore maiores fuga nobis, impedit
-                                    quisquam repellat cumque culpa autem. Earum corporis in a
-                                    temporibus?
+                                    You get 20% Off on your favourite vehicles that you wish to rent on your trip or
+                                    special day and book it.
                                 </p>
                             </div>
                         </div>
@@ -194,14 +209,12 @@ $result_faqs = mysqli_query($con, $sql_faqs);
                     <!--card-4  -->
                     <div class="card-slide swiper-slide shadow" style="width:380px;">
                         <div class="row align-items-center">
-                            <img class="col-6" src="images/50-percent-off-removebg-preview.png" />
+                            <img class="col-6" src="images/10_percent_offer_resize.png" />
                             <div class="col-6 pt-2">
-                                <p class="h4 fw-bolder text-uppercase">Rent From Anywhere</p>
+                                <p class="h4 fw-bolder text-uppercase">10% Off on Every Booking</p>
                                 <p class="text-secondary">
-                                    incidunt adipisci tempore maiores fuga nobis, impedit
-                                    quisquam repellat cumque culpa autem. Earum corporis in a
-                                    temporibus?
-                                </p>
+                                    If you register yourself right now on our platform then book your every renting with
+                                    10% Off it will be our secret. </p>
                             </div>
                         </div>
                     </div>
@@ -220,13 +233,12 @@ $result_faqs = mysqli_query($con, $sql_faqs);
             <div class="col-lg-4 col-md-12">
                 <div class="card bg-white p-2 my-2 shadow" style="border:0;">
                     <div class="row align-items-center">
-                        <img class="col-6" src="images/luxury2.jpeg" />
+                        <img class="col-6" src="images/scooters.png" />
                         <div class="col-6 pt-2">
-                            <p class="h4 fw-bolder text-uppercase">Luxury</p>
+                            <p class="h4 fw-bolder text-uppercase">Two Wheeler</p>
                             <p class="text-secondary">
-                                incidunt adipisci tempore maiores fuga nobis, impedit
-                                quisquam repellat cumque culpa autem. Earum corporis in a
-                                temporibus?
+                                Our Services are for you as scooty and bikes with every category of charging and fuel
+                                ones. We know what you want that is our goal.
                             </p>
                         </div>
                     </div>
@@ -235,13 +247,12 @@ $result_faqs = mysqli_query($con, $sql_faqs);
             <div class="col-lg-4 col-md-12 rounded">
                 <div class="card bg-white p-2 my-2 shadow" style="border:0;">
                     <div class="row align-items-center">
-                        <img class="col-6" src="images/scooty.png" />
+                        <img class="col-6" src="images/Rent-A-Car.png" />
                         <div class="col-6 pt-2">
-                            <p class="h4 fw-bolder text-uppercase">Pavilionz</p>
+                            <p class="h4 fw-bolder text-uppercase">Four Wheeler</p>
                             <p class="text-secondary">
-                                incidunt adipisci tempore maiores fguga nobis, impedit
-                                quisquam repellat cumque culpa autem. Earum corporis in a
-                                temporibus?
+                                Also provide you with traveller, cars and other type of vehicle to carry on your
+                                exploration or specail occasion.
                             </p>
                         </div>
                     </div>
@@ -250,14 +261,12 @@ $result_faqs = mysqli_query($con, $sql_faqs);
             <div class="col-lg-4 col-md-12">
                 <div class="card bg-white p-2 my-2 shadow" style="border:0;">
                     <div class="row align-items-center">
-                        <img class="col-6" src="images/ridera.jpg" />
+                        <img class="col-6" src="images/Mercedes_Benz_nobg.png" />
                         <div class="col-6 pt-2">
-                            <p class="h4 fw-bolder text-uppercase">Riders</p>
+                            <p class="h4 fw-bolder text-uppercase">Luxuries</p>
                             <p class="text-secondary">
-                                incidunt adipisci tempore maiores fuga nobis, impedit
-                                quisquam repellat cumque culpa autem. Earum corporis in a
-                                temporibus?
-                            </p>
+                                Luxury vehicles like mercedes to lamborghini in range of places where it can be driven
+                                properly withour any concern we provide best gurlz or boiz. </p>
                         </div>
                     </div>
                 </div>
@@ -313,8 +322,8 @@ $result_faqs = mysqli_query($con, $sql_faqs);
         <!-- faqs END -->
 
         <div class="text-center d-flex align-items-center mb-5 justify-content-center">
-            <p class="text-secondary px-2">Can't find your answers? <a href="faqs.php"
-                    class="text-decoration-none theme-color"> Checkout Our FAQs</a> page.</p>
+            <p class="text-secondary px-2">Can't find your answers? Go to <a href="faqs.php"
+                    class="text-decoration-none theme-color">FAQs</a> page.</p>
 
         </div>
     </div>
@@ -502,10 +511,7 @@ $result_faqs = mysqli_query($con, $sql_faqs);
 <!-- custom js -->
 <script src="custom/every-pg-custom.js"></script>
 
-<script>
-    /*==================================================
-          [ Swiper JS slider ]
-          ==================================================*/
+<script>     /*==================================================           [ Swiper JS slider ]           ==================================================*/
     var swiper = new Swiper(".slide-content", {
         slidesPerView: 3,
         spaceBetween: 25,
