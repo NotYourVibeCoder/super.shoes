@@ -225,7 +225,7 @@ $rating = $data_vehicle_details['rating'];
                 </div>
                 <?php
 
-                if (isset ($_POST['calculate'])) {
+                if (isset($_POST['calculate'])) {
                     $pickup_location = $_POST['pickup_location'];
                     $pickup_date = $_POST['pickup_date'];
                     $return_date = $_POST['return_date'];
@@ -238,10 +238,10 @@ $rating = $data_vehicle_details['rating'];
                 
                     $e = floatval($rent);
                     $price = $days * $e; // calculate the price
-                    echo "It will cost you: ₹ " . $price;
+                    echo '<h3 class="fw-bolder">It will cost you: <span class="theme-color">INR' . $price . '</span></h3>';
                 }
-                if (isset ($_POST['pay'])) {
-                    if (isset ($_SESSION['user_id'])) {
+                if (isset($_POST['pay'])) {
+                    if (isset($_SESSION['user_id'])) {
                         $user_id = $_SESSION['user_id'];
                         $pickup_location = $_POST['pickup_location'];
                         $pickup_date = $_POST['pickup_date'];
@@ -366,14 +366,14 @@ $rating = $data_vehicle_details['rating'];
 </body>
 <?php
 // Check if the wishlist button was clicked
-if (isset ($_POST["wishlist"])) {
+if (isset($_POST["wishlist"])) {
     $user_id = $_SESSION['user_id'];
     // Check if the vehicle is already in the wishlist
     $sql_check = "SELECT * FROM wishlist WHERE user_id='$user_id' AND vehicle_id='$vehicle_id'";
     $result_check = mysqli_query($con, $sql_check);
 
     // If the vehicle is not in the wishlist, add it
-    if (isset ($_SESSION['user_id'])) {
+    if (isset($_SESSION['user_id'])) {
         if (mysqli_num_rows($result_check) == 0) {
             $sql_wishlist = "INSERT INTO wishlist (`user_id`,`vehicle_id`) VALUES('$user_id','$vehicle_id')";
             $result_wishlist = mysqli_query($con, $sql_wishlist);
@@ -396,6 +396,11 @@ if (isset ($_POST["wishlist"])) {
 
 <script>
 
+    // Set the minimum date to today for both pickup and return date inputs
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('pickup_date').setAttribute('min', today);
+    document.getElementById('return_date').setAttribute('min', today);
+    event.preventDefault()
     // $(document).ready(function () {
     //     $(".filter-button").click(function () {
     //         var value = $(this).attr('data-filter')

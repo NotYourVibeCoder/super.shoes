@@ -73,7 +73,7 @@ include 'header.php';
                                 </p>
                                 <div class="d-flex justify-content-end">
                                     <p class="text-secondary fw-bolder">INR
-                                        <?php echo $rent; ?>
+                                        <?php echo $rent; ?>/ per day
                                     </p>
                                 </div>
 
