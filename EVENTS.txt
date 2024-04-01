@@ -1,0 +1,22 @@
+To schedule the event i have to enable the event_scheduler for  booking column of vehicle table to change status 
+after return date of a booking 
+
+SHOW VARIABLES LIKE 'event_scheduler';
+SET GLOBAL event_scheduler = ON;
+
+
+SQL TERMINAL EXCUTE BELOW CODE TO SCHEDULE A EVENT TO MAKE THE WORK OF BOOKED FIELD IN VEHICLE TO CHANGE AFTER THE RETURN DATE PASSED:
+
+DELIMITER $$
+
+CREATE EVENT IF NOT EXISTS reset_vehicle_booking_status
+ON SCHEDULE EVERY 1 DAY
+DO
+BEGIN
+    UPDATE vehicle v
+    JOIN booking b ON v.id = b.vehicle_id
+    SET v.booked = 0
+    WHERE b.return_date < CURRENT_DATE AND v.booked = 1;
+END $$
+
+DELIMITER ;
