@@ -60,7 +60,7 @@ include 'header.php';
                     <!-- <div class="card-body theme-bg" style="border-top-right-radius: 12px;
                 border-top-left-radius: 12px;">
             </div> -->
-                    <img src="images/scooty.png" class="card-img-top" alt="...">
+                    <img src="images/herohonda.jpeg" class="card-img-top" alt="...">
                     <div class="card-body">
                         <h5 class="card-title fw-bold">Two Wheeler</h5>
                         <p class="card-text">Get range of two wheeler vehicles in our services because we provide
