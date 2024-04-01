@@ -46,8 +46,8 @@ include 'header.php';
 
                     <div class="card-body">
                         <h5 class="card-title fw-bold">Four Wheeler</h5>
-                        <p class="card-text">Some quick example text to build on the card title and make up the bulk of
-                            the card's content.</p>
+                        <p class="card-text">Get range of four wheeler vehicles in our services because we provide
+                            diverse range of four wheeler that you will love it.</p>
                     </div>
                     <a href="four-wheeler.php" class="btn btn-theme"
                         style="border-top-left-radius:0;border-top-right-radius:0;">Check
@@ -62,11 +62,9 @@ include 'header.php';
             </div> -->
                     <img src="images/scooty.png" class="card-img-top" alt="...">
                     <div class="card-body">
-                        <h5 class="card-title  fw-bold">Two Wheeler</h5>
-                        <p class="card-text">Some quick example text to build on the card title and make up the bulk
-                            of
-                            the
-                            card's content.</p>
+                        <h5 class="card-title fw-bold">Two Wheeler</h5>
+                        <p class="card-text">Get range of two wheeler vehicles in our services because we provide
+                            diverse range of two wheeler that you will love it.</p>
                     </div>
                     <a href="two-wheeler.php" class="btn btn-theme"
                         style="border-top-left-radius:0; border-top-right-radius:0;">Check
