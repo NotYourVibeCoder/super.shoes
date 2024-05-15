@@ -5,12 +5,12 @@ session_start();
 
 $admin_id = $_SESSION['admin_id'];
 
-if (!isset ($admin_id)) {
+if (!isset($admin_id)) {
     header('location:login.php');
     ob_end_flush(); // Send the buffered output to the client
 }
 
-if (isset ($_POST['logout'])) {
+if (isset($_POST['logout'])) {
     session_destroy();
     header('location:login.php');
     ob_end_flush(); // Send the buffered output to the client
@@ -41,71 +41,6 @@ while ($row = mysqli_fetch_assoc($result)) {
 // echo $vehicle_id;
 // die();
 
-if (isset ($_POST['submit'])) {
-
-    $company_name = $_POST['company_name'];
-    $vehicle_name = $_POST['vehicle_name'];
-    $model_name = $_POST['model_name'];
-    $wheeler = $_POST['wheeler'];
-    // print_r($class);
-    $ac_type = $_POST['ac_type'];
-    $seater = $_POST['seater'];
-    $gear_type = $_POST['gear_type'];
-    $luggage_capacity = $_POST['luggage_capacity'];
-    $avail_from = $_POST['avail_from'];
-    $avail_to = $_POST['avail_to'];
-    $rent = $_POST['rent'];
-
-    /*++++++++++++++++++++++++++++++++++ 
-    Multiple Image START
-    ++++++++++++++++++++++++++++++++++++*/
-    $image_names = '';
-    foreach ($_FILES['vehicle_image']['name'] as $key => $value) {
-        if ($_FILES['vehicle_image']['type'][$key] === 'image/pdf') {
-            break;
-        }
-        move_uploaded_file($_FILES['vehicle_image']['tmp_name'][$key], "../upload-file/" . $value);
-        $image_names .= $value . ',';
-    }
-
-    // Remove the last comma from the image names list
-    $image_names = rtrim($image_names, ',');
-
-    // Insert vehicle information and image names into vehicle table
-    $sql = "insert into `vehicle`(id,company,name,model,wheeler,ac_type,seater,gear_type,luggage_capacity,avail_from,avail_to,rent,image) 
-       values('$vehicle_id','$company_name','$vehicle_name','$model_name','$wheeler','$ac_type','$seater','$gear_type','$luggage_capacity','$avail_from','$avail_to','$rent', '$image_names')";
-    $result = mysqli_query($con, $sql);
-
-    /*++++++++++++++++++++++++++++++++++ 
-    Multiple Image END
-    ++++++++++++++++++++++++++++++++++++*/
-    /* +++++++++++++++++++++++++++++
-    Vehicle Overview END
-    +++++++++++++++++++++++++++++++*/
-
-
-    /* +++++++++++++++++++++++++++++
-    Vehicle Details START
-    +++++++++++++++++++++++++++++++*/
-    $description = $_POST['description'];
-    $mileage = $_POST['mileage'];
-    $fuel = $_POST['fuel'];
-    $internal_feature = implode(',', $_POST['internal_feature']);
-    $external_feature = implode(',', $_POST['external_feature']);
-    $rating = $_POST['rating'];
-
-
-    $sql = "insert into `vehicle_details`(description,mileage,fuel,internal_feature,external_feature,rating,vehicle_id)
-    values('$description','$mileage','$fuel','$internal_feature','$external_feature','$rating','$vehicle_id')";
-    $result = mysqli_query($con, $sql);
-
-    header('location:vehicle.php');
-    ob_end_flush(); // Send the buffered output to the client
-
-    /* +++++++++++++++++++++++++++++
-    Vehicle Details END
-    +++++++++++++++++++++++++++++++*/
-}
 ?>
 <!-- Begin Page Content -->
 <div class="container-fluid">
@@ -334,5 +269,65 @@ if (isset ($_POST['submit'])) {
 </script>
 
 <?php
+
+if (isset($_POST['submit'])) {
+    $company_name = $_POST['company_name'];
+    $vehicle_name = $_POST['vehicle_name'];
+    $model_name = $_POST['model_name'];
+    $wheeler = $_POST['wheeler'];
+    $ac_type = $_POST['ac_type'];
+    $seater = $_POST['seater'];
+    $gear_type = $_POST['gear_type'];
+    $luggage_capacity = $_POST['luggage_capacity'];
+    $avail_from = $_POST['avail_from'];
+    $avail_to = $_POST['avail_to'];
+    $rent = $_POST['rent'];
+    
+    $description = $_POST['description'];
+    $mileage = $_POST['mileage'];
+    $fuel = $_POST['fuel'];
+    $internal_feature = implode(',', $_POST['internal_feature']);
+    $external_feature = implode(',', $_POST['external_feature']);
+    $rating = $_POST['rating'];
+
+    $image_names = '';
+
+    foreach ($_FILES['vehicle_image']['name'] as $key => $value) {
+        if ($_FILES['vehicle_image']['type'][$key] === 'image/pdf') {
+            break;
+        }
+        move_uploaded_file($_FILES['vehicle_image']['tmp_name'][$key], "../upload-file/" . $value);
+        $image_names .= $value . ',';
+    }
+
+    $image_names = rtrim($image_names, ',');
+
+ 
+    // Construct the JOIN query
+    $sql = "INSERT INTO `vehicle` (company, name, model, wheeler, ac_type, seater, gear_type, luggage_capacity, avail_from, avail_to, rent, image)
+            VALUES ('$company_name', '$vehicle_name', '$model_name', '$wheeler', '$ac_type', '$seater', '$gear_type', '$luggage_capacity', '$avail_from', '$avail_to', '$rent', '$image_names');";
+
+    $sql .= "INSERT INTO `vehicle_details` (description, mileage, fuel, internal_feature, external_feature, rating, vehicle_id)
+             VALUES ('$description', '$mileage', '$fuel', '$internal_feature', '$external_feature', '$rating', LAST_INSERT_ID());";
+
+    // Execute the JOIN query
+    if (mysqli_multi_query($con, $sql)) {
+        do {
+            // Store the result set
+            if ($result = mysqli_store_result($con)) {
+                mysqli_free_result($result);
+            }
+        } while (mysqli_next_result($con));
+
+        header('location:vehicle.php');
+        ob_end_flush(); // Send the buffered output to the client
+    } else {
+        echo "Error: " . mysqli_error($con);
+    }
+
+    mysqli_close($con);
+}
+
+
 include 'footer.php';
 ?>
